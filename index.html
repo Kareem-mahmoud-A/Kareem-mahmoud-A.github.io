@@ -285,7 +285,7 @@
   </header>
 
   <div class="stats">
-    <div class="stat"><span class="num" data-count="3">3</span><span class="label">published data projects</span></div>
+    <div class="stat"><span class="num" data-count="5">5</span><span class="label">published data projects</span></div>
     <div class="stat"><span class="num" data-count="153">153</span><span class="label">football matches analysed</span></div>
     <div class="stat"><span class="num" data-count="8760">8,760</span><span class="label">hours of air quality data</span></div>
     <div class="stat"><span class="num" data-count="10">10</span><span class="label">SQL queries written</span></div>
@@ -298,6 +298,20 @@
     </div>
 
     <div class="cards">
+      <article class="card">
+        <h3>Who carries a retailer's revenue?</h3>
+        <p>A year of invoices from a UK online retailer: the top 10% of customers hold 61% of revenue, and 235 large accounts had gone quiet - the group worth a phone call before any ad spend.</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>segmentation</li></ul>
+        <a class="link" href="https://github.com/Kareem-mahmoud-A/online-retail-customer-value">View the repository</a>
+      </article>
+
+      <article class="card">
+        <h3>How long does New York take to close a 311 complaint?</h3>
+        <p>One week of 94,801 requests. The median closes in half a day, but unsanitary conditions take 19.5 days, and the slowest borough is not the busiest one.</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>public API</li></ul>
+        <a class="link" href="https://github.com/Kareem-mahmoud-A/nyc-311-response-times">View the repository</a>
+      </article>
+
       <article class="card">
         <h3>Egyptian Premier League: what is home advantage worth?</h3>
         <p>A full season of match results rebuilt into a league table, then a measurement of how much playing at home is really worth: 1.42 points per game at home against 1.27 away.</p>
@@ -392,6 +406,14 @@
   } else {
     sections.forEach(function (section) { section.classList.add('in'); });
   }
+
+  // Safety net: if the observer never fires (old browser, odd embedding), reveal
+  // everything after a few seconds rather than leave the page blank below the fold.
+  setTimeout(function () {
+    document.querySelectorAll('.reveal:not(.in)').forEach(function (section) {
+      section.classList.add('in');
+    });
+  }, 3000);
 
   // The numbers in the stats strip are written in the HTML, so they are correct even
   // before any script runs. Motion for them comes from the CSS reveal above.
