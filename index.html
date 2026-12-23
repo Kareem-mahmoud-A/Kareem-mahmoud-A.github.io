@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kareem Mahmoud - data analysis and machine learning</title>
-<meta name="description" content="Kareem Mahmoud, third-year Artificial Intelligence student at Zagazig National University. Data analysis and machine learning projects in Python, pandas and SQL.">
+<meta name="description" content="Kareem Mahmoud, third-year Artificial Intelligence student at Zagazig National University. Eleven published projects in Python, pandas, SQL and PyTorch, each with its numbers and a live demo.">
 <meta name="author" content="Kareem Mahmoud">
 <link rel="canonical" href="https://kareem-mahmoud-a.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kareem Mahmoud">
 <meta property="og:title" content="Kareem Mahmoud - data analysis and machine learning">
-<meta property="og:description" content="Third-year Artificial Intelligence student at Zagazig National University. Three data projects in Python, pandas and SQL, with the numbers from each one.">
+<meta property="og:description" content="Third-year Artificial Intelligence student at Zagazig National University. Eleven published projects in Python, pandas, SQL and PyTorch, with the numbers from each one and demos you can open.">
 <meta property="og:url" content="https://kareem-mahmoud-a.github.io/">
 <meta property="og:image" content="https://kareem-mahmoud-a.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kareem Mahmoud - data analysis and machine learning">
-<meta name="twitter:description" content="Third-year Artificial Intelligence student at Zagazig National University. Three data projects in Python, pandas and SQL.">
+<meta name="twitter:description" content="Third-year Artificial Intelligence student at Zagazig National University. Eleven published projects, each with its numbers and a live demo.">
 <meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/og-image.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text x='50' y='68' font-size='54' font-family='sans-serif' fill='white' text-anchor='middle'>K</text></svg>">
 <link rel="stylesheet" href="styles.css">
@@ -31,8 +31,8 @@
     <h1>Kareem Mahmoud</h1>
     <p class="lede">
       Third-year Artificial Intelligence student at Zagazig National University.
-      I work with data: cleaning it, asking one clear question of it, and reporting
-      the answer in numbers a reader can check. Looking for
+      I take one public dataset, ask one question of it, and report the answer in numbers
+      a reader can check - including where the model loses. Looking for
       <strong>junior data analyst</strong> or <strong>AI/ML</strong> work.
     </p>
     <div class="actions">
@@ -43,22 +43,69 @@
   </header>
 
   <div class="stats">
-    <div class="stat"><span class="num" data-count="6">6</span><span class="label">published data projects</span></div>
-    <div class="stat"><span class="num" data-count="153">153</span><span class="label">football matches analysed</span></div>
-    <div class="stat"><span class="num" data-count="8760">8,760</span><span class="label">hours of air quality data</span></div>
-    <div class="stat"><span class="num" data-count="10">10</span><span class="label">SQL queries written</span></div>
+    <div class="stat"><span class="num">11</span><span class="label">published projects</span></div>
+    <div class="stat"><span class="num">141,600</span><span class="label">Arabic articles classified</span></div>
+    <div class="stat"><span class="num">2,527</span><span class="label">waste photos sorted</span></div>
+    <div class="stat"><span class="num">41,188</span><span class="label">sales calls scored</span></div>
   </div>
 
   <section id="projects" class="reveal">
     <div class="section-head">
       <h2>Projects</h2>
-      <p>Each one starts with a question, uses public data, and ends with numbers I can explain line by line.</p>
+      <p>Each one starts with a question, uses public data, ends with numbers I can explain line by line, and says where it fails. Five of them have a page you can open and use.</p>
     </div>
 
     <div class="cards">
+
       <article class="card">
+        <img class="shot" src="shot-sanad.png" alt="The Arabic news classifier's demo page: held-out articles with true and predicted topic">
+        <h3>Can 141,600 Arabic articles be sorted by topic?</h3>
+        <p>Seven topics, from three Arabic news portals. TF-IDF with a linear SVM puts <b>95.4%</b> of 14,160 held-out articles in the right class (macro-F1 0.949, top-3 99.5%). A fine-tuned transformer lost to it on this machine, and the README says why instead of hiding it. The demo shows the 268 articles it gets wrong.</p>
+        <ul class="tags"><li>PyTorch</li><li>scikit-learn</li><li>Arabic NLP</li></ul>
+        <a class="link" href="https://github.com/Kareem-mahmoud-A/sanad-arabic-news-classifier">View the repository</a>
+        <a class="link" href="https://kareem-mahmoud-a.github.io/sanad-arabic-news-classifier/">Open the demo</a>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="shot-trashnet.png" alt="The waste classifier's demo page: held-out photos with true and predicted recycling class">
+        <h3>Which bin does this belong in?</h3>
+        <p>2,527 photos of household waste in six classes. A CNN trained from scratch gets <b>68.4%</b> of 380 held-out photos right (macro-F1 0.672), against 47.9% for a pixel-and-colour baseline. The demo shows what it confuses: it over-flags "trash" and cannot tell glass from plastic.</p>
+        <ul class="tags"><li>PyTorch</li><li>CNNs</li><li>computer vision</li></ul>
+        <a class="link" href="https://github.com/Kareem-mahmoud-A/trashnet-waste-classifier">View the repository</a>
+        <a class="link" href="https://kareem-mahmoud-a.github.io/trashnet-waste-classifier/">Open the demo</a>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="shot-bank.png" alt="The term-deposit scorer: input fields and a client score">
+        <h3>Who should the bank call first?</h3>
+        <p>41,188 real sales calls from a Portuguese bank. Calling the top 10% the model ranks brings <b>66% conversions</b> against 32% for random dialling, on a time split that keeps the future out of training. The live scorer runs the model in your browser.</p>
+        <ul class="tags"><li>LightGBM</li><li>propensity</li><li>in-browser model</li></ul>
+        <a class="link" href="https://github.com/Kareem-mahmoud-A/bank-term-deposit-propensity">View the repository</a>
+        <a class="link" href="https://kareem-mahmoud-a.github.io/bank-term-deposit-propensity/">Open the scorer</a>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="shot-nids.png" alt="The intrusion-detection page: alert budget slider and per-family detection table">
+        <h3>What does a 1% false-alarm budget actually catch?</h3>
+        <p>Network intrusion on NSL-KDD. At 1% false positives an isolation forest trained only on normal traffic catches <b>54%</b> of attacks, against 38% for supervised LightGBM on attack types it never saw. The page lets you move the alert budget and watch the trade-off.</p>
+        <ul class="tags"><li>LightGBM</li><li>anomaly detection</li><li>security</li></ul>
+        <a class="link" href="https://github.com/Kareem-mahmoud-A/nsl-kdd-intrusion-detection">View the repository</a>
+        <a class="link" href="https://kareem-mahmoud-a.github.io/nsl-kdd-intrusion-detection/">Open the demo</a>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="shot-pm25.png" alt="The PM2.5 forecast page: three forecasts against what happened">
+        <h3>Can Cairo's dust be forecast a day ahead?</h3>
+        <p>24-hour-ahead PM2.5 for central Cairo. A GRU beats "tomorrow looks like today" by <b>3%</b> over 8,760 test hours (MAE 6.38 against 6.59 µg/m³) and loses to it in autumn. The page recomputes the error for any fortnight you pick.</p>
+        <ul class="tags"><li>PyTorch</li><li>time series</li><li>air quality</li></ul>
+        <a class="link" href="https://github.com/Kareem-mahmoud-A/cairo-pm25-forecast">View the repository</a>
+        <a class="link" href="https://kareem-mahmoud-a.github.io/cairo-pm25-forecast/">Open the forecast</a>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="shot-housing.png" alt="The Cairo housing dashboard: filters and price per square metre by district">
         <h3>What does a square metre cost in Cairo?</h3>
-        <p>6,937 apartments listed for sale across Greater Cairo. The median asks 49,383 EGP per square metre, compounds ask 22% more than the streets around them, and the new cities 38% more than old Cairo. Comes with a dashboard you can filter by area, size and price.</p>
+        <p>6,937 apartments listed for sale across Greater Cairo. The median asks <b>49,383 EGP</b> per square metre, compounds ask 22% more than the streets around them, and the new cities 38% more than old Cairo. Comes with a dashboard you can filter by area, size and price.</p>
         <ul class="tags"><li>Python</li><li>pandas</li><li>dashboard</li></ul>
         <a class="link" href="https://github.com/Kareem-mahmoud-A/egyptian-housing-market">View the repository</a>
         <a class="link" href="https://kareem-mahmoud-a.github.io/egyptian-housing-market/dashboard/">Open the dashboard</a>
@@ -66,38 +113,39 @@
 
       <article class="card">
         <h3>Who carries a retailer's revenue?</h3>
-        <p>A year of invoices from a UK online retailer: the top 10% of customers hold 61% of revenue, and 235 large accounts had gone quiet - the group worth a phone call before any ad spend.</p>
+        <p>A year of invoices from a UK online retailer: the top 10% of customers hold <b>61%</b> of revenue, and 235 large accounts had gone quiet - the group worth a phone call before any ad spend.</p>
         <ul class="tags"><li>Python</li><li>pandas</li><li>segmentation</li></ul>
         <a class="link" href="https://github.com/Kareem-mahmoud-A/online-retail-customer-value">View the repository</a>
       </article>
 
       <article class="card">
         <h3>How long does New York take to close a 311 complaint?</h3>
-        <p>One week of 94,801 requests. The median closes in half a day, but unsanitary conditions take 19.5 days, and the slowest borough is not the busiest one.</p>
+        <p>One week of 94,801 requests. The median closes in half a day, but unsanitary conditions take <b>19.5 days</b>, and the slowest borough is not the busiest one.</p>
         <ul class="tags"><li>Python</li><li>pandas</li><li>public API</li></ul>
         <a class="link" href="https://github.com/Kareem-mahmoud-A/nyc-311-response-times">View the repository</a>
       </article>
 
       <article class="card">
         <h3>Egyptian Premier League: what is home advantage worth?</h3>
-        <p>A full season of match results rebuilt into a league table, then a measurement of how much playing at home is really worth: 1.42 points per game at home against 1.27 away.</p>
+        <p>A full season of match results rebuilt into a league table, then a measurement of how much playing at home is really worth: <b>1.42 points per game</b> at home against 1.27 away.</p>
         <ul class="tags"><li>Python</li><li>pandas</li><li>matplotlib</li></ul>
         <a class="link" href="https://github.com/Kareem-mahmoud-A/egyptian-premier-league-stats">View the repository</a>
       </article>
 
       <article class="card">
         <h3>The same season, in SQL</h3>
-        <p>The 2024-25 season loaded into SQLite: ten queries, from rebuilding the table with a CTE to clean sheets and each team's record against the top three.</p>
+        <p>The 2024-25 season loaded into SQLite: <b>ten queries</b>, from rebuilding the table with a CTE to clean sheets and each team's record against the top three.</p>
         <ul class="tags"><li>SQL</li><li>SQLite</li><li>Python</li></ul>
         <a class="link" href="https://github.com/Kareem-mahmoud-A/egyptian-premier-league-sql">View the repository</a>
       </article>
 
       <article class="card">
         <h3>Cairo air quality: does the city breathe on a traffic clock?</h3>
-        <p>A year of hourly pollution data for central Cairo, used to test whether NO2 rises and falls with the working week. 346 of 365 days were above the WHO dust guideline.</p>
+        <p>A year of hourly pollution data for central Cairo, used to test whether NO2 rises and falls with the working week. <b>346 of 365 days</b> were above the WHO dust guideline.</p>
         <ul class="tags"><li>Python</li><li>pandas</li><li>public API</li></ul>
         <a class="link" href="https://github.com/Kareem-mahmoud-A/cairo-air-quality">View the repository</a>
       </article>
+
     </div>
 
     <div class="also">
@@ -105,7 +153,10 @@
       <ul>
         <li><b>Chest X-ray pneumonia classifier</b> - DenseNet121 transfer learning, 84.94% test accuracy</li>
         <li><b>Plant disease classifier</b> - a CNN written from scratch in PyTorch</li>
+        <li><b>Medical assessment assistant</b> - Arabic clinical tool with an in-browser skin lesion model and a consent-first voice corpus (<a href="https://github.com/Kareem-mahmoud-A/medical-assessment-assistant">code</a>)</li>
         <li><b>ZELL</b> - a fashion e-commerce platform in Next.js and TypeScript, with Firebase functions and security rules (<a href="https://github.com/Kareem-mahmoud-A/ZELL">code</a>)</li>
+        <li><b>Maison</b> - restaurant site in Next.js and Tailwind (<a href="https://maison-restaurant-rho.vercel.app">live</a>)</li>
+        <li><b>NovaTech</b> - company landing site in Next.js and Tailwind (<a href="https://novatech-solutions-one.vercel.app">live</a>)</li>
       </ul>
     </div>
   </section>
@@ -113,7 +164,7 @@
   <section id="skills" class="reveal">
     <div class="section-head">
       <h2>What I work with</h2>
-      <p>Comfortable with the analysis stack; learning more of the machine learning side every week.</p>
+      <p>Comfortable with the analysis stack, and building the modelling side project by project.</p>
     </div>
     <div class="skills">
       <div class="skill-group">
@@ -130,7 +181,7 @@
       </div>
       <div class="skill-group">
         <h3>Machine learning</h3>
-        <ul class="chips"><li>scikit-learn</li><li>PyTorch</li><li>CNNs</li></ul>
+        <ul class="chips"><li>scikit-learn</li><li>PyTorch</li><li>LightGBM</li><li>CNNs</li><li>ONNX in the browser</li></ul>
       </div>
     </div>
   </section>
@@ -149,13 +200,12 @@
   </section>
 
   <footer>
-    Built and maintained by Kareem Mahmoud. The projects above are the work; the numbers in them are computed from the data in each repository.
+    Built and maintained by Kareem Mahmoud. Every number on this page is computed from the data in the linked repository, and each README says where the work stops working.
   </footer>
 
 </main>
 
 <script>
-  // Reveal sections as they come into view, once.
   var sections = document.querySelectorAll('.reveal');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -173,16 +223,11 @@
     sections.forEach(function (section) { section.classList.add('in'); });
   }
 
-  // Safety net: if the observer never fires (old browser, odd embedding), reveal
-  // everything after a few seconds rather than leave the page blank below the fold.
   setTimeout(function () {
     document.querySelectorAll('.reveal:not(.in)').forEach(function (section) {
       section.classList.add('in');
     });
   }, 3000);
-
-  // The numbers in the stats strip are written in the HTML, so they are correct even
-  // before any script runs. Motion for them comes from the CSS reveal above.
 </script>
 
 </body>
