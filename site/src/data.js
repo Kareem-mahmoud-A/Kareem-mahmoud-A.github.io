@@ -59,7 +59,7 @@ export const PROJECTS = [
   },
   {
     id: "medical",
-    title: "Clinical assessment assistant, Arabic, in the browser",
+    title: "Clinical assessment assistant in the browser",
     question: "Can a clinical decision-support tool be useful, honest about its limits, and run entirely in a browser?",
     figure: "0.930",
     figureLabel: "chest X-ray AUC",

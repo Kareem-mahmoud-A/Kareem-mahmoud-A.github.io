@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinical assessment assistant, Arabic, in the browser - Kareem Mahmoud</title>
-<meta name="description" content="An Arabic right-to-left tool that combines symptoms, vital signs, 52 lab analytes and medical images into one assessment: an urgency level, ranked.">
+<title>Clinical assessment assistant in the browser - Kareem Mahmoud</title>
+<meta name="description" content="A browser-only tool that combines symptoms, vital signs, 52 lab analytes and medical images into one assessment: an urgency level, ranked possibilities, and what the result rests on.">
 <meta name="author" content="Kareem Mahmoud">
 <meta name="theme-color" content="#0a0c10">
 <link rel="canonical" href="https://kareem-mahmoud-a.github.io/projects/medical.html">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kareem Mahmoud">
-<meta property="og:title" content="Clinical assessment assistant, Arabic, in the browser - Kareem Mahmoud">
-<meta property="og:description" content="An Arabic right-to-left tool that combines symptoms, vital signs, 52 lab analytes and medical images into one assessment: an urgency level, ranked.">
+<meta property="og:title" content="Clinical assessment assistant in the browser - Kareem Mahmoud">
+<meta property="og:description" content="A browser-only tool that combines symptoms, vital signs, 52 lab analytes and medical images into one assessment: an urgency level, ranked possibilities, and what the result rests on.">
 <meta property="og:url" content="https://kareem-mahmoud-a.github.io/projects/medical.html">
 <meta property="og:image" content="https://kareem-mahmoud-a.github.io/img/medical.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Clinical assessment assistant, Arabic, in the browser - Kareem Mahmoud">
-<meta name="twitter:description" content="An Arabic right-to-left tool that combines symptoms, vital signs, 52 lab analytes and medical images into one assessment: an urgency level, ranked.">
+<meta name="twitter:title" content="Clinical assessment assistant in the browser - Kareem Mahmoud">
+<meta name="twitter:description" content="A browser-only tool that combines symptoms, vital signs, 52 lab analytes and medical images into one assessment: an urgency level, ranked possibilities, and what the result rests on.">
 <meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/img/medical.webp">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -54,12 +54,12 @@
   <div><span class="k">Year</span><span class="v">2026</span></div>
   <div><span class="k">Built with</span><span class="v">PyTorch, ONNX in browser, JavaScript</span></div>
 </div>
-    <figure class="hero-shot"><img src="/img/medical.webp" alt="The Arabic clinical assessment page: vital signs form, symptom search and the section navigation" width="1200" height="750" decoding="async"></figure><p class="caption">The assessment form. Vitals feed NEWS2 and qSOFA, and every section also works on its own.</p>
+    <figure class="hero-shot"><img src="/img/medical.webp" alt="The clinical assessment page: the first screen of a five-step assessment" width="1200" height="750" decoding="async"></figure><p class="caption">The first screen. Five steps, one question at a time; the vitals feed NEWS2 and qSOFA, and every section also works on its own.</p>
     <div class="result"><span class="k">Result</span><span class="n">0.930</span><p>AUC for the chest X-ray model on held-out images, at 89.5% sensitivity and 86.8% specificity. Every number on this page comes from held-out data, and the weakest model was cut rather than shipped.</p></div>
     <div class="prose">
       <h2><span class="num">01</span>Problem</h2>
-<p>A student with a lab sheet, a phone photo of a chest X-ray and a list of symptoms has four disconnected pieces of information and no way to combine them. The tool joins them, in Arabic, and says how urgent the picture looks.</p><p>The constraint that shaped everything else: it had to run with no server, so a person could use it without their medical data leaving their phone. Every model is quantised and executed in the browser.</p><h2><span class="num">02</span>What it does</h2>
-<p>The <strong>full assessment</strong> combines symptoms, vital signs, labs and images into an urgency level built on NEWS2 and qSOFA, a ranked list of possibilities with the contribution of each source shown, and a printable Arabic report.</p><p><strong>Labs:</strong> 52 analytes with reference ranges that vary by age and sex, an Arabic reading of every out-of-range value, and the ability to read a printed lab sheet from a photo.</p><p><strong>Imaging:</strong> chest X-ray for pneumonia, breast ultrasound across three classes, and a close-up skin photo classed benign, suspicious or pre-malignant. Each model is separate and each carries a line saying what it can and cannot see.</p><p><strong>Coverage:</strong> 66 conditions documented by name and ICD-10 code, with an explicit list of what falls outside the tool.</p><p>There is also an interactive mode that asks one question at a time, always choosing the question that reduces uncertainty most, and stops when the leading possibility is clear.</p><h2><span class="num">03</span>Evaluation</h2>
+<p>A student with a lab sheet, a phone photo of a chest X-ray and a list of symptoms has four disconnected pieces of information and no way to combine them. The tool joins them, in the browser, and says how urgent the picture looks.</p><p>The constraint that shaped everything else: it had to run with no server, so a person could use it without their medical data leaving their phone. Every model is quantised and executed in the browser.</p><h2><span class="num">02</span>What it does</h2>
+<p>The <strong>full assessment</strong> combines symptoms, vital signs, labs and images into an urgency level built on NEWS2 and qSOFA, a ranked list of possibilities with the contribution of each source shown, and a printable report.</p><p><strong>Labs:</strong> 52 analytes with reference ranges that vary by age and sex, a plain-language reading of every out-of-range value, and the ability to read a printed lab sheet from a photo.</p><p><strong>Imaging:</strong> chest X-ray for pneumonia, breast ultrasound across three classes, and a close-up skin photo classed benign, suspicious or pre-malignant. Each model is separate and each carries a line saying what it can and cannot see.</p><p><strong>Coverage:</strong> 66 conditions documented by name and ICD-10 code, with an explicit list of what falls outside the tool.</p><p>Symptoms are asked one question at a time, and the result says what it thinks, what that rests on, what it is unsure about, and what would change the answer.</p><h2><span class="num">03</span>Evaluation</h2>
 <p>The symptom model is a logistic regression over DDXPlus, 132,448 training and 134,529 test patients: 98.9% top-1, 99.97% top-3, macro-F1 0.987.</p><p>That number needs its caveat next to it, not in a footnote. DDXPlus patients are generated from a medical knowledge base, so the model is learning the generator's logic. The score measures how well it recovers that structure. It says nothing about accuracy on real patients, and the README says exactly that.</p><p>The imaging and tabular models are the ones worth trusting more, because their data is real: chest X-ray AUC 0.930, heart-disease AUC 0.904 over 5-fold cross-validation, breast ultrasound 85.3% accuracy with macro-F1 0.828.</p><p>One model was dropped: liver fibrosis staging on the UCI HCV cohort reached AUC 0.51, which is chance. It is documented as excluded rather than quietly removed.</p><h2><span class="num">04</span>The numbers</h2>
 <p>Every model, on held-out data.</p>
 <div class="tablewrap"><table><caption class="sr">Every model, on held-out data.</caption><thead><tr><th>Model</th><th>Data</th><th>Metric</th><th class="num">Result</th></tr></thead><tbody><tr><td>Symptoms, logistic regression</td><td>DDXPlus 132,448 / 134,529</td><td>top-1 / top-3 / macro-F1</td><td class="num">98.9% / 99.97% / 0.987</td></tr><tr class="best"><td>Chest X-ray, CNN 64x64</td><td>2,236 / 624</td><td>AUC / sensitivity / specificity</td><td class="num">0.930 / 89.5% / 86.8%</td></tr><tr><td>Heart disease, logistic</td><td>UCI Heart Disease, 297</td><td>5-fold CV AUC</td><td class="num">0.904</td></tr><tr><td>Breast ultrasound, CNN 96x96</td><td>BUSI 624 / 156</td><td>accuracy / macro-F1</td><td class="num">85.3% / 0.828</td></tr><tr><td>Liver fibrosis</td><td>UCI HCV, 1,385 Egyptians</td><td>CV AUC</td><td>0.51, excluded</td></tr></tbody></table></div><h2><span class="num">05</span>Limitations</h2>
