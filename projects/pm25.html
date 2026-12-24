@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairo PM2.5, 24 hours ahead - Kareem Mahmoud</title>
+<meta name="description" content="Three years of hourly PM2.5 for central Cairo, 26,304 hours. The best model beats persistence by 3.3% on mean absolute error and loses to it in two of the.">
+<meta name="author" content="Kareem Mahmoud">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/projects/pm25.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mahmoud">
+<meta property="og:title" content="Cairo PM2.5, 24 hours ahead - Kareem Mahmoud">
+<meta property="og:description" content="Three years of hourly PM2.5 for central Cairo, 26,304 hours. The best model beats persistence by 3.3% on mean absolute error and loses to it in two of the.">
+<meta property="og:url" content="https://kareem-mahmoud-a.github.io/projects/pm25.html">
+<meta property="og:image" content="https://kareem-mahmoud-a.github.io/img/pm25.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cairo PM2.5, 24 hours ahead - Kareem Mahmoud">
+<meta name="twitter:description" content="Three years of hourly PM2.5 for central Cairo, 26,304 hours. The best model beats persistence by 3.3% on mean absolute error and loses to it in two of the.">
+<meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/img/pm25.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">K</span> Kareem Mahmoud</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="ghost-link" href="https://github.com/Kareem-mahmoud-A">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <article class="article">
+    <a class="back" href="/#work">&larr; All projects</a>
+    <h1>Can a model beat tomorrow looks like today?</h1>
+    <p class="deck">What will Cairo's PM2.5 be 24 hours from now, and is a model worth the trouble?</p>
+    <div class="meta">
+  <div><span class="k">Status</span><span class="v live">Live</span></div>
+  <div><span class="k">Category</span><span class="v">Applied ML</span></div>
+  <div><span class="k">Year</span><span class="v">2026</span></div>
+  <div><span class="k">Built with</span><span class="v">PyTorch, GRU, time series</span></div>
+</div>
+    <figure class="hero-shot"><img src="/img/pm25.webp" alt="The PM2.5 forecast page: three forecasts against what actually happened, with a fortnight selector" width="1200" height="750" decoding="async"></figure><p class="caption">The page plots forecast against actual for every hour of 2024 and recomputes the error for the window you choose.</p>
+    <div class="result"><span class="k">Result</span><span class="n">3.3%</span><p>better on mean absolute error than simply repeating today's reading: 6.38 against 6.59 ug/m3 over 8,760 test hours. That is a real gain and a small one, and the project says so.</p></div>
+    <div class="prose">
+      <h2><span class="num">01</span>Problem</h2>
+<p>An air-quality dashboard already shows today's reading. The useful question is tomorrow's, and the baseline that any model has to beat is free: assume tomorrow looks like today.</p><p>So the project is a contest against persistence, on a full year the model never saw.</p><h2><span class="num">02</span>Data</h2>
+<p>26,304 hours of hourly data for central Cairo (30.0444 N, 31.2357 E), 2022 to 2024, from Open-Meteo: PM2.5, PM10, NO2, ozone and CO, plus temperature, humidity, wind speed and direction.</p><p>Both pollution and weather come from the CAMS reanalysis for that grid cell, not from a street-level sensor. These are modelled city averages and smoother than what a single monitor sees, which makes the forecast task easier than reality. That caveat belongs before the results, not after them.</p><p>The split is by time: train on 2022 and 2023, 17,472 hours, and test on the whole of 2024, 8,760 hours. No shuffling, because a random split would let the model train on hours that come after the ones it is scored on.</p><h2><span class="num">03</span>Method</h2>
+<p>Three forecasts. <strong>Persistence</strong>, tomorrow equals today, which needs no model. <strong>Ridge regression</strong> on the same features, for a linear reference with a seasonal breakdown. And a <strong>GRU</strong> with 48 hours of history that predicts the <em>change</em> rather than the level.</p><p>Predicting the change is what lets a small network beat persistence at all: the level is dominated by the season, so modelling the delta is the only way a 24-hour forecast can add anything.</p><h2><span class="num">04</span>Results</h2>
+<p>The GRU reaches MAE <strong>6.38 ug/m3</strong> against 6.59 for persistence, with RMSE 9.36 against 10.21 and R2 of 0.33 against 0.20. A 3.3% gain on the metric that answers how wrong a typical forecast is.</p><p>It loses in two of the four seasons. Autumn is where the air is least persistent, and persistence is at its worst there; the model's advantage is not uniform and the page shows the split.</p><p>It does not do 48 or 72 hours. Skill against persistence shrinks quickly with the horizon, and claiming otherwise would need a different experiment.</p><h2><span class="num">05</span>The numbers</h2>
+<p>Test year 2024, 8,760 hours.</p>
+<div class="tablewrap"><table><caption class="sr">Test year 2024, 8,760 hours.</caption><thead><tr><th>Forecast</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">R2</th><th class="num">vs persistence</th></tr></thead><tbody><tr><td>Persistence</td><td class="num">6.59</td><td class="num">10.21</td><td class="num">0.20</td><td class="num">-</td></tr><tr class="best"><td>GRU, 48h history, predicting the change</td><td class="num">6.38</td><td class="num">9.36</td><td class="num">0.33</td><td class="num">+3.3%</td></tr></tbody></table></div><h2><span class="num">06</span>Limitations</h2>
+<div class="limits"><ul><li>The inputs are reanalysis values for a grid cell, not a street sensor. City averages are smoother and easier to forecast than what a monitor on a pavement records.</li><li>One year, one city, 24 hours ahead. That is the whole claim.</li><li>The gain over persistence is 3.3% and it is not uniform: two seasons lose.</li><li>No 48 or 72 hour horizon.</li><li>PM2.5 in Cairo is driven by dust events and burning as well as traffic, and the feature set has no dust or fire signal.</li><li>The page scores precomputed forecasts in the browser, so it re-slices the evaluation rather than retraining.</li></ul></div>
+    </div>
+    <div class="links-row"><a class="btn btn-primary" href="https://kareem-mahmoud-a.github.io/cairo-pm25-forecast/">Open the live demo</a><a class="btn btn-ghost" href="https://github.com/Kareem-mahmoud-A/cairo-pm25-forecast">Source on GitHub</a></div>
+    <nav class="pager" aria-label="Project navigation"><a href="/projects/nids.html"><span class="k">Previous</span><span class="t">Network intrusion detection at a 1% alert budget</span></a><a class="next" href="/projects/trashnet.html"><span class="k">Next</span><span class="t">TrashNet: waste classification from scratch</span></a></nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Kareem Mahmoud, 2026. Built by hand: static HTML and CSS, no framework, no trackers, no cookies, no external requests.</span>
+    <span><a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

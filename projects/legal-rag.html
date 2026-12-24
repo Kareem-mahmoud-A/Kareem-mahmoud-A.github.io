@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic Legal RAG over Egyptian statutes - Kareem Mahmoud</title>
+<meta name="description" content="Legal search over 378 in-force Egyptian laws and 22,998 articles. The answering layer is extractive, so every answer is a real article with its number,.">
+<meta name="author" content="Kareem Mahmoud">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/projects/legal-rag.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mahmoud">
+<meta property="og:title" content="Arabic Legal RAG over Egyptian statutes - Kareem Mahmoud">
+<meta property="og:description" content="Legal search over 378 in-force Egyptian laws and 22,998 articles. The answering layer is extractive, so every answer is a real article with its number,.">
+<meta property="og:url" content="https://kareem-mahmoud-a.github.io/projects/legal-rag.html">
+<meta property="og:image" content="https://kareem-mahmoud-a.github.io/img/legal.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arabic Legal RAG over Egyptian statutes - Kareem Mahmoud">
+<meta name="twitter:description" content="Legal search over 378 in-force Egyptian laws and 22,998 articles. The answering layer is extractive, so every answer is a real article with its number,.">
+<meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/img/legal.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">K</span> Kareem Mahmoud</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="ghost-link" href="https://github.com/Kareem-mahmoud-A">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <article class="article">
+    <a class="back" href="/#work">&larr; All projects</a>
+    <h1>Arabic legal retrieval that answers with the article, not a paraphrase</h1>
+    <p class="deck">Can a legal assistant cite the governing article instead of inventing one?</p>
+    <div class="meta">
+  <div><span class="k">Status</span><span class="v live">Live</span></div>
+  <div><span class="k">Category</span><span class="v">Retrieval & NLP</span></div>
+  <div><span class="k">Year</span><span class="v">2026</span></div>
+  <div><span class="k">Built with</span><span class="v">Python, BM25, LSA</span></div>
+</div>
+    <figure class="hero-shot"><img src="/img/legal.webp" alt="The legal assistant: an Egyptian Arabic question answered with the verbatim article and its law number" width="1200" height="750" decoding="async"></figure><p class="caption">The shipped page. A question in Egyptian colloquial Arabic, answered with the article's own text, its number, the law and the gazette line.</p>
+    <div class="result"><span class="k">Result</span><span class="n">41%</span><p>of the 81 evaluation questions return the correct article ranked first, against 36% for BM25 alone. 87% of questions whose topic falls outside the corpus are refused rather than answered.</p></div>
+    <div class="prose">
+      <h2><span class="num">01</span>Problem</h2>
+<p>Egyptian law is published as statute text. A general chatbot asked about it will produce fluent Arabic that reads like a provision and is not one, which is the worst failure mode a legal tool can have.</p><p>So the design constraint is that the answerer must be <strong>unable to invent</strong>. It can only return text that exists in the corpus, with the article number, the law it belongs to and the gazette line attached. When no article covers the question, it says so.</p><h2><span class="num">02</span>Corpus</h2>
+<p>The source publishes 382 law pages. The manifest records which of them are in force (378) and mines explicit repeal clauses into a supersession map, so a repealed law stays out of the index and a question about it can be pointed at its replacement. That gives 22,998 articles.</p><p>The text is a published republication of the Official Gazette, cross-checked against gazette PDFs on samples. It is not a certified copy and the README says so. Statute text is excluded from copyright by Egyptian law 82/2002 article 141, and the crawl respected robots.txt, including one otherwise useful legal site that disallowed it.</p><h2><span class="num">03</span>How it works</h2>
+<p><strong>Normalise.</strong> NFKC, diacritics and tatweel stripped, alef, hamza, ya and ta-marbuta unified, Arabic-Indic digits folded, then light prefix and suffix stemming. The browser and the Python harness run identical rules.</p><p><strong>Retrieve.</strong> BM25 (k1 1.2, b 0.75) over stems and adjacent bigrams, plus a lead-sentence boost, a soft prior from each law's own title, and a dictionary that maps everyday Egyptian wording onto statutory vocabulary.</p><p><strong>Add semantics.</strong> TF-IDF into a 160-component LSA space, scored as normalised BM25 plus cosine similarity.</p><p><strong>Answer, or refuse.</strong> Three outcomes: answer, nearest article shown with a warning, or refuse when the topic is outside the corpus or there is no lexical overlap.</p><p>The index is prebuilt because 22 MB of Arabic cannot be tokenised in a browser. The page ships gzip and base64 article text, int8 LSA vectors and varint delta-encoded postings, 19.3 MB in total, and decodes them with typed arrays. Measured interactive in under 6 seconds, payload included.</p><h2><span class="num">04</span>Evaluation</h2>
+<p>81 questions: 66 whose answer is a known article, 15 whose topic is outside the corpus. The same set throughout, so the numbers are comparable across changes.</p><p>Read them honestly. The questions were written from the articles themselves and the weights were tuned on this set, so this is a <strong>development set, not a held-out benchmark</strong>. The README and the page both state it.</p><h2><span class="num">05</span>Deployment</h2>
+<p>The demo is a static build hosted outside GitHub Pages. The page needs about 19 MB of generated index blobs that are deliberately kept out of the repository, so the repository holds the code that builds them rather than the blobs themselves.</p><h2><span class="num">06</span>The numbers</h2>
+<p>Retrieval on the 81-question development set.</p>
+<div class="tablewrap"><table><caption class="sr">Retrieval on the 81-question development set.</caption><thead><tr><th>Pipeline</th><th class="num">R@1</th><th class="num">R@3</th><th class="num">R@5</th><th class="num">MRR</th><th class="num">Refused</th></tr></thead><tbody><tr><td>BM25 only</td><td class="num">36%</td><td class="num">50%</td><td class="num">62%</td><td class="num">0.455</td><td class="num">87%</td></tr><tr class="best"><td>BM25 + LSA (shipped)</td><td class="num">41%</td><td class="num">56%</td><td class="num">65%</td><td class="num">0.499</td><td class="num">87%</td></tr></tbody></table></div><h2><span class="num">07</span>Limitations</h2>
+<div class="limits"><ul><li>Retrieval ceiling: R@1 of 41% means three questions in five show a real article but not the best one. The next real gain needs a multilingual embedding model, which needs a server or an API key and cannot run in a sandboxed page.</li><li>In-force status rests on the source's own claim, except where an explicit repeal clause was found.</li><li>56 Civil Code articles (54-80 and 389-417) are missing from the source.</li><li>Amendments published after 23 December 2026 are not tracked.</li><li>It never computes shares or dues. Inheritance questions return article text with a standing warning that a court or Dar al-Ifta settles the shares.</li><li>Not legal advice, and not a substitute for a lawyer.</li></ul></div>
+    </div>
+    <div class="links-row"><a class="btn btn-primary" href="https://files.instinct.com/9g0ezvnwz6bp">Open the live demo</a><a class="btn btn-ghost" href="https://github.com/Kareem-mahmoud-A/arabic-legal-rag">Source on GitHub</a></div>
+    <nav class="pager" aria-label="Project navigation"><a class="next" href="/projects/housing.html"><span class="k">Next</span><span class="t">Egyptian housing market dashboard</span></a></nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Kareem Mahmoud, 2026. Built by hand: static HTML and CSS, no framework, no trackers, no cookies, no external requests.</span>
+    <span><a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network intrusion detection at a 1% alert budget - Kareem Mahmoud</title>
+<meta name="description" content="NSL-KDD, 125,973 training and 22,544 test connections. At a fixed 1% false-positive rate, an isolation forest trained only on normal traffic catches 54.4%.">
+<meta name="author" content="Kareem Mahmoud">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/projects/nids.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mahmoud">
+<meta property="og:title" content="Network intrusion detection at a 1% alert budget - Kareem Mahmoud">
+<meta property="og:description" content="NSL-KDD, 125,973 training and 22,544 test connections. At a fixed 1% false-positive rate, an isolation forest trained only on normal traffic catches 54.4%.">
+<meta property="og:url" content="https://kareem-mahmoud-a.github.io/projects/nids.html">
+<meta property="og:image" content="https://kareem-mahmoud-a.github.io/img/nids.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Network intrusion detection at a 1% alert budget - Kareem Mahmoud">
+<meta name="twitter:description" content="NSL-KDD, 125,973 training and 22,544 test connections. At a fixed 1% false-positive rate, an isolation forest trained only on normal traffic catches 54.4%.">
+<meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/img/nids.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">K</span> Kareem Mahmoud</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="ghost-link" href="https://github.com/Kareem-mahmoud-A">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <article class="article">
+    <a class="back" href="/#work">&larr; All projects</a>
+    <h1>What a 1% false-alarm budget actually catches</h1>
+    <p class="deck">If an analyst can only chase a few thousand alerts, which model finds the most attacks?</p>
+    <div class="meta">
+  <div><span class="k">Status</span><span class="v live">Live</span></div>
+  <div><span class="k">Category</span><span class="v">Applied ML</span></div>
+  <div><span class="k">Year</span><span class="v">2026</span></div>
+  <div><span class="k">Built with</span><span class="v">LightGBM, isolation forest, scikit-learn</span></div>
+</div>
+    <figure class="hero-shot"><img src="/img/nids.webp" alt="The intrusion detection page: an alert budget slider above a per-attack-family detection table" width="1200" height="750" decoding="async"></figure><p class="caption">The page moves the alert threshold across all 22,544 test connections and recomputes every number.</p>
+    <div class="result"><span class="k">Result</span><span class="n">54.4%</span><p>of attacks caught at a budget of 98 false alarms out of 9,711 normal connections. The supervised model with the better ranking score catches fewer attacks, and the rare U2R family is missed by all of them.</p></div>
+    <div class="prose">
+      <h2><span class="num">01</span>Problem</h2>
+<p>Every intrusion-detection paper reports accuracy or ROC-AUC. Neither answers the question a security operations centre actually has: with a fixed number of analyst hours, how many real attacks do I see, and how much noise do I accept?</p><p>So the whole project is measured at one operating point. The threshold is set so that exactly 1% of normal traffic raises an alarm, and every model is compared there.</p><h2><span class="num">02</span>Data</h2>
+<p>NSL-KDD, the cleaned version of the KDD Cup 99 connection records: 125,973 training rows, 46.5% of them attacks, and 22,544 test rows, 56.9% attacks, with 41 features per connection.</p><p>The test set is the interesting part. It contains attack types that never appear in training, which is why it is still used and why the split is not shuffled. A model that memorises the training attacks looks excellent on a random split and mediocre here.</p><p>The four families are uneven by orders of magnitude: DoS 7,460 in the test set, Probe 2,421, R2L 2,885 and U2R just 67.</p><h2><span class="num">03</span>Method</h2>
+<p>Three models, deliberately different in kind. An <strong>isolation forest</strong> trained only on normal traffic, which never sees an attack and therefore cannot memorise one. <strong>Logistic regression</strong> as the linear reference. <strong>LightGBM</strong>, tuned, as the strong supervised baseline.</p><p>Everything is scored at the 1% budget: 98 false alarms out of 9,711 normal test connections, and the detection numbers follow from that threshold.</p><h2><span class="num">04</span>What the numbers say</h2>
+<p>The isolation forest catches <strong>6,979 attacks, 54.4%</strong>. LightGBM catches 4,932, or 38.4%. Logistic regression catches 4,813.</p><p>Yet LightGBM has the better ranking metrics: PR-AUC 0.968 against 0.953, ROC-AUC 0.964 against 0.940. That is the finding. A better ranking score does not mean more attacks caught at a fixed budget, because the two models put their confidence in different places.</p><p>The U2R family, 67 connections, is not caught at all by any model. With that few examples and no representative training data, no threshold fixes it, and the page says so rather than reporting a family average that hides it.</p><h2><span class="num">05</span>The numbers</h2>
+<p>Test set, 22,544 connections, all at 1% false positives on normal traffic.</p>
+<div class="tablewrap"><table><caption class="sr">Test set, 22,544 connections, all at 1% false positives on normal traffic.</caption><thead><tr><th>Model</th><th class="num">PR-AUC</th><th class="num">ROC-AUC</th><th class="num">Attacks caught</th><th class="num">Recall</th><th class="num">Alerts</th></tr></thead><tbody><tr class="best"><td>Isolation forest, normal traffic only</td><td class="num">0.953</td><td class="num">0.940</td><td class="num">6,979</td><td class="num">54.4%</td><td class="num">7,077</td></tr><tr><td>Logistic regression</td><td class="num">0.865</td><td class="num">0.791</td><td class="num">4,813</td><td class="num">37.5%</td><td class="num">4,911</td></tr><tr><td>LightGBM, tuned</td><td class="num">0.968</td><td class="num">0.964</td><td class="num">4,932</td><td class="num">38.4%</td><td class="num">5,030</td></tr></tbody></table></div><h2><span class="num">06</span>Limitations</h2>
+<div class="limits"><ul><li>NSL-KDD is 25 years old. Its traffic is not modern traffic, and results here do not transfer to a real network without revalidation.</li><li>The rare families, R2L and U2R, are effectively unsolved at this budget. Any headline recall figure hides them.</li><li>The 1% budget is a choice. At 0.1% the isolation forest's advantage narrows, and the demo lets you see that.</li><li>This is an offline evaluation on a fixed split, not a live detector. There is no drift, no concept change and no adversary adapting to the model.</li><li>The demo runs in the browser over precomputed scores, so it visualises the trade-off rather than retraining anything.</li></ul></div>
+    </div>
+    <div class="links-row"><a class="btn btn-primary" href="https://kareem-mahmoud-a.github.io/nsl-kdd-intrusion-detection/">Open the live demo</a><a class="btn btn-ghost" href="https://github.com/Kareem-mahmoud-A/nsl-kdd-intrusion-detection">Source on GitHub</a></div>
+    <nav class="pager" aria-label="Project navigation"><a href="/projects/sanad.html"><span class="k">Previous</span><span class="t">Sanad: Arabic news classification</span></a><a class="next" href="/projects/pm25.html"><span class="k">Next</span><span class="t">Cairo PM2.5, 24 hours ahead</span></a></nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Kareem Mahmoud, 2026. Built by hand: static HTML and CSS, no framework, no trackers, no cookies, no external requests.</span>
+    <span><a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

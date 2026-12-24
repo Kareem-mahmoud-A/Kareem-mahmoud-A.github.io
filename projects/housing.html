@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyptian housing market dashboard - Kareem Mahmoud</title>
+<meta name="description" content="6,937 flats for sale across Greater Cairo, cleaned from 39,713 PropertyFinder listings and audited against two independent sources. Median asking price:.">
+<meta name="author" content="Kareem Mahmoud">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/projects/housing.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mahmoud">
+<meta property="og:title" content="Egyptian housing market dashboard - Kareem Mahmoud">
+<meta property="og:description" content="6,937 flats for sale across Greater Cairo, cleaned from 39,713 PropertyFinder listings and audited against two independent sources. Median asking price:.">
+<meta property="og:url" content="https://kareem-mahmoud-a.github.io/projects/housing.html">
+<meta property="og:image" content="https://kareem-mahmoud-a.github.io/img/housing.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Egyptian housing market dashboard - Kareem Mahmoud">
+<meta name="twitter:description" content="6,937 flats for sale across Greater Cairo, cleaned from 39,713 PropertyFinder listings and audited against two independent sources. Median asking price:.">
+<meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/img/housing.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">K</span> Kareem Mahmoud</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="ghost-link" href="https://github.com/Kareem-mahmoud-A">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <article class="article">
+    <a class="back" href="/#work">&larr; All projects</a>
+    <h1>What a square metre of Cairo actually costs</h1>
+    <p class="deck">Where is the market, and which listings ask far more than their own area justifies?</p>
+    <div class="meta">
+  <div><span class="k">Status</span><span class="v live">Live</span></div>
+  <div><span class="k">Category</span><span class="v">Analysis & dashboards</span></div>
+  <div><span class="k">Year</span><span class="v">2026</span></div>
+  <div><span class="k">Built with</span><span class="v">Python, pandas, price model</span></div>
+</div>
+    <figure class="hero-shot"><img src="/img/housing.webp" alt="The Cairo housing dashboard: area, size and price filters above a chart of price per square metre by district" width="1200" height="750" decoding="async"></figure><p class="caption">The dashboard, filterable by area, size and price. It runs from a static file with no server.</p>
+    <div class="result"><span class="k">Result</span><span class="n">49,383 EGP</span><p>median asking price per square metre across 6,937 flats. Compounds ask 22% more than the streets around them, and the new cities ask 38% more than old Cairo.</p></div>
+    <div class="prose">
+      <h2><span class="num">01</span>Questions</h2>
+<p>Five of them: the median price per square metre by area, how price per square metre changes with size, what a compound or a new city is worth, which listings ask far above their own area median, and whether price per square metre can be predicted better than by quoting the area median.</p><h2><span class="num">02</span>Data</h2>
+<p>The base is 39,713 listings from PropertyFinder Egypt, March 2026, 53 columns with coordinates and a full site hierarchy, licensed CC BY-NC-SA 4.0. Cleaning leaves 6,937 flats for sale in Greater Cairo.</p><p>Six Egyptian datasets on Kaggle were checked row by row for row count, columns, last update, licence and origin before choosing one. The other five were rejected for age, for mixing rent and sale rows, or for having no dates, and the README names each and says why.</p><p>There is an independent audit on top: 242 flats collected by hand from RE/MAX Egypt, and a second check against 26,372 Bayut flats from 2025.</p><h2><span class="num">03</span>Findings</h2>
+<p>Price per square metre falls with size: <strong>61,628 EGP/m2</strong> below 90 m2, 46,727 for 130-180 m2, 45,317 for 180-250 m2.</p><p>A compound address is worth <strong>22%</strong> (53,121 against 43,491 EGP/m2) and a new city <strong>38%</strong> (53,500 against 38,784).</p><p><strong>26.6%</strong> of listings ask 25% or more above their own area median, and 26% ask at least 20% below it.</p><p>The most expensive areas are Uptown Cairo at 98,000 EGP/m2 (n=59), North Investors Area at 96,113 (n=68) and New Zayed City at 72,576 (n=231).</p><h2><span class="num">04</span>Model</h2>
+<p>A price-per-square-metre model over area, size and property features is compared with the simplest possible baseline: quote the area median.</p><p>The gap is tiny, <strong>23.3% against 23.5%</strong>. On 6,937 flats, location alone explains most of the price per square metre and size and compound add a small margin. That is the finding, not a failure of the code: anyone claiming a model predicts Cairo property prices at high accuracy is overstating it.</p><p>Areas with fewer than 8 flats are excluded from the model, so the residual diagnostics are not driven by single listings.</p><h2><span class="num">05</span>The numbers</h2>
+<p>What the model has to beat.</p>
+<div class="tablewrap"><table><caption class="sr">What the model has to beat.</caption><thead><tr><th>Predictor</th><th class="num">Error</th><th class="num">Verdict</th></tr></thead><tbody><tr><td>Area median (baseline)</td><td class="num">23.5%</td><td>hard to beat</td></tr><tr class="best"><td>Area + size + features</td><td class="num">23.3%</td><td>shipped, marginal gain</td></tr></tbody></table></div><h2><span class="num">06</span>Limitations</h2>
+<div class="limits"><ul><li>Asking prices, not sale prices. No transaction data is public in Egypt, so every figure here is what sellers ask.</li><li>One source, one month: PropertyFinder Egypt, March 2026. Other portals may price differently.</li><li>Areas with fewer than 8 flats are excluded from the model.</li><li>The dataset licence is non-commercial, which is why the dashboard is published but the raw listings are not redistributed.</li><li>The dashboard loads Chart.js from a CDN, so it needs a network connection to draw its charts.</li></ul></div>
+    </div>
+    <div class="links-row"><a class="btn btn-primary" href="https://kareem-mahmoud-a.github.io/egyptian-housing-market/dashboard/">Open the live demo</a><a class="btn btn-ghost" href="https://github.com/Kareem-mahmoud-A/egyptian-housing-market">Source on GitHub</a></div>
+    <nav class="pager" aria-label="Project navigation"><a href="/projects/legal-rag.html"><span class="k">Previous</span><span class="t">Arabic Legal RAG over Egyptian statutes</span></a><a class="next" href="/projects/medical.html"><span class="k">Next</span><span class="t">Clinical assessment assistant, Arabic, in the browser</span></a></nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Kareem Mahmoud, 2026. Built by hand: static HTML and CSS, no framework, no trackers, no cookies, no external requests.</span>
+    <span><a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

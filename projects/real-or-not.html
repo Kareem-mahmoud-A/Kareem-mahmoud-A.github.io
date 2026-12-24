@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real or Not: Egyptian listing scam checker - Kareem Mahmoud</title>
+<meta name="description" content="A checker for Egyptian property adverts: reused photos, a price far under the area benchmark, the advance-payment wording that shows up in real frauds..">
+<meta name="author" content="Kareem Mahmoud">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/projects/real-or-not.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mahmoud">
+<meta property="og:title" content="Real or Not: Egyptian listing scam checker - Kareem Mahmoud">
+<meta property="og:description" content="A checker for Egyptian property adverts: reused photos, a price far under the area benchmark, the advance-payment wording that shows up in real frauds..">
+<meta property="og:url" content="https://kareem-mahmoud-a.github.io/projects/real-or-not.html">
+<meta property="og:image" content="https://kareem-mahmoud-a.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Real or Not: Egyptian listing scam checker - Kareem Mahmoud">
+<meta name="twitter:description" content="A checker for Egyptian property adverts: reused photos, a price far under the area benchmark, the advance-payment wording that shows up in real frauds..">
+<meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">K</span> Kareem Mahmoud</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="ghost-link" href="https://github.com/Kareem-mahmoud-A">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <article class="article">
+    <a class="back" href="/#work">&larr; All projects</a>
+    <h1>Reading a rental listing for the signals of a scam</h1>
+    <p class="deck">Can the warning signs in an Egyptian property advert be detected before someone pays a deposit?</p>
+    <div class="meta">
+  <div><span class="k">Status</span><span class="v ">In development</span></div>
+  <div><span class="k">Category</span><span class="v">Fraud detection</span></div>
+  <div><span class="k">Year</span><span class="v">2026</span></div>
+  <div><span class="k">Built with</span><span class="v">Python, image hashing, Arabic NLP</span></div>
+</div>
+    
+    <div class="result"><span class="k">Result</span><span class="n phrase">Not published</span><p>and that is the decision, not an oversight. The concept works, the data rights do not, and a scam checker that ships on data it may not use is not a portfolio piece worth having.</p></div>
+    <div class="prose">
+      <h2><span class="num">01</span>The idea</h2>
+<p>Rental fraud in Egypt usually follows a pattern: a desirable flat at a price below its area, photos lifted from another advert, a landlord who is out of the country, and a deposit requested by InstaPay or Vodafone Cash before anyone has seen the flat.</p><p>The checker takes an advert's photos and text and reports the signals: whether the images appear elsewhere, whether the price sits far under the benchmark for that area, which phrases recur in confirmed frauds, and whether the contact details look like a burner.</p><h2><span class="num">02</span>Where it stands</h2>
+<p>It was built and internally reviewed: image hashing, a price benchmark per area, Arabic text rules, a no-retention mode so uploaded adverts are not stored.</p><p>Then came the rights audit. The listings it needs to be useful come from portals whose terms do not permit redistribution, and the open datasets cover far fewer adverts than the market does. Publishing a demo would mean republishing listing data we have no right to redistribute, and publishing a checker that only works on a sample nobody can reproduce would be worse than not publishing it.</p><p>So it stays in development. There is no live link, no screenshot, and no accuracy figure, because there is nothing honest to measure it against yet.</p><h2><span class="num">03</span>What would make it publishable</h2>
+<p>A data agreement with a portal, or a corpus of adverts collected with consent from people who were actually defrauded.</p><p>A labelled set of confirmed scams and confirmed genuine adverts from the same market and the same months, so the precision and recall mean something.</p><p>A clear line about what the tool is: a second opinion before paying a deposit, not a guarantee that a flat exists.</p><h2><span class="num">04</span>Limitations</h2>
+<div class="limits"><ul><li>Not published: no demo, no repository, no measured performance.</li><li>It depends on listing data whose redistribution rights are unresolved.</li><li>Without a labelled set of real frauds, any accuracy claim would be invented, so none is made.</li><li>A scam checker that produces false alarms has a real cost: it can push someone away from a genuine cheap flat.</li><li>This is the project's current state, and the portfolio says so rather than padding the count.</li></ul></div>
+    </div>
+    <div class="links-row"><a class="btn btn-ghost" href="/#contact">Ask me about this one</a></div>
+    <nav class="pager" aria-label="Project navigation"><a href="/projects/trashnet.html"><span class="k">Previous</span><span class="t">TrashNet: waste classification from scratch</span></a></nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Kareem Mahmoud, 2026. Built by hand: static HTML and CSS, no framework, no trackers, no cookies, no external requests.</span>
+    <span><a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

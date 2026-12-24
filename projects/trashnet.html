@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrashNet: waste classification from scratch - Kareem Mahmoud</title>
+<meta name="description" content="Six classes of household waste, 2,527 photos, one CNN trained from scratch with no pretrained weights. 68.4% of held-out photos right, against 47.9% for a.">
+<meta name="author" content="Kareem Mahmoud">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/projects/trashnet.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mahmoud">
+<meta property="og:title" content="TrashNet: waste classification from scratch - Kareem Mahmoud">
+<meta property="og:description" content="Six classes of household waste, 2,527 photos, one CNN trained from scratch with no pretrained weights. 68.4% of held-out photos right, against 47.9% for a.">
+<meta property="og:url" content="https://kareem-mahmoud-a.github.io/projects/trashnet.html">
+<meta property="og:image" content="https://kareem-mahmoud-a.github.io/img/trashnet.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TrashNet: waste classification from scratch - Kareem Mahmoud">
+<meta name="twitter:description" content="Six classes of household waste, 2,527 photos, one CNN trained from scratch with no pretrained weights. 68.4% of held-out photos right, against 47.9% for a.">
+<meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/img/trashnet.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">K</span> Kareem Mahmoud</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="ghost-link" href="https://github.com/Kareem-mahmoud-A">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <article class="article">
+    <a class="back" href="/#work">&larr; All projects</a>
+    <h1>Which bin does this belong in, and where the model gets it wrong</h1>
+    <p class="deck">What can a small CNN learn from 1,768 photos of rubbish on a CPU?</p>
+    <div class="meta">
+  <div><span class="k">Status</span><span class="v live">Live</span></div>
+  <div><span class="k">Category</span><span class="v">Vision</span></div>
+  <div><span class="k">Year</span><span class="v">2026</span></div>
+  <div><span class="k">Built with</span><span class="v">PyTorch, CNN from scratch, computer vision</span></div>
+</div>
+    <figure class="hero-shot"><img src="/img/trashnet.webp" alt="The waste classifier demo: held-out photos with true and predicted recycling class" width="1200" height="750" decoding="async"></figure><p class="caption">The demo lists held-out photos and what the network confused, filterable by true and predicted class.</p>
+    <div class="result"><span class="k">Result</span><span class="n">68.4%</span><p>of 380 held-out photos classified correctly, macro-F1 0.672 and top-3 93.4%, against 47.9% for a pixel-and-colour baseline. No pretrained weights: this measures what a small network learns from 1,768 photos.</p></div>
+    <div class="prose">
+      <h2><span class="num">01</span>Problem</h2>
+<p>Put a used object in front of a camera. Can a model tell you which bin it belongs in: cardboard, glass, metal, paper, plastic, or general trash?</p><p>The average accuracy is not the interesting part. Which classes get confused, and whether the rare class is learnable at all, is.</p><h2><span class="num">02</span>Data</h2>
+<p>TrashNet, collected by Gary Thung and Mindy Yang for Stanford CS 229 in 2016, MIT licensed: 2,527 photos resized to 512x384, in six classes. Cardboard 403, glass 501, metal 410, paper 594, plastic 482 and trash 137.</p><p>The split is stratified 70/15/15 at seed 42: 1,768 train, 379 validation, 380 test. Model selection used validation macro-F1 only, and the test set was not touched until the end.</p><p>Read the setting carefully before reading the numbers: every photo is one object on a white posterboard in sunlight or room light. That is a clean, studio-ish problem, not a bin of mixed, crumpled, wet waste.</p><h2><span class="num">03</span>Method</h2>
+<p>Two models. A <strong>baseline</strong> of logistic regression on raw pixels: each photo shrunk to 32x32, flattened, plus 16-bin colour histograms per channel. That is the just-look-at-the-colours reference.</p><p>The <strong>model</strong> is a small CNN from scratch: four blocks of conv3x3, batch-norm and ReLU (32, 64, 128 channels), global average pooling, dropout 0.3, a linear layer to six classes. 288,678 parameters at 64x64 input.</p><p>Training used class-weighted cross-entropy because the trash class is 5% of the data, random horizontal flips and shifts up to 6 px, AdamW at 2e-3 with cosine decay, batch 32, 30 epochs, on one CPU. The best epoch was 21, at validation macro-F1 0.714.</p><p>No pretrained weights, and that is deliberate. It is also the main limit of the result.</p><h2><span class="num">04</span>Results, honestly</h2>
+<p>68.4% accuracy and macro-F1 0.672 against a 47.9% baseline is a real gap, and it is still not a usable recycling classifier. Published TrashNet results with ImageNet-pretrained backbones reach roughly 90% or better, so this is a measurement of a from-scratch model, not a claim about the state of the art.</p><p>The confusion is specific and worth naming: the network over-flags the trash class, which is the smallest one, and it cannot reliably separate glass from plastic. Both are visible in the demo, which exists to show the failures rather than hide them.</p><h2><span class="num">05</span>The numbers</h2>
+<p>Held-out test set, 380 photos, never seen in training or model selection.</p>
+<div class="tablewrap"><table><caption class="sr">Held-out test set, 380 photos, never seen in training or model selection.</caption><thead><tr><th>Model</th><th class="num">Accuracy</th><th class="num">Macro-F1</th><th class="num">Top-3</th></tr></thead><tbody><tr><td>Logistic regression, pixels + colour</td><td class="num">47.9%</td><td class="num">0.455</td><td class="num">-</td></tr><tr class="best"><td>CNN from scratch, 64x64, 30 epochs</td><td class="num">68.4%</td><td class="num">0.672</td><td class="num">93.4%</td></tr></tbody></table></div><h2><span class="num">06</span>Limitations</h2>
+<div class="limits"><ul><li>No pretrained weights. This is the honest reason the number is 68% and not 90%.</li><li>Single objects on a white background. A real bin has mixed, overlapping, wet waste in bad light.</li><li>The trash class has 137 photos, so its errors dominate macro-F1 and it is the class the model over-predicts.</li><li>Glass and plastic are confused with each other, which is the pair that matters most for actual recycling.</li><li>A CPU-only training budget capped the model size and the number of epochs.</li><li>The photos are not in the repository, so reproducing the run needs the external download.</li></ul></div>
+    </div>
+    <div class="links-row"><a class="btn btn-primary" href="https://kareem-mahmoud-a.github.io/trashnet-waste-classifier/">Open the live demo</a><a class="btn btn-ghost" href="https://github.com/Kareem-mahmoud-A/trashnet-waste-classifier">Source on GitHub</a></div>
+    <nav class="pager" aria-label="Project navigation"><a href="/projects/pm25.html"><span class="k">Previous</span><span class="t">Cairo PM2.5, 24 hours ahead</span></a><a class="next" href="/projects/real-or-not.html"><span class="k">Next</span><span class="t">Real or Not: Egyptian listing scam checker</span></a></nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Kareem Mahmoud, 2026. Built by hand: static HTML and CSS, no framework, no trackers, no cookies, no external requests.</span>
+    <span><a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

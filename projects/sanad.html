@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanad: Arabic news classification - Kareem Mahmoud</title>
+<meta name="description" content="SANAD: articles from three Arabic news portals, seven categories. TF-IDF with a linear SVM classifies 95.4% of held-out articles correctly, and the demo.">
+<meta name="author" content="Kareem Mahmoud">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/projects/sanad.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mahmoud">
+<meta property="og:title" content="Sanad: Arabic news classification - Kareem Mahmoud">
+<meta property="og:description" content="SANAD: articles from three Arabic news portals, seven categories. TF-IDF with a linear SVM classifies 95.4% of held-out articles correctly, and the demo.">
+<meta property="og:url" content="https://kareem-mahmoud-a.github.io/projects/sanad.html">
+<meta property="og:image" content="https://kareem-mahmoud-a.github.io/img/sanad.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sanad: Arabic news classification - Kareem Mahmoud">
+<meta name="twitter:description" content="SANAD: articles from three Arabic news portals, seven categories. TF-IDF with a linear SVM classifies 95.4% of held-out articles correctly, and the demo.">
+<meta name="twitter:image" content="https://kareem-mahmoud-a.github.io/img/sanad.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">K</span> Kareem Mahmoud</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="ghost-link" href="https://github.com/Kareem-mahmoud-A">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <article class="article">
+    <a class="back" href="/#work">&larr; All projects</a>
+    <h1>Sorting 141,600 Arabic articles into seven topics</h1>
+    <p class="deck">Can a simple model classify Arabic news well enough to trust, and where does it fail?</p>
+    <div class="meta">
+  <div><span class="k">Status</span><span class="v live">Live</span></div>
+  <div><span class="k">Category</span><span class="v">Retrieval & NLP</span></div>
+  <div><span class="k">Year</span><span class="v">2026</span></div>
+  <div><span class="k">Built with</span><span class="v">Python, scikit-learn, TF-IDF</span></div>
+</div>
+    <figure class="hero-shot"><img src="/img/sanad.webp" alt="The Sanad demo page: held-out articles with true and predicted topic, filtered to the mistakes" width="1200" height="750" decoding="async"></figure><p class="caption">The demo, filtered to the errors. 1,500 held-out articles with their true topic, predicted topic and confidence.</p>
+    <div class="result"><span class="k">Result</span><span class="n">95.4%</span><p>of 14,160 held-out articles land in the right category, with macro-F1 0.949 and 99.5% top-3. A fine-tuned transformer was also attempted and lost, and the README explains why instead of hiding it.</p></div>
+    <div class="prose">
+      <h2><span class="num">01</span>Problem</h2>
+<p>Arabic news arrives unlabelled and mixed. Sorting it by topic is the first step in almost every downstream task, from search to summarisation.</p><p>The interesting question is not the average accuracy. It is which classes the model confuses, and whether the smallest ones are learnable at all.</p><h2><span class="num">02</span>Data</h2>
+<p>SANAD: 141,600 articles after cleaning, from AlKhaleej, AlArabiya and Akhbarona, in seven categories.</p><p>The split is stratified: 113,280 training, 14,160 validation, 14,160 test. The class balance is lopsided, Finance at 39,273 and Culture at 6,735, which is why <strong>macro-F1 is the headline metric</strong> and not accuracy. A model that ignored the two smallest classes could still look respectable on accuracy alone.</p><p>SANAD is published under CC BY 4.0. The data is 320 MB of text and is not committed to the repository; the README gives the download and the citation.</p><h2><span class="num">03</span>Method</h2>
+<p>Arabic needs its own normalisation before any vectoriser sees it: alef forms, final ya, ta-marbuta, diacritics and tatweel all have to be unified or the same word becomes three different features.</p><p>After normalisation the model is deliberately simple: TF-IDF into a linear SVM. It trains in seconds on a CPU and it is inspectable, which matters more here than squeezing out another point.</p><p>A fine-tuned transformer was attempted on the same split. It lost to the SVM on this hardware, and rather than dropping the experiment the repository keeps its number and the explanation.</p><h2><span class="num">04</span>The demo</h2>
+<p>The demo is not a search box that returns a confident label. It shows 1,500 held-out articles with their true topic, the predicted topic and the confidence, and lets you filter to only the mistakes, or by class, or search the Arabic text.</p><p>Reading the failures is the point. It is how you find out that the model confuses Religion with Culture, or that a short sports brief with political framing goes the wrong way.</p><h2><span class="num">05</span>The numbers</h2>
+<p>Held-out test set, 14,160 articles.</p>
+<div class="tablewrap"><table><caption class="sr">Held-out test set, 14,160 articles.</caption><thead><tr><th>Model</th><th class="num">Accuracy</th><th class="num">Macro-F1</th><th class="num">Top-3</th></tr></thead><tbody><tr class="best"><td>TF-IDF + linear SVM (shipped)</td><td class="num">95.4%</td><td class="num">0.949</td><td class="num">99.5%</td></tr><tr><td>Fine-tuned transformer</td><td>below the SVM on this machine</td><td>documented</td><td class="num">-</td></tr></tbody></table></div><h2><span class="num">06</span>Limitations</h2>
+<div class="limits"><ul><li>Seven topics from three portals is a narrow slice of Arabic news. Dialectal social text or short posts are a different distribution.</li><li>Accuracy is reported on a stratified split of the same corpus, not on articles from a portal the model has never seen.</li><li>The transformer result reflects the hardware it was trained on, not the ceiling of the approach.</li><li>The model has no notion of what an article means. It classifies on surface vocabulary, so a topic shift in the vocabulary will move it.</li><li>The data is 320 MB and is not in the repository, so reproducing the numbers needs the external download.</li></ul></div>
+    </div>
+    <div class="links-row"><a class="btn btn-primary" href="https://kareem-mahmoud-a.github.io/sanad-arabic-news-classifier/">Open the live demo</a><a class="btn btn-ghost" href="https://github.com/Kareem-mahmoud-A/sanad-arabic-news-classifier">Source on GitHub</a></div>
+    <nav class="pager" aria-label="Project navigation"><a href="/projects/medical.html"><span class="k">Previous</span><span class="t">Clinical assessment assistant, Arabic, in the browser</span></a><a class="next" href="/projects/nids.html"><span class="k">Next</span><span class="t">Network intrusion detection at a 1% alert budget</span></a></nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Kareem Mahmoud, 2026. Built by hand: static HTML and CSS, no framework, no trackers, no cookies, no external requests.</span>
+    <span><a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
