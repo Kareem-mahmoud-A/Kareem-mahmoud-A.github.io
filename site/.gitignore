@@ -1,0 +1,6 @@
+node_modules/
+dist/
+shot.mjs
+diag*.mjs
+kb*.mjs
+stranger.mjs
