@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail sales performance — Kareem Mahmoud</title>
+<meta name="description" content="Where a wholesaler's revenue actually comes from, how concentrated it is in a handful of products and customers, and what comes back as cancellations.">
+<meta name="author" content="Kareem Mahmoud">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/dashboards/retail-sales/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Retail sales performance — Kareem Mahmoud">
+<meta property="og:description" content="Where a wholesaler's revenue actually comes from, how concentrated it is in a handful of products and customers, and what comes back as cancellations.">
+<meta property="og:url" content="https://kareem-mahmoud-a.github.io/dashboards/retail-sales/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0a0c10; --panel:#11151c; --panel2:#151a23; --line:#1f2632; --line2:#2a3242;
+  --ink:#e9edf4; --muted:#8d97a9; --dim:#66707f;
+  --teal:#3fd0c9; --teal-d:#1b7f7a; --amber:#f0a92e; --red:#f2675f; --violet:#8b7cf6; --blue:#4f9cf0;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 64px}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 0 14px;border-bottom:1px solid var(--line);margin-bottom:26px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--teal),#2b8b86);
+  display:grid;place-items:center;color:#04201f;font-weight:800;font-size:13px}
+.brand small{color:var(--muted);font-weight:500}
+.top nav{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+
+/* ---------- header ---------- */
+h1{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px;font-weight:650}
+.q{font-size:17px;color:#c3cbd9;margin:0 0 18px;max-width:840px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{font-size:12.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line);
+  padding:5px 10px;border-radius:999px}
+.chip b{color:#cdd5e2;font-weight:600}
+
+/* ---------- filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:22px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.f select,.f input[type=number]{background:var(--panel2);color:var(--ink);border:1px solid var(--line2);
+  border-radius:8px;padding:7px 9px;font-size:13.5px;min-width:120px;font-family:inherit}
+.f input[type=range]{width:150px;accent-color:var(--teal)}
+.f .val{font-family:var(--mono);font-size:12.5px;color:var(--teal)}
+.reset{margin-left:auto;background:none;border:1px solid var(--line2);color:var(--muted);
+  border-radius:8px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.reset:hover{color:var(--ink);border-color:var(--muted)}
+
+/* ---------- kpis ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.kpi .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:7px}
+.kpi .v{font-size:25px;font-weight:640;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:5px}
+.kpi .s b{color:var(--teal);font-weight:600}
+.kpi .s.bad b{color:var(--red)}
+
+/* ---------- panels ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.grid .wide{grid-column:1/-1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px;min-width:0}
+.panel h3{margin:0 0 2px;font-size:15px;font-weight:600;letter-spacing:-.1px;display:flex;gap:8px;align-items:center}
+.panel .cap{margin:0 0 10px;font-size:12.5px;color:var(--muted);max-width:96%}
+.tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);
+  border:1px solid var(--line2);border-radius:5px;padding:2px 6px;font-weight:600}
+.chart{width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{fill:var(--dim);font-size:11px;font-family:var(--mono)}
+.gl{stroke:var(--line);stroke-width:1}
+.lbl{fill:#aab4c4;font-size:11.5px}
+.vl{fill:#dfe6f0;font-size:11px;font-family:var(--mono)}
+.hit{fill:transparent;cursor:default}
+.empty{padding:28px 0;text-align:center;color:var(--dim);font-size:13px}
+
+/* ---------- findings ---------- */
+.findings{margin:26px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.findings h2{font-size:16px;margin:0 0 12px;font-weight:600}
+.findings ol{margin:0;padding-left:20px;color:#c7cfdc}
+.findings li{margin-bottom:9px}
+.findings li b{color:var(--ink)}
+.num{font-family:var(--mono);color:var(--teal)}
+
+/* ---------- method ---------- */
+.method{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.method h2{font-size:16px;margin:0 0 10px;font-weight:600}
+.method p{color:var(--muted);font-size:13.5px;margin:0 0 12px;max-width:900px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+td.n{text-align:right;font-family:var(--mono);color:#c9d2e0;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+#tip{position:fixed;pointer-events:none;background:#05070a;border:1px solid var(--line2);border-radius:8px;
+  padding:7px 9px;font-size:12px;color:#dfe6f0;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;transition:opacity .1s;
+  z-index:50;max-width:260px;line-height:1.4}
+#tip b{color:#fff;font-family:var(--mono)}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  h1{font-size:24px}
+  .q{font-size:15.5px}
+  .filters{gap:10px}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .panel,.kpi,.findings,.method,.filters{background:#fff;border-color:#ddd}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark">KM</span> Kareem Mahmoud <small>· data dashboards</small></div>
+    <nav><a href="https://kareem-mahmoud-a.github.io/">Portfolio</a><a href="#findings">Findings</a><a href="#method">Method</a></nav>
+  </div>
+
+  <h1>Retail sales performance</h1>
+  <p class="q">A two-year giftware wholesaler: where does the money actually come from, and how much of it comes back?</p>
+  <div class="chips" id="chips"></div>
+
+  <div class="filters" id="filters"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="findings" id="findings"></div>
+  <div class="method" id="method"></div>
+
+  <footer>
+    <span>Built by Kareem Mahmoud · Two years of invoices from a UK giftware wholesaler</span>
+    <span id="src"></span>
+  </footer>
+</div>
+<div id="tip"></div>
+
+<script>window.DATA = {"meta":{"title":"Retail sales performance","question":"A two-year giftware wholesaler: where does the money actually come from, and how much of it comes back?","source":"Online Retail II, UCI Machine Learning Repository","source_url":"https://archive.ics.uci.edu/dataset/502/online+retail+ii","period":"2009-12 to 2011-12","raw_rows":1067371,"clean_rows":1021127,"currency":"GBP","cleaning":[{"step":"raw invoice lines","rows":1067371,"note":"Dec 2009 - Dec 2011, two yearly sheets"},{"step":"exact duplicate lines removed","rows":34335,"note":"34,335 duplicates"},{"step":"non-merchandise stock codes removed","rows":5981,"note":"postage, carriage, bank charges, adjustments, gift vouchers"},{"step":"lines with price <= 0 removed","rows":5928,"note":"write-offs and free items, they carry no revenue"},{"step":"lines with zero quantity removed","rows":0,"note":""},{"step":"sales lines","rows":1003213,"note":""},{"step":"cancellation lines kept as returns","rows":17914,"note":""},{"step":"sales lines with no customer id","rows":226636,"note":"22.6% of lines, kept for revenue only"}]},"kpi":{"gross":19642676,"returns":716426,"net":18926250,"return_rate":3.65,"orders":39516,"aov":497.08,"customers":5852,"repeat_share":96.7,"one_time_customers":1618,"one_time_share":27.6,"deciles":[63.9,13.3,7.8,5.1,3.5,2.5,1.7,1.2,0.7,0.4],"accounts_share":14.0,"pareto":{"products":4877,"top1":19.0,"top5":46.4,"top10":62.5,"top20":78.6,"curve":[[0,1.7],[5,46.5],[10,62.5],[15,72.0],[20,78.6],[25,83.5],[30,87.2],[35,90.1],[40,92.4],[45,94.2],[50,95.7],[55,96.9],[60,97.8],[65,98.5],[70,99.1],[75,99.5],[80,99.7],[85,99.9],[90,100.0],[95,100.0],[100,100.0]]}},"monthly":{"months":["2009-12","2010-01","2010-02","2010-03","2010-04","2010-05","2010-06","2010-07","2010-08","2010-09","2010-10","2010-11","2010-12","2011-01","2011-02","2011-03","2011-04","2011-05","2011-06","2011-07","2011-08","2011-09","2011-10","2011-11","2011-12"],"gross":[797738,612271,537894,761666,646233,643474,696439,632967,674037,869224,1094358,1429553,775572,670362,507783,689708,515355,739914,737559,688145,724197,1028314,1103311,1452113,614488],"returns":[19558,7466,12575,9604,10025,37193,26337,17133,12398,27686,25451,35099,17548,91525,8336,10504,33316,8948,13714,11407,22927,16981,41613,24991,174091],"orders":[1666,1049,1189,1647,1435,1484,1612,1507,1402,1789,2244,2719,1550,1081,1093,1440,1235,1668,1525,1452,1339,1818,2005,2751,816]},"country_cube":[["2009-12","Australia","sale",271,2],["2009-12","Denmark","sale",1366,2],["2009-12","EIRE","sale",18946,19],["2009-12","France","sale",5874,13],["2009-12","Germany","sale",8768,17],["2009-12","Netherlands","sale",15046,6],["2009-12","Other","sale",12260,17],["2009-12","Spain","sale",7754,5],["2009-12","Sweden","sale",285,1],["2009-12","Switzerland","sale",469,1],["2009-12","United Kingdom","sale",726699,1583],["2010-01","Denmark","sale",7871,2],["2010-01","EIRE","sale",58669,13],["2010-01","France","sale",7316,8],["2010-01","Germany","sale",11261,17],["2010-01","Netherlands","sale",29168,6],["2010-01","Other","sale",11213,16],["2010-01","Spain","sale",2121,4],["2010-01","Sweden","sale",1582,3],["2010-01","United Kingdom","sale",483070,980],["2010-02","Australia","sale",1030,3],["2010-02","Denmark","sale",19810,2],["2010-02","EIRE","sale",20415,16],["2010-02","France","sale",8073,16],["2010-02","Germany","sale",7971,26],["2010-02","Netherlands","sale",17210,8],["2010-02","Other","sale",8391,17],["2010-02","Spain","sale",442,3],["2010-02","Sweden","sale",8163,7],["2010-02","Switzerland","sale",398,1],["2010-02","United Kingdom","sale",445991,1090],["2010-03","Australia","sale",429,2],["2010-03","Denmark","sale",7595,2],["2010-03","EIRE","sale",21778,24],["2010-03","France","sale",8008,16],["2010-03","Germany","sale",15347,27],["2010-03","Netherlands","sale",24241,14],["2010-03","Other","sale",12293,23],["2010-03","Spain","sale",1448,6],["2010-03","Sweden","sale",1334,6],["2010-03","Switzerland","sale",832,3],["2010-03","United Kingdom","sale",668360,1524],["2010-04","Australia","sale",631,2],["2010-04","Denmark","sale",748,1],["2010-04","EIRE","sale",23333,18],["2010-04","France","sale",7145,11],["2010-04","Germany","sale",21667,30],["2010-04","Netherlands","sale",6337,9],["2010-04","Other","sale",12584,18],["2010-04","Spain","sale",722,2],["2010-04","Sweden","sale",15868,14],["2010-04","Switzerland","sale",1820,2],["2010-04","United Kingdom","sale",555378,1328],["2010-05","Australia","sale",1313,4],["2010-05","EIRE","sale",18636,18],["2010-05","France","sale",13299,16],["2010-05","Germany","sale",8100,17],["2010-05","Netherlands","sale",22222,8],["2010-05","Other","sale",13239,20],["2010-05","Spain","sale",2373,5],["2010-05","Sweden","sale",3557,10],["2010-05","Switzerland","sale",9745,5],["2010-05","United Kingdom","sale",550992,1381],["2010-06","Australia","sale",3215,3],["2010-06","Denmark","sale",2624,4],["2010-06","EIRE","sale",22449,23],["2010-06","France","sale",8440,21],["2010-06","Germany","sale",14373,26],["2010-06","Netherlands","sale",24135,8],["2010-06","Other","sale",15137,24],["2010-06","Spain","sale",2296,2],["2010-06","Sweden","sale",874,2],["2010-06","Switzerland","sale",2362,2],["2010-06","United Kingdom","sale",600534,1497],["2010-07","Australia","sale",631,2],["2010-07","Denmark","sale",556,1],["2010-07","EIRE","sale",34596,27],["2010-07","France","sale",7267,15],["2010-07","Germany","sale",18227,24],["2010-07","Netherlands","sale",5384,9],["2010-07","Other","sale",11991,19],["2010-07","Spain","sale",1079,3],["2010-07","Sweden","sale",2391,2],["2010-07","Switzerland","sale",570,3],["2010-07","United Kingdom","sale",550276,1402],["2010-08","Australia","sale",176,1],["2010-08","Denmark","sale",2553,3],["2010-08","EIRE","sale",25406,27],["2010-08","France","sale",16285,10],["2010-08","Germany","sale",8982,22],["2010-08","Netherlands","sale",24882,10],["2010-08","Other","sale",10328,15],["2010-08","Spain","sale",1091,4],["2010-08","Sweden","sale",2313,3],["2010-08","Switzerland","sale",1898,3],["2010-08","United Kingdom","sale",580124,1304],["2010-09","Australia","sale",786,2],["2010-09","Denmark","sale",1725,3],["2010-09","EIRE","sale",35872,32],["2010-09","France","sale",12315,22],["2010-09","Germany","sale",16161,31],["2010-09","Netherlands","sale",44773,14],["2010-09","Other","sale",24347,44],["2010-09","Spain","sale",3266,6],["2010-09","Sweden","sale",2820,4],["2010-09","Switzerland","sale",2274,4],["2010-09","United Kingdom","sale",724886,1627],["2010-10","Australia","sale",2979,8],["2010-10","Denmark","sale",323,1],["2010-10","EIRE","sale",42246,42],["2010-10","France","sale",14395,28],["2010-10","Germany","sale",19381,34],["2010-10","Netherlands","sale",16858,10],["2010-10","Other","sale",23825,36],["2010-10","Spain","sale",13566,9],["2010-10","Sweden","sale",8769,8],["2010-10","Switzerland","sale",8150,6],["2010-10","United Kingdom","sale",943866,2062],["2010-11","Australia","sale",18236,4],["2010-11","Denmark","sale",4042,3],["2010-11","EIRE","sale",30216,40],["2010-11","France","sale",18182,40],["2010-11","Germany","sale",27669,39],["2010-11","Netherlands","sale",35630,21],["2010-11","Other","sale",30090,50],["2010-11","Spain","sale",5902,7],["2010-11","Sweden","sale",1534,5],["2010-11","Switzerland","sale",12441,5],["2010-11","United Kingdom","sale",1245613,2505],["2010-12","Australia","sale",965,3],["2010-12","Denmark","sale",1138,1],["2010-12","EIRE","sale",9683,17],["2010-12","France","sale",8530,20],["2010-12","Germany","sale",13244,29],["2010-12","Netherlands","sale",8754,3],["2010-12","Other","sale",21328,29],["2010-12","Spain","sale",1704,4],["2010-12","Sweden","sale",3834,2],["2010-12","Switzerland","sale",1225,2],["2010-12","United Kingdom","sale",705167,1440],["2011-01","Australia","sale",9018,9],["2011-01","EIRE","sale",21704,7],["2011-01","France","sale",16174,28],["2011-01","Germany","sale",15297,31],["2011-01","Netherlands","sale",26596,5],["2011-01","Other","sale",18726,21],["2011-01","Spain","sale",9694,8],["2011-01","Sweden","sale",3286,2],["2011-01","Switzerland","sale",4031,3],["2011-01","United Kingdom","sale",545835,967],["2011-02","Australia","sale",14695,5],["2011-02","Denmark","sale",363,1],["2011-02","EIRE","sale",12039,13],["2011-02","France","sale",7688,21],["2011-02","Germany","sale",8825,19],["2011-02","Netherlands","sale",22832,5],["2011-02","Other","sale",18898,29],["2011-02","Spain","sale",1723,4],["2011-02","Sweden","sale",470,1],["2011-02","Switzerland","sale",2375,5],["2011-02","United Kingdom","sale",417876,990],["2011-03","Australia","sale",17224,3],["2011-03","Denmark","sale",3979,1],["2011-03","EIRE","sale",18323,21],["2011-03","France","sale",13685,25],["2011-03","Germany","sale",12863,31],["2011-03","Netherlands","sale",22206,8],["2011-03","Other","sale",19054,35],["2011-03","Spain","sale",4775,8],["2011-03","Sweden","sale",4681,3],["2011-03","Switzerland","sale",1590,3],["2011-03","United Kingdom","sale",571329,1302],["2011-04","Australia","sale",422,1],["2011-04","EIRE","sale",7270,11],["2011-04","France","sale",3899,12],["2011-04","Germany","sale",10995,22],["2011-04","Netherlands","sale",2887,3],["2011-04","Other","sale",20562,29],["2011-04","Spain","sale",1646,3],["2011-04","Sweden","sale",649,2],["2011-04","Switzerland","sale",1757,4],["2011-04","United Kingdom","sale",465269,1148],["2011-05","Australia","sale",13638,4],["2011-05","Denmark","sale",480,1],["2011-05","EIRE","sale",17754,22],["2011-05","France","sale",16166,37],["2011-05","Germany","sale",23502,41],["2011-05","Netherlands","sale",28943,11],["2011-05","Other","sale",12499,24],["2011-05","Spain","sale",2698,4],["2011-05","Sweden","sale",2642,3],["2011-05","Switzerland","sale",3450,3],["2011-05","United Kingdom","sale",618143,1518],["2011-06","Australia","sale",25188,4],["2011-06","Denmark","sale",3063,3],["2011-06","EIRE","sale",20713,26],["2011-06","France","sale",14962,31],["2011-06","Germany","sale",12094,24],["2011-06","Netherlands","sale",26753,11],["2011-06","Other","sale",18817,32],["2011-06","Spain","sale",2717,8],["2011-06","Sweden","sale",676,3],["2011-06","Switzerland","sale",7544,4],["2011-06","United Kingdom","sale",605031,1379],["2011-07","Australia","sale",4964,7],["2011-07","Denmark","sale",358,1],["2011-07","EIRE","sale",42239,27],["2011-07","France","sale",9171,22],["2011-07","Germany","sale",14743,31],["2011-07","Netherlands","sale",11,1],["2011-07","Other","sale",22264,28],["2011-07","Spain","sale",7117,9],["2011-07","Sweden","sale",6692,3],["2011-07","Switzerland","sale",3511,6],["2011-07","United Kingdom","sale",577074,1317],["2011-08","Australia","sale",22489,2],["2011-08","Denmark","sale",195,1],["2011-08","EIRE","sale",18044,18],["2011-08","France","sale",12631,27],["2011-08","Germany","sale",17637,37],["2011-08","Netherlands","sale",40328,7],["2011-08","Other","sale",25262,36],["2011-08","Spain","sale",2894,9],["2011-08","Sweden","sale",1150,4],["2011-08","Switzerland","sale",4890,3],["2011-08","United Kingdom","sale",578676,1195],["2011-09","Australia","sale",5107,8],["2011-09","Denmark","sale",4510,3],["2011-09","EIRE","sale",42324,37],["2011-09","France","sale",21898,45],["2011-09","Germany","sale",16549,41],["2011-09","Netherlands","sale",26832,7],["2011-09","Other","sale",18545,30],["2011-09","Spain","sale",4461,8],["2011-09","Sweden","sale",4517,3],["2011-09","Switzerland","sale",7525,5],["2011-09","United Kingdom","sale",876045,1631],["2011-10","Australia","sale",17151,4],["2011-10","Denmark","sale",1275,3],["2011-10","EIRE","sale",23803,31],["2011-10","France","sale",23994,33],["2011-10","Germany","sale",28413,56],["2011-10","Netherlands","sale",40379,14],["2011-10","Other","sale",35946,58],["2011-10","Spain","sale",7965,8],["2011-10","Sweden","sale",5671,2],["2011-10","Switzerland","sale",7251,7],["2011-10","United Kingdom","sale",911464,1789],["2011-11","Australia","sale",7243,6],["2011-11","Denmark","sale",2700,2],["2011-11","EIRE","sale",29813,42],["2011-11","France","sale",29154,64],["2011-11","Germany","sale",24195,64],["2011-11","Netherlands","sale",25640,15],["2011-11","Other","sale",34244,54],["2011-11","Spain","sale",8025,13],["2011-11","Sweden","sale",2322,5],["2011-11","Switzerland","sale",7917,5],["2011-11","United Kingdom","sale",1280859,2481],["2011-12","Denmark","sale",151,1],["2011-12","EIRE","sale",7141,10],["2011-12","France","sale",6539,17],["2011-12","Germany","sale",7024,17],["2011-12","Netherlands","sale",11728,3],["2011-12","Other","sale",10101,21],["2011-12","Spain","sale",288,2],["2011-12","Sweden","sale",238,1],["2011-12","United Kingdom","sale",571277,744],["2009-12","Australia","return",221,3],["2009-12","Denmark","return",17,1],["2009-12","EIRE","return",169,9],["2009-12","France","return",877,9],["2009-12","Germany","return",314,11],["2009-12","Other","return",594,7],["2009-12","Spain","return",3,1],["2009-12","Sweden","return",26,1],["2009-12","United Kingdom","return",17338,337],["2010-01","EIRE","return",620,5],["2010-01","France","return",117,1],["2010-01","Germany","return",509,14],["2010-01","Other","return",26,2],["2010-01","United Kingdom","return",6194,219],["2010-02","Denmark","return",3631,1],["2010-02","EIRE","return",56,5],["2010-02","France","return",43,2],["2010-02","Germany","return",253,15],["2010-02","Netherlands","return",361,1],["2010-02","Other","return",551,4],["2010-02","Spain","return",33,1],["2010-02","United Kingdom","return",7647,190],["2010-03","EIRE","return",224,9],["2010-03","France","return",226,6],["2010-03","Germany","return",321,12],["2010-03","Netherlands","return",210,1],["2010-03","Other","return",249,8],["2010-03","Spain","return",17,1],["2010-03","Sweden","return",57,2],["2010-03","United Kingdom","return",8299,312],["2010-04","EIRE","return",239,5],["2010-04","France","return",40,2],["2010-04","Germany","return",183,7],["2010-04","Other","return",181,6],["2010-04","Spain","return",58,2],["2010-04","Switzerland","return",37,2],["2010-04","United Kingdom","return",9288,239],["2010-05","EIRE","return",94,4],["2010-05","France","return",512,4],["2010-05","Germany","return",369,12],["2010-05","Other","return",237,8],["2010-05","Switzerland","return",15,1],["2010-05","United Kingdom","return",35966,358],["2010-06","Australia","return",26,1],["2010-06","Denmark","return",6,1],["2010-06","EIRE","return",266,5],["2010-06","France","return",120,3],["2010-06","Germany","return",239,5],["2010-06","Netherlands","return",122,2],["2010-06","Other","return",198,5],["2010-06","Switzerland","return",211,1],["2010-06","United Kingdom","return",25148,295],["2010-07","Australia","return",52,2],["2010-07","EIRE","return",1188,6],["2010-07","France","return",32,3],["2010-07","Germany","return",259,12],["2010-07","Other","return",726,7],["2010-07","Spain","return",5,1],["2010-07","Sweden","return",101,1],["2010-07","Switzerland","return",123,2],["2010-07","United Kingdom","return",14646,280],["2010-08","Denmark","return",10,1],["2010-08","EIRE","return",102,5],["2010-08","France","return",421,2],["2010-08","Germany","return",135,7],["2010-08","Netherlands","return",226,1],["2010-08","Other","return",3,1],["2010-08","Spain","return",16,1],["2010-08","Sweden","return",40,1],["2010-08","Switzerland","return",59,1],["2010-08","United Kingdom","return",11384,222],["2010-09","EIRE","return",5097,8],["2010-09","France","return",12133,8],["2010-09","Germany","return",347,15],["2010-09","Netherlands","return",51,1],["2010-09","Other","return",1410,11],["2010-09","Spain","return",21,2],["2010-09","United Kingdom","return",8627,274],["2010-10","Denmark","return",50,1],["2010-10","EIRE","return",215,8],["2010-10","France","return",601,6],["2010-10","Germany","return",411,17],["2010-10","Netherlands","return",28,1],["2010-10","Other","return",455,11],["2010-10","Spain","return",4734,1],["2010-10","Switzerland","return",78,1],["2010-10","United Kingdom","return",18879,360],["2010-11","Australia","return",38,2],["2010-11","Denmark","return",184,1],["2010-11","EIRE","return",557,12],["2010-11","France","return",120,6],["2010-11","Germany","return",614,20],["2010-11","Netherlands","return",2269,1],["2010-11","Other","return",1515,19],["2010-11","Spain","return",4107,2],["2010-11","Sweden","return",88,2],["2010-11","United Kingdom","return",25607,479],["2010-12","Australia","return",28,1],["2010-12","EIRE","return",1003,5],["2010-12","France","return",41,3],["2010-12","Germany","return",660,12],["2010-12","Other","return",324,5],["2010-12","Sweden","return",1188,1],["2010-12","United Kingdom","return",14303,274],["2011-01","EIRE","return",198,2],["2011-01","France","return",183,9],["2011-01","Germany","return",459,9],["2011-01","Other","return",491,9],["2011-01","Spain","return",66,1],["2011-01","United Kingdom","return",90128,217],["2011-02","Australia","return",68,1],["2011-02","EIRE","return",2575,2],["2011-02","France","return",41,4],["2011-02","Germany","return",576,12],["2011-02","Netherlands","return",35,1],["2011-02","Other","return",20,2],["2011-02","Spain","return",21,1],["2011-02","Switzerland","return",12,1],["2011-02","United Kingdom","return",4989,167],["2011-03","Australia","return",169,1],["2011-03","EIRE","return",40,3],["2011-03","France","return",73,3],["2011-03","Germany","return",223,10],["2011-03","Other","return",233,7],["2011-03","Spain","return",36,1],["2011-03","Sweden","return",180,1],["2011-03","United Kingdom","return",9550,255],["2011-04","Australia","return",438,2],["2011-04","France","return",133,4],["2011-04","Germany","return",129,7],["2011-04","Other","return",1821,7],["2011-04","Switzerland","return",255,3],["2011-04","United Kingdom","return",30539,197],["2011-05","Australia","return",10,1],["2011-05","EIRE","return",87,5],["2011-05","France","return",52,3],["2011-05","Germany","return",162,9],["2011-05","Other","return",16,2],["2011-05","Sweden","return",17,2],["2011-05","Switzerland","return",43,1],["2011-05","United Kingdom","return",8562,244],["2011-06","Australia","return",23,1],["2011-06","EIRE","return",1083,5],["2011-06","France","return",357,3],["2011-06","Germany","return",157,8],["2011-06","Netherlands","return",15,1],["2011-06","Other","return",171,8],["2011-06","Switzerland","return",22,1],["2011-06","United Kingdom","return",11886,272],["2011-07","Australia","return",197,2],["2011-07","EIRE","return",49,4],["2011-07","France","return",111,3],["2011-07","Germany","return",328,9],["2011-07","Other","return",11,2],["2011-07","Spain","return",47,1],["2011-07","Switzerland","return",102,1],["2011-07","United Kingdom","return",10563,214],["2011-08","Denmark","return",135,1],["2011-08","EIRE","return",4641,7],["2011-08","France","return",22,1],["2011-08","Germany","return",179,8],["2011-08","Netherlands","return",360,1],["2011-08","Other","return",205,10],["2011-08","Spain","return",16,1],["2011-08","Sweden","return",10,1],["2011-08","Switzerland","return",88,5],["2011-08","United Kingdom","return",17271,205],["2011-09","Australia","return",75,1],["2011-09","EIRE","return",442,13],["2011-09","France","return",211,6],["2011-09","Germany","return",353,15],["2011-09","Other","return",12,2],["2011-09","Spain","return",26,1],["2011-09","Switzerland","return",30,4],["2011-09","United Kingdom","return",15832,257],["2011-10","Denmark","return",35,1],["2011-10","EIRE","return",1010,6],["2011-10","France","return",131,7],["2011-10","Germany","return",407,14],["2011-10","Other","return",1900,7],["2011-10","Spain","return",3558,3],["2011-10","Switzerland","return",31,2],["2011-10","United Kingdom","return",34541,268],["2011-11","Australia","return",174,1],["2011-11","EIRE","return",325,11],["2011-11","France","return",914,11],["2011-11","Germany","return",949,17],["2011-11","Other","return",500,11],["2011-11","Spain","return",145,2],["2011-11","Sweden","return",30,2],["2011-11","United Kingdom","return",21955,341],["2011-12","EIRE","return",18,2],["2011-12","France","return",148,2],["2011-12","Germany","return",179,5],["2011-12","Other","return",530,8],["2011-12","Spain","return",45,1],["2011-12","Sweden","return",238,1],["2011-12","United Kingdom","return",172934,118]],"product_cube":[["2009-12","15056BL","sale",8672],["2009-12","15056N","sale",5993],["2009-12","20685","sale",3590],["2009-12","20725","sale",1624],["2009-12","20727","sale",1109],["2009-12","20914","sale",2331],["2009-12","21137","sale",2381],["2009-12","21175","sale",1954],["2009-12","21181","sale",2615],["2009-12","21212","sale",2567],["2009-12","21232","sale",4347],["2009-12","21523","sale",2330],["2009-12","21621","sale",1089],["2009-12","21731","sale",2467],["2009-12","21733","sale",2896],["2009-12","21754","sale",2632],["2009-12","21843","sale",4621],["2009-12","21928","sale",1130],["2009-12","21929","sale",1378],["2009-12","21931","sale",1878],["2009-12","22086","sale",10169],["2009-12","22090","sale",625],["2009-12","22111","sale",8028],["2009-12","22112","sale",5360],["2009-12","22114","sale",6323],["2009-12","22138","sale",3268],["2009-12","22139","sale",3853],["2009-12","22178","sale",1109],["2009-12","22189","sale",3015],["2009-12","22197","sale",1195],["2009-12","22355","sale",909],["2009-12","47566","sale",593],["2009-12","48138","sale",27],["2009-12","48185","sale",2612],["2009-12","48187","sale",2537],["2009-12","48194","sale",2300],["2009-12","71477","sale",2697],["2009-12","79321","sale",2279],["2009-12","84078A","sale",934],["2009-12","84347","sale",4355],["2009-12","84879","sale",7624],["2009-12","84946","sale",3061],["2009-12","85099B","sale",6702],["2009-12","85099C","sale",2377],["2009-12","85099F","sale",1684],["2009-12","85123A","sale",17255],["2009-12","OTHER","sale",639241],["2010-01","15056BL","sale",4479],["2010-01","15056N","sale",2772],["2010-01","20685","sale",3269],["2010-01","20725","sale",2331],["2010-01","20727","sale",1087],["2010-01","20914","sale",3194],["2010-01","21137","sale",734],["2010-01","21175","sale",890],["2010-01","21181","sale",1165],["2010-01","21212","sale",1980],["2010-01","21232","sale",2540],["2010-01","21523","sale",1887],["2010-01","21621","sale",892],["2010-01","21731","sale",952],["2010-01","21733","sale",3902],["2010-01","21754","sale",2043],["2010-01","21843","sale",4554],["2010-01","21928","sale",2195],["2010-01","21929","sale",2175],["2010-01","21931","sale",1628],["2010-01","22086","sale",113],["2010-01","22090","sale",2226],["2010-01","22111","sale",1381],["2010-01","22112","sale",1336],["2010-01","22114","sale",1903],["2010-01","22138","sale",1291],["2010-01","22139","sale",935],["2010-01","22178","sale",645],["2010-01","22189","sale",2020],["2010-01","22197","sale",590],["2010-01","22326","sale",1671],["2010-01","22355","sale",469],["2010-01","22386","sale",192],["2010-01","22411","sale",514],["2010-01","47566","sale",1585],["2010-01","48138","sale",4912],["2010-01","48185","sale",804],["2010-01","48187","sale",977],["2010-01","48194","sale",1439],["2010-01","71477","sale",82],["2010-01","79321","sale",224],["2010-01","84078A","sale",1636],["2010-01","84347","sale",51],["2010-01","84879","sale",2635],["2010-01","84946","sale",685],["2010-01","85099B","sale",6289],["2010-01","85099C","sale",1672],["2010-01","85099F","sale",1793],["2010-01","85123A","sale",14701],["2010-01","OTHER","sale",512833],["2010-02","15056BL","sale",1760],["2010-02","15056N","sale",1654],["2010-02","20685","sale",6399],["2010-02","20725","sale",2160],["2010-02","20727","sale",1309],["2010-02","20914","sale",1684],["2010-02","21137","sale",1730],["2010-02","21175","sale",1168],["2010-02","21181","sale",1629],["2010-02","21212","sale",2063],["2010-02","21232","sale",1853],["2010-02","21523","sale",1623],["2010-02","21621","sale",2014],["2010-02","21623","sale",10],["2010-02","21731","sale",2478],["2010-02","21733","sale",1811],["2010-02","21754","sale",2314],["2010-02","21843","sale",3575],["2010-02","21928","sale",1313],["2010-02","21929","sale",1755],["2010-02","21931","sale",1577],["2010-02","22090","sale",1712],["2010-02","22111","sale",892],["2010-02","22112","sale",678],["2010-02","22114","sale",589],["2010-02","22138","sale",2120],["2010-02","22139","sale",16],["2010-02","22178","sale",479],["2010-02","22189","sale",1800],["2010-02","22197","sale",1174],["2010-02","22326","sale",2590],["2010-02","22355","sale",539],["2010-02","22386","sale",3428],["2010-02","22411","sale",2543],["2010-02","47566","sale",1685],["2010-02","48138","sale",3303],["2010-02","48185","sale",2146],["2010-02","48187","sale",1939],["2010-02","48194","sale",3598],["2010-02","71477","sale",10],["2010-02","79321","sale",113],["2010-02","84078A","sale",1929],["2010-02","84347","sale",15],["2010-02","84879","sale",2686],["2010-02","84946","sale",808],["2010-02","85099B","sale",4716],["2010-02","85099C","sale",2187],["2010-02","85099F","sale",1828],["2010-02","85123A","sale",8031],["2010-02","OTHER","sale",442460],["2010-03","15056BL","sale",1150],["2010-03","15056N","sale",2214],["2010-03","20685","sale",3129],["2010-03","20725","sale",2705],["2010-03","20727","sale",1224],["2010-03","20914","sale",3257],["2010-03","21137","sale",1228],["2010-03","21175","sale",2621],["2010-03","21181","sale",3855],["2010-03","21212","sale",2386],["2010-03","21232","sale",2889],["2010-03","21523","sale",1769],["2010-03","21621","sale",2031],["2010-03","21623","sale",2739],["2010-03","21731","sale",2752],["2010-03","21733","sale",1415],["2010-03","21754","sale",3205],["2010-03","21843","sale",3059],["2010-03","21928","sale",2242],["2010-03","21929","sale",2248],["2010-03","21931","sale",2786],["2010-03","22086","sale",59],["2010-03","22090","sale",1599],["2010-03","22111","sale",555],["2010-03","22112","sale",315],["2010-03","22114","sale",542],["2010-03","22138","sale",2215],["2010-03","22139","sale",1918],["2010-03","22178","sale",1473],["2010-03","22189","sale",2306],["2010-03","22197","sale",1635],["2010-03","22326","sale",2002],["2010-03","22355","sale",673],["2010-03","22386","sale",3150],["2010-03","22411","sale",2276],["2010-03","22423","sale",9865],["2010-03","22457","sale",3636],["2010-03","47566","sale",4787],["2010-03","48138","sale",4216],["2010-03","48185","sale",1851],["2010-03","48187","sale",1602],["2010-03","48194","sale",2103],["2010-03","71477","sale",1305],["2010-03","79321","sale",1587],["2010-03","84078A","sale",1917],["2010-03","84347","sale",10],["2010-03","84879","sale",5230],["2010-03","84946","sale",1153],["2010-03","85099B","sale",5890],["2010-03","85099C","sale",2171],["2010-03","85099F","sale",2512],["2010-03","85123A","sale",14223],["2010-03","OTHER","sale",625982],["2010-04","15056BL","sale",840],["2010-04","15056N","sale",3555],["2010-04","20685","sale",755],["2010-04","20725","sale",2311],["2010-04","20727","sale",2704],["2010-04","20914","sale",2473],["2010-04","21137","sale",1622],["2010-04","21175","sale",1799],["2010-04","21181","sale",2986],["2010-04","21212","sale",2598],["2010-04","21232","sale",1714],["2010-04","21523","sale",1889],["2010-04","21621","sale",4431],["2010-04","21623","sale",2672],["2010-04","21731","sale",1253],["2010-04","21733","sale",987],["2010-04","21754","sale",1835],["2010-04","21843","sale",3640],["2010-04","21928","sale",1918],["2010-04","21929","sale",1232],["2010-04","21931","sale",2166],["2010-04","22086","sale",56],["2010-04","22090","sale",2817],["2010-04","22111","sale",173],["2010-04","22112","sale",486],["2010-04","22114","sale",553],["2010-04","22138","sale",1739],["2010-04","22139","sale",2517],["2010-04","22178","sale",930],["2010-04","22189","sale",2229],["2010-04","22197","sale",1437],["2010-04","22326","sale",1591],["2010-04","22355","sale",764],["2010-04","22386","sale",2032],["2010-04","22411","sale",2201],["2010-04","22423","sale",14383],["2010-04","22457","sale",782],["2010-04","22469","sale",519],["2010-04","22470","sale",475],["2010-04","47566","sale",7019],["2010-04","48138","sale",4444],["2010-04","48185","sale",1240],["2010-04","48187","sale",2155],["2010-04","48194","sale",1585],["2010-04","71477","sale",837],["2010-04","79321","sale",2401],["2010-04","82484","sale",1671],["2010-04","84078A","sale",1157],["2010-04","84347","sale",15],["2010-04","84879","sale",4734],["2010-04","84946","sale",1302],["2010-04","85099B","sale",7015],["2010-04","85099C","sale",2792],["2010-04","85099F","sale",3620],["2010-04","85123A","sale",10049],["2010-04","OTHER","sale",513129],["2010-05","15056BL","sale",676],["2010-05","15056N","sale",2372],["2010-05","20685","sale",3124],["2010-05","20725","sale",3488],["2010-05","20727","sale",2080],["2010-05","20914","sale",2307],["2010-05","21137","sale",952],["2010-05","21175","sale",1454],["2010-05","21181","sale",8],["2010-05","21212","sale",2148],["2010-05","21232","sale",2690],["2010-05","21523","sale",1043],["2010-05","21621","sale",4493],["2010-05","21623","sale",1424],["2010-05","21731","sale",2229],["2010-05","21733","sale",1071],["2010-05","21754","sale",2382],["2010-05","21843","sale",3434],["2010-05","21928","sale",708],["2010-05","21931","sale",2367],["2010-05","22086","sale",155],["2010-05","22090","sale",2319],["2010-05","22111","sale",141],["2010-05","22112","sale",315],["2010-05","22114","sale",398],["2010-05","22138","sale",1498],["2010-05","22139","sale",3285],["2010-05","22178","sale",1797],["2010-05","22189","sale",1313],["2010-05","22197","sale",670],["2010-05","22326","sale",2011],["2010-05","22355","sale",748],["2010-05","22386","sale",3224],["2010-05","22411","sale",2113],["2010-05","22423","sale",6772],["2010-05","22457","sale",44],["2010-05","22469","sale",1925],["2010-05","22470","sale",2112],["2010-05","22502","sale",635],["2010-05","47566","sale",9682],["2010-05","48138","sale",3844],["2010-05","48185","sale",1433],["2010-05","48187","sale",2103],["2010-05","48194","sale",1188],["2010-05","71477","sale",615],["2010-05","79321","sale",1098],["2010-05","82484","sale",1665],["2010-05","84078A","sale",1891],["2010-05","84879","sale",3558],["2010-05","84946","sale",1753],["2010-05","85099B","sale",6374],["2010-05","85099C","sale",1599],["2010-05","85099F","sale",2839],["2010-05","85123A","sale",11953],["2010-05","OTHER","sale",519955],["2010-06","15056BL","sale",1127],["2010-06","15056N","sale",3569],["2010-06","20685","sale",2914],["2010-06","20725","sale",3353],["2010-06","20727","sale",4976],["2010-06","20914","sale",3306],["2010-06","21137","sale",1879],["2010-06","21175","sale",954],["2010-06","21212","sale",2368],["2010-06","21232","sale",2531],["2010-06","21523","sale",2189],["2010-06","21621","sale",5647],["2010-06","21623","sale",1716],["2010-06","21731","sale",1431],["2010-06","21733","sale",1004],["2010-06","21754","sale",1921],["2010-06","21843","sale",5253],["2010-06","21928","sale",1591],["2010-06","21929","sale",3480],["2010-06","21931","sale",2197],["2010-06","22086","sale",1001],["2010-06","22090","sale",4662],["2010-06","22111","sale",107],["2010-06","22112","sale",273],["2010-06","22114","sale",143],["2010-06","22138","sale",931],["2010-06","22139","sale",1786],["2010-06","22178","sale",1974],["2010-06","22197","sale",1410],["2010-06","22326","sale",2232],["2010-06","22355","sale",1210],["2010-06","22386","sale",3643],["2010-06","22411","sale",1980],["2010-06","22423","sale",16578],["2010-06","22457","sale",1108],["2010-06","22469","sale",2209],["2010-06","22470","sale",1914],["2010-06","22502","sale",1785],["2010-06","47566","sale",6181],["2010-06","48138","sale",3713],["2010-06","48185","sale",1501],["2010-06","48187","sale",1835],["2010-06","48194","sale",1538],["2010-06","71477","sale",1999],["2010-06","79321","sale",1442],["2010-06","82484","sale",2185],["2010-06","84078A","sale",759],["2010-06","84347","sale",15],["2010-06","84879","sale",3052],["2010-06","84946","sale",1036],["2010-06","85099B","sale",7750],["2010-06","85099C","sale",2467],["2010-06","85099F","sale",3600],["2010-06","85123A","sale",11746],["2010-06","OTHER","sale",547269],["2010-07","15056BL","sale",1676],["2010-07","15056N","sale",2782],["2010-07","20685","sale",2395],["2010-07","20725","sale",2972],["2010-07","20727","sale",1517],["2010-07","20914","sale",3849],["2010-07","21137","sale",2179],["2010-07","21175","sale",8],["2010-07","21212","sale",2302],["2010-07","21232","sale",2705],["2010-07","21523","sale",2223],["2010-07","21621","sale",3213],["2010-07","21623","sale",1836],["2010-07","21731","sale",582],["2010-07","21733","sale",1240],["2010-07","21754","sale",1996],["2010-07","21843","sale",3427],["2010-07","21928","sale",2906],["2010-07","21929","sale",3445],["2010-07","21931","sale",2302],["2010-07","22086","sale",536],["2010-07","22090","sale",3500],["2010-07","22111","sale",404],["2010-07","22112","sale",625],["2010-07","22114","sale",874],["2010-07","22138","sale",3032],["2010-07","22139","sale",1461],["2010-07","22178","sale",961],["2010-07","22189","sale",919],["2010-07","22197","sale",1673],["2010-07","22326","sale",1431],["2010-07","22355","sale",575],["2010-07","22386","sale",2805],["2010-07","22411","sale",3112],["2010-07","22423","sale",18866],["2010-07","22457","sale",2599],["2010-07","22469","sale",2252],["2010-07","22470","sale",2368],["2010-07","22502","sale",1702],["2010-07","47566","sale",1187],["2010-07","48138","sale",4411],["2010-07","48185","sale",2124],["2010-07","48187","sale",3165],["2010-07","48194","sale",3233],["2010-07","71477","sale",1548],["2010-07","79321","sale",580],["2010-07","82484","sale",3044],["2010-07","84078A","sale",7766],["2010-07","84347","sale",254],["2010-07","84879","sale",5032],["2010-07","84946","sale",1620],["2010-07","85099B","sale",6525],["2010-07","85099C","sale",2187],["2010-07","85099F","sale",3391],["2010-07","85123A","sale",10694],["2010-07","OTHER","sale",480958],["2010-08","15056BL","sale",2724],["2010-08","15056N","sale",3281],["2010-08","20685","sale",2936],["2010-08","20725","sale",5453],["2010-08","20727","sale",2337],["2010-08","20914","sale",3369],["2010-08","21137","sale",663],["2010-08","21175","sale",1461],["2010-08","21181","sale",2978],["2010-08","21212","sale",2910],["2010-08","21232","sale",2266],["2010-08","21523","sale",4563],["2010-08","21621","sale",2894],["2010-08","21623","sale",1153],["2010-08","21731","sale",1697],["2010-08","21733","sale",1581],["2010-08","21754","sale",2801],["2010-08","21843","sale",3608],["2010-08","21928","sale",2533],["2010-08","21929","sale",3408],["2010-08","21931","sale",3880],["2010-08","22086","sale",776],["2010-08","22090","sale",3190],["2010-08","22111","sale",715],["2010-08","22112","sale",834],["2010-08","22114","sale",764],["2010-08","22138","sale",1574],["2010-08","22139","sale",1700],["2010-08","22178","sale",870],["2010-08","22189","sale",4017],["2010-08","22197","sale",1939],["2010-08","22326","sale",644],["2010-08","22355","sale",2826],["2010-08","22386","sale",3753],["2010-08","22411","sale",2740],["2010-08","22423","sale",13259],["2010-08","22457","sale",1748],["2010-08","22469","sale",2731],["2010-08","22470","sale",2454],["2010-08","22502","sale",771],["2010-08","47566","sale",5502],["2010-08","48138","sale",2991],["2010-08","48185","sale",3007],["2010-08","48187","sale",2836],["2010-08","48194","sale",4047],["2010-08","71477","sale",1122],["2010-08","79321","sale",1155],["2010-08","82484","sale",2924],["2010-08","84078A","sale",1315],["2010-08","84347","sale",480],["2010-08","84879","sale",5029],["2010-08","84946","sale",1834],["2010-08","85099B","sale",3631],["2010-08","85099C","sale",2923],["2010-08","85099F","sale",4758],["2010-08","85123A","sale",12672],["2010-08","OTHER","sale",512010],["2010-09","15056BL","sale",2025],["2010-09","15056N","sale",2246],["2010-09","20685","sale",3217],["2010-09","20725","sale",3354],["2010-09","20727","sale",1492],["2010-09","20914","sale",3099],["2010-09","21137","sale",1301],["2010-09","21175","sale",1443],["2010-09","21181","sale",3559],["2010-09","21212","sale",2453],["2010-09","21232","sale",2497],["2010-09","21523","sale",657],["2010-09","21621","sale",6506],["2010-09","21623","sale",888],["2010-09","21731","sale",2433],["2010-09","21733","sale",1938],["2010-09","21754","sale",2406],["2010-09","21843","sale",2205],["2010-09","21928","sale",3707],["2010-09","21929","sale",3615],["2010-09","21931","sale",3794],["2010-09","22086","sale",3264],["2010-09","22090","sale",2215],["2010-09","22111","sale",1841],["2010-09","22112","sale",2400],["2010-09","22114","sale",1960],["2010-09","22138","sale",1674],["2010-09","22139","sale",2871],["2010-09","22178","sale",1649],["2010-09","22189","sale",1765],["2010-09","22197","sale",2257],["2010-09","22326","sale",3],["2010-09","22355","sale",1751],["2010-09","22386","sale",4197],["2010-09","22411","sale",3515],["2010-09","22423","sale",24771],["2010-09","22457","sale",2039],["2010-09","22469","sale",2224],["2010-09","22470","sale",4891],["2010-09","22502","sale",1249],["2010-09","22910","sale",4542],["2010-09","47566","sale",3874],["2010-09","48138","sale",2533],["2010-09","48185","sale",1427],["2010-09","48187","sale",25],["2010-09","48194","sale",1473],["2010-09","71477","sale",2345],["2010-09","79321","sale",2616],["2010-09","82484","sale",1410],["2010-09","84078A","sale",3207],["2010-09","84347","sale",5084],["2010-09","84879","sale",6828],["2010-09","84946","sale",2245],["2010-09","85099B","sale",12265],["2010-09","85099C","sale",3735],["2010-09","85099F","sale",3584],["2010-09","85123A","sale",11749],["2010-09","OTHER","sale",678913],["2010-10","15056BL","sale",3627],["2010-10","15056N","sale",2716],["2010-10","20685","sale",2669],["2010-10","20725","sale",2344],["2010-10","20727","sale",1438],["2010-10","20914","sale",2456],["2010-10","21137","sale",5267],["2010-10","21175","sale",1307],["2010-10","21181","sale",2570],["2010-10","21212","sale",3383],["2010-10","21232","sale",3412],["2010-10","21523","sale",1438],["2010-10","21621","sale",909],["2010-10","21623","sale",4403],["2010-10","21731","sale",2607],["2010-10","21733","sale",5586],["2010-10","21754","sale",2671],["2010-10","21843","sale",3275],["2010-10","21928","sale",2417],["2010-10","21929","sale",1892],["2010-10","21931","sale",1633],["2010-10","22086","sale",8436],["2010-10","22090","sale",1260],["2010-10","22111","sale",3925],["2010-10","22112","sale",4525],["2010-10","22114","sale",4861],["2010-10","22138","sale",2311],["2010-10","22139","sale",5039],["2010-10","22178","sale",2147],["2010-10","22189","sale",3367],["2010-10","22197","sale",3917],["2010-10","22326","sale",2220],["2010-10","22355","sale",2035],["2010-10","22386","sale",2853],["2010-10","22411","sale",2994],["2010-10","22423","sale",23904],["2010-10","22457","sale",2477],["2010-10","22469","sale",2413],["2010-10","22470","sale",3711],["2010-10","22502","sale",1248],["2010-10","22910","sale",7006],["2010-10","47566","sale",4177],["2010-10","48138","sale",2194],["2010-10","48185","sale",1954],["2010-10","48187","sale",552],["2010-10","48194","sale",2085],["2010-10","71477","sale",6694],["2010-10","79321","sale",5428],["2010-10","82484","sale",3628],["2010-10","84078A","sale",2832],["2010-10","84347","sale",8906],["2010-10","84879","sale",9418],["2010-10","84946","sale",2026],["2010-10","85099B","sale",7826],["2010-10","85099C","sale",3682],["2010-10","85099F","sale",2515],["2010-10","85123A","sale",12629],["2010-10","OTHER","sale",869143],["2010-11","15056BL","sale",2683],["2010-11","15056N","sale",2669],["2010-11","20685","sale",3971],["2010-11","20725","sale",3150],["2010-11","20727","sale",2033],["2010-11","20914","sale",2825],["2010-11","21137","sale",4620],["2010-11","21175","sale",1760],["2010-11","21181","sale",3526],["2010-11","21212","sale",3420],["2010-11","21232","sale",3608],["2010-11","21523","sale",2879],["2010-11","21621","sale",1640],["2010-11","21623","sale",5581],["2010-11","21731","sale",3515],["2010-11","21733","sale",3717],["2010-11","21754","sale",3388],["2010-11","21843","sale",2913],["2010-11","21928","sale",2398],["2010-11","21929","sale",1844],["2010-11","21931","sale",4566],["2010-11","22086","sale",28318],["2010-11","22090","sale",1522],["2010-11","22111","sale",7154],["2010-11","22112","sale",8010],["2010-11","22114","sale",7306],["2010-11","22138","sale",45],["2010-11","22139","sale",4595],["2010-11","22178","sale",5202],["2010-11","22189","sale",3113],["2010-11","22197","sale",10290],["2010-11","22326","sale",3499],["2010-11","22355","sale",3624],["2010-11","22386","sale",4645],["2010-11","22411","sale",4754],["2010-11","22423","sale",28037],["2010-11","22457","sale",4864],["2010-11","22469","sale",2566],["2010-11","22470","sale",5484],["2010-11","22502","sale",2081],["2010-11","22910","sale",14261],["2010-11","47566","sale",2601],["2010-11","48138","sale",4887],["2010-11","48185","sale",1753],["2010-11","48187","sale",2571],["2010-11","48194","sale",2022],["2010-11","71477","sale",4777],["2010-11","79321","sale",7520],["2010-11","82484","sale",4251],["2010-11","84078A","sale",2139],["2010-11","84347","sale",25691],["2010-11","84879","sale",14572],["2010-11","84946","sale",5843],["2010-11","85099B","sale",11425],["2010-11","85099C","sale",3218],["2010-11","85099F","sale",3366],["2010-11","85123A","sale",17561],["2010-11","OTHER","sale",1099280],["2010-12","15056BL","sale",1184],["2010-12","15056N","sale",818],["2010-12","20685","sale",2982],["2010-12","20725","sale",1446],["2010-12","20727","sale",1049],["2010-12","20914","sale",1486],["2010-12","21137","sale",6295],["2010-12","21175","sale",861],["2010-12","21181","sale",2407],["2010-12","21212","sale",2682],["2010-12","21232","sale",2195],["2010-12","21523","sale",1782],["2010-12","21621","sale",591],["2010-12","21623","sale",7000],["2010-12","21731","sale",2705],["2010-12","21733","sale",2122],["2010-12","21754","sale",2019],["2010-12","21843","sale",2142],["2010-12","21928","sale",1366],["2010-12","21929","sale",1124],["2010-12","21931","sale",1583],["2010-12","22086","sale",9208],["2010-12","22090","sale",458],["2010-12","22111","sale",5247],["2010-12","22112","sale",7322],["2010-12","22114","sale",8119],["2010-12","22138","sale",74],["2010-12","22139","sale",306],["2010-12","22178","sale",1802],["2010-12","22189","sale",5717],["2010-12","22197","sale",2630],["2010-12","22326","sale",1644],["2010-12","22355","sale",3601],["2010-12","22386","sale",1002],["2010-12","22411","sale",1692],["2010-12","22423","sale",27695],["2010-12","22457","sale",2177],["2010-12","22469","sale",3393],["2010-12","22470","sale",3296],["2010-12","22502","sale",1121],["2010-12","22910","sale",5011],["2010-12","47566","sale",1208],["2010-12","48138","sale",1642],["2010-12","48185","sale",590],["2010-12","48187","sale",1135],["2010-12","48194","sale",1138],["2010-12","71477","sale",1977],["2010-12","79321","sale",7506],["2010-12","82484","sale",6848],["2010-12","84078A","sale",1055],["2010-12","84347","sale",6732],["2010-12","84879","sale",3972],["2010-12","84946","sale",3239],["2010-12","85099B","sale",4019],["2010-12","85099C","sale",1845],["2010-12","85099F","sale",875],["2010-12","85123A","sale",10435],["2010-12","OTHER","sale",584002],["2011-01","15056BL","sale",1048],["2011-01","15056N","sale",832],["2011-01","20685","sale",2304],["2011-01","20725","sale",2532],["2011-01","20727","sale",1362],["2011-01","20914","sale",1661],["2011-01","21137","sale",824],["2011-01","21175","sale",4572],["2011-01","21181","sale",1268],["2011-01","21212","sale",1674],["2011-01","21232","sale",801],["2011-01","21523","sale",1216],["2011-01","21621","sale",3924],["2011-01","21623","sale",241],["2011-01","21731","sale",1371],["2011-01","21733","sale",4805],["2011-01","21754","sale",1853],["2011-01","21843","sale",1160],["2011-01","21928","sale",1249],["2011-01","21929","sale",1850],["2011-01","21931","sale",2464],["2011-01","22086","sale",143],["2011-01","22090","sale",1361],["2011-01","22111","sale",1849],["2011-01","22112","sale",1068],["2011-01","22114","sale",22],["2011-01","22138","sale",1130],["2011-01","22139","sale",764],["2011-01","22178","sale",1764],["2011-01","22189","sale",715],["2011-01","22197","sale",1495],["2011-01","22326","sale",2321],["2011-01","22355","sale",2067],["2011-01","22386","sale",2212],["2011-01","22411","sale",1560],["2011-01","22423","sale",12801],["2011-01","22457","sale",2384],["2011-01","22469","sale",5211],["2011-01","22470","sale",5601],["2011-01","22502","sale",1312],["2011-01","22910","sale",90],["2011-01","23166","sale",77184],["2011-01","47566","sale",2284],["2011-01","48138","sale",1613],["2011-01","48185","sale",5206],["2011-01","48187","sale",1858],["2011-01","48194","sale",1140],["2011-01","71477","sale",10],["2011-01","79321","sale",5891],["2011-01","82484","sale",2100],["2011-01","84078A","sale",1779],["2011-01","84347","sale",186],["2011-01","84879","sale",2880],["2011-01","84946","sale",1014],["2011-01","85099B","sale",5048],["2011-01","85099C","sale",1644],["2011-01","85099F","sale",2439],["2011-01","85123A","sale",15206],["2011-01","OTHER","sale",457997],["2011-02","15056BL","sale",684],["2011-02","15056N","sale",1495],["2011-02","20685","sale",1458],["2011-02","20725","sale",2029],["2011-02","20727","sale",821],["2011-02","20914","sale",986],["2011-02","21137","sale",2369],["2011-02","21175","sale",805],["2011-02","21181","sale",1529],["2011-02","21212","sale",1177],["2011-02","21232","sale",1347],["2011-02","21523","sale",1076],["2011-02","21621","sale",3268],["2011-02","21623","sale",6810],["2011-02","21731","sale",1734],["2011-02","21733","sale",1018],["2011-02","21754","sale",1592],["2011-02","21843","sale",1351],["2011-02","21928","sale",1393],["2011-02","21929","sale",1504],["2011-02","21931","sale",2054],["2011-02","22086","sale",25],["2011-02","22090","sale",1189],["2011-02","22111","sale",217],["2011-02","22112","sale",627],["2011-02","22114","sale",33],["2011-02","22138","sale",1323],["2011-02","22139","sale",1425],["2011-02","22178","sale",1601],["2011-02","22189","sale",3014],["2011-02","22197","sale",2125],["2011-02","22326","sale",1714],["2011-02","22355","sale",1829],["2011-02","22386","sale",1973],["2011-02","22411","sale",1376],["2011-02","22423","sale",11009],["2011-02","22457","sale",1592],["2011-02","22469","sale",2211],["2011-02","22470","sale",2103],["2011-02","22502","sale",1157],["2011-02","22910","sale",35],["2011-02","47566","sale",4348],["2011-02","48138","sale",1703],["2011-02","48185","sale",818],["2011-02","48187","sale",826],["2011-02","48194","sale",1145],["2011-02","71477","sale",270],["2011-02","79321","sale",3616],["2011-02","82484","sale",2066],["2011-02","84078A","sale",1503],["2011-02","84347","sale",175],["2011-02","84879","sale",2736],["2011-02","84946","sale",1314],["2011-02","85099B","sale",5617],["2011-02","85099C","sale",1656],["2011-02","85099F","sale",1833],["2011-02","85123A","sale",5140],["2011-02","OTHER","sale",399935],["2011-03","15056BL","sale",726],["2011-03","15056N","sale",2584],["2011-03","20685","sale",1878],["2011-03","20725","sale",2741],["2011-03","20727","sale",1729],["2011-03","20914","sale",1035],["2011-03","21137","sale",1074],["2011-03","21175","sale",1306],["2011-03","21181","sale",2612],["2011-03","21212","sale",2293],["2011-03","21232","sale",1554],["2011-03","21523","sale",1181],["2011-03","21621","sale",5299],["2011-03","21623","sale",2741],["2011-03","21731","sale",1195],["2011-03","21733","sale",812],["2011-03","21754","sale",1592],["2011-03","21843","sale",1854],["2011-03","21928","sale",2940],["2011-03","21929","sale",4309],["2011-03","21931","sale",2513],["2011-03","22086","sale",232],["2011-03","22090","sale",1987],["2011-03","22111","sale",99],["2011-03","22112","sale",412],["2011-03","22114","sale",28],["2011-03","22138","sale",1296],["2011-03","22139","sale",1560],["2011-03","22178","sale",3754],["2011-03","22189","sale",1926],["2011-03","22197","sale",3033],["2011-03","22326","sale",1565],["2011-03","22355","sale",2573],["2011-03","22386","sale",5079],["2011-03","22411","sale",2329],["2011-03","22423","sale",18359],["2011-03","22457","sale",2700],["2011-03","22469","sale",1920],["2011-03","22470","sale",277],["2011-03","22502","sale",1942],["2011-03","22910","sale",102],["2011-03","47566","sale",9123],["2011-03","48138","sale",2539],["2011-03","48185","sale",1726],["2011-03","48187","sale",1923],["2011-03","48194","sale",1807],["2011-03","71477","sale",6],["2011-03","79321","sale",3087],["2011-03","82484","sale",3041],["2011-03","84078A","sale",1418],["2011-03","84347","sale",62],["2011-03","84879","sale",4303],["2011-03","84946","sale",1522],["2011-03","85099B","sale",10118],["2011-03","85099C","sale",3507],["2011-03","85099F","sale",5854],["2011-03","85123A","sale",5598],["2011-03","OTHER","sale",538935],["2011-04","15056BL","sale",548],["2011-04","15056N","sale",1063],["2011-04","20685","sale",980],["2011-04","20725","sale",2407],["2011-04","20727","sale",862],["2011-04","20914","sale",1078],["2011-04","21137","sale",858],["2011-04","21175","sale",4613],["2011-04","21181","sale",2110],["2011-04","21212","sale",1773],["2011-04","21232","sale",995],["2011-04","21523","sale",592],["2011-04","21621","sale",492],["2011-04","21623","sale",541],["2011-04","21731","sale",844],["2011-04","21733","sale",507],["2011-04","21754","sale",1072],["2011-04","21843","sale",1074],["2011-04","21928","sale",1304],["2011-04","21929","sale",1111],["2011-04","21931","sale",1425],["2011-04","22086","sale",41],["2011-04","22090","sale",2532],["2011-04","22111","sale",60],["2011-04","22112","sale",287],["2011-04","22138","sale",921],["2011-04","22139","sale",1166],["2011-04","22178","sale",2313],["2011-04","22189","sale",1068],["2011-04","22197","sale",1496],["2011-04","22326","sale",1175],["2011-04","22355","sale",1393],["2011-04","22386","sale",1316],["2011-04","22411","sale",1345],["2011-04","22423","sale",14813],["2011-04","22457","sale",2016],["2011-04","22469","sale",89],["2011-04","22470","sale",6],["2011-04","22502","sale",1679],["2011-04","22910","sale",102],["2011-04","47566","sale",10778],["2011-04","48138","sale",2254],["2011-04","48185","sale",4961],["2011-04","48187","sale",1180],["2011-04","48194","sale",902],["2011-04","79321","sale",358],["2011-04","82484","sale",1518],["2011-04","84078A","sale",613],["2011-04","84347","sale",27],["2011-04","84879","sale",4174],["2011-04","84946","sale",1254],["2011-04","85099B","sale",4878],["2011-04","85099C","sale",1440],["2011-04","85099F","sale",1033],["2011-04","85123A","sale",10018],["2011-04","OTHER","sale",409899],["2011-05","15056BL","sale",1078],["2011-05","15056N","sale",1937],["2011-05","20685","sale",3401],["2011-05","20725","sale",4177],["2011-05","20727","sale",1938],["2011-05","20914","sale",1313],["2011-05","21137","sale",1771],["2011-05","21175","sale",1515],["2011-05","21181","sale",1830],["2011-05","21212","sale",1987],["2011-05","21232","sale",1229],["2011-05","21523","sale",1618],["2011-05","21621","sale",2856],["2011-05","21623","sale",709],["2011-05","21731","sale",1906],["2011-05","21733","sale",2118],["2011-05","21754","sale",1846],["2011-05","21843","sale",1371],["2011-05","21928","sale",2075],["2011-05","21929","sale",2051],["2011-05","21931","sale",2776],["2011-05","22086","sale",65],["2011-05","22090","sale",4712],["2011-05","22111","sale",359],["2011-05","22112","sale",508],["2011-05","22138","sale",1597],["2011-05","22139","sale",1811],["2011-05","22178","sale",3109],["2011-05","22189","sale",960],["2011-05","22197","sale",5145],["2011-05","22326","sale",1652],["2011-05","22355","sale",1864],["2011-05","22386","sale",2945],["2011-05","22411","sale",3374],["2011-05","22423","sale",12646],["2011-05","22457","sale",2033],["2011-05","22469","sale",3532],["2011-05","22470","sale",3511],["2011-05","22502","sale",2906],["2011-05","22910","sale",37],["2011-05","23084","sale",2277],["2011-05","23166","sale",891],["2011-05","47566","sale",19118],["2011-05","48138","sale",2311],["2011-05","48185","sale",1447],["2011-05","48187","sale",1976],["2011-05","48194","sale",1641],["2011-05","71477","sale",2245],["2011-05","79321","sale",2297],["2011-05","82484","sale",2150],["2011-05","84078A","sale",1820],["2011-05","84347","sale",153],["2011-05","84879","sale",5052],["2011-05","84946","sale",2085],["2011-05","85099B","sale",7123],["2011-05","85099C","sale",2498],["2011-05","85099F","sale",1929],["2011-05","85123A","sale",11216],["2011-05","OTHER","sale",577418],["2011-06","15056BL","sale",812],["2011-06","15056N","sale",2224],["2011-06","20685","sale",3789],["2011-06","20725","sale",3099],["2011-06","20727","sale",1945],["2011-06","20914","sale",1251],["2011-06","21137","sale",5745],["2011-06","21175","sale",1090],["2011-06","21212","sale",1189],["2011-06","21232","sale",1029],["2011-06","21523","sale",3001],["2011-06","21621","sale",1567],["2011-06","21623","sale",1485],["2011-06","21731","sale",1148],["2011-06","21733","sale",342],["2011-06","21754","sale",1102],["2011-06","21843","sale",1147],["2011-06","21928","sale",1514],["2011-06","21929","sale",1960],["2011-06","21931","sale",2625],["2011-06","22086","sale",911],["2011-06","22090","sale",2856],["2011-06","22111","sale",184],["2011-06","22112","sale",592],["2011-06","22138","sale",1519],["2011-06","22139","sale",1736],["2011-06","22178","sale",2438],["2011-06","22189","sale",1604],["2011-06","22197","sale",1707],["2011-06","22326","sale",2588],["2011-06","22355","sale",1664],["2011-06","22386","sale",4178],["2011-06","22411","sale",2156],["2011-06","22423","sale",9733],["2011-06","22457","sale",1568],["2011-06","22469","sale",2306],["2011-06","22470","sale",1640],["2011-06","22502","sale",40619],["2011-06","22910","sale",24],["2011-06","23084","sale",3327],["2011-06","23166","sale",473],["2011-06","47566","sale",12556],["2011-06","48138","sale",3101],["2011-06","48185","sale",2721],["2011-06","48187","sale",3085],["2011-06","48194","sale",3121],["2011-06","71477","sale",3221],["2011-06","79321","sale",2310],["2011-06","82484","sale",3382],["2011-06","84078A","sale",2141],["2011-06","84347","sale",25],["2011-06","84879","sale",2628],["2011-06","84946","sale",1895],["2011-06","85099B","sale",7248],["2011-06","85099C","sale",2113],["2011-06","85099F","sale",3802],["2011-06","85123A","sale",4681],["2011-06","OTHER","sale",557644],["2011-07","15056BL","sale",2701],["2011-07","15056N","sale",3762],["2011-07","20685","sale",3496],["2011-07","20725","sale",2928],["2011-07","20727","sale",2342],["2011-07","20914","sale",2618],["2011-07","21137","sale",2205],["2011-07","21175","sale",1871],["2011-07","21181","sale",459],["2011-07","21212","sale",1601],["2011-07","21232","sale",694],["2011-07","21523","sale",3633],["2011-07","21621","sale",962],["2011-07","21623","sale",320],["2011-07","21731","sale",935],["2011-07","21733","sale",2344],["2011-07","21754","sale",833],["2011-07","21843","sale",2922],["2011-07","21928","sale",1195],["2011-07","21929","sale",1951],["2011-07","21931","sale",2487],["2011-07","22086","sale",1078],["2011-07","22090","sale",2378],["2011-07","22111","sale",585],["2011-07","22112","sale",980],["2011-07","22138","sale",966],["2011-07","22139","sale",1898],["2011-07","22178","sale",2040],["2011-07","22189","sale",1528],["2011-07","22197","sale",1540],["2011-07","22326","sale",1153],["2011-07","22355","sale",1527],["2011-07","22386","sale",3125],["2011-07","22411","sale",1858],["2011-07","22423","sale",13936],["2011-07","22457","sale",2268],["2011-07","22469","sale",1836],["2011-07","22470","sale",1769],["2011-07","22502","sale",439],["2011-07","22910","sale",1202],["2011-07","23084","sale",669],["2011-07","23166","sale",858],["2011-07","47566","sale",14576],["2011-07","48138","sale",1264],["2011-07","48185","sale",398],["2011-07","48187","sale",3454],["2011-07","48194","sale",3226],["2011-07","71477","sale",1682],["2011-07","79321","sale",4289],["2011-07","82484","sale",2860],["2011-07","84078A","sale",2159],["2011-07","84347","sale",272],["2011-07","84879","sale",3116],["2011-07","84946","sale",1844],["2011-07","85099B","sale",6254],["2011-07","85099C","sale",1699],["2011-07","85099F","sale",2160],["2011-07","85123A","sale",8495],["2011-07","OTHER","sale",544504],["2011-08","15056BL","sale",1228],["2011-08","15056N","sale",2353],["2011-08","20685","sale",1372],["2011-08","20725","sale",4012],["2011-08","20727","sale",2886],["2011-08","20914","sale",1616],["2011-08","21137","sale",1270],["2011-08","21175","sale",1150],["2011-08","21181","sale",2],["2011-08","21212","sale",1598],["2011-08","21232","sale",789],["2011-08","21523","sale",1110],["2011-08","21621","sale",1990],["2011-08","21623","sale",169],["2011-08","21731","sale",3638],["2011-08","21733","sale",584],["2011-08","21754","sale",963],["2011-08","21843","sale",1499],["2011-08","21928","sale",2368],["2011-08","21929","sale",2141],["2011-08","21931","sale",3574],["2011-08","22086","sale",1329],["2011-08","22090","sale",2080],["2011-08","22111","sale",714],["2011-08","22112","sale",1314],["2011-08","22114","sale",369],["2011-08","22138","sale",1181],["2011-08","22139","sale",1845],["2011-08","22178","sale",2635],["2011-08","22189","sale",783],["2011-08","22197","sale",4133],["2011-08","22326","sale",2826],["2011-08","22355","sale",2121],["2011-08","22386","sale",4729],["2011-08","22411","sale",2975],["2011-08","22423","sale",10521],["2011-08","22457","sale",1646],["2011-08","22469","sale",1056],["2011-08","22470","sale",926],["2011-08","22502","sale",197],["2011-08","22910","sale",1224],["2011-08","23084","sale",3534],["2011-08","23166","sale",540],["2011-08","47566","sale",9695],["2011-08","48138","sale",962],["2011-08","48185","sale",796],["2011-08","48187","sale",1141],["2011-08","48194","sale",1285],["2011-08","71477","sale",1296],["2011-08","79321","sale",2260],["2011-08","82484","sale",2075],["2011-08","84078A","sale",1338],["2011-08","84347","sale",303],["2011-08","84879","sale",9869],["2011-08","84946","sale",1952],["2011-08","85099B","sale",10623],["2011-08","85099C","sale",2281],["2011-08","85099F","sale",4104],["2011-08","85123A","sale",5621],["2011-08","OTHER","sale",583605],["2011-09","15056BL","sale",1496],["2011-09","15056N","sale",2054],["2011-09","20685","sale",1489],["2011-09","20725","sale",2927],["2011-09","20727","sale",2622],["2011-09","20914","sale",1495],["2011-09","21137","sale",2507],["2011-09","21175","sale",2533],["2011-09","21181","sale",5054],["2011-09","21212","sale",1849],["2011-09","21232","sale",1421],["2011-09","21523","sale",2962],["2011-09","21621","sale",1349],["2011-09","21623","sale",647],["2011-09","21731","sale",2347],["2011-09","21733","sale",1921],["2011-09","21754","sale",1207],["2011-09","21843","sale",1012],["2011-09","21928","sale",2223],["2011-09","21929","sale",1747],["2011-09","21931","sale",3066],["2011-09","22086","sale",5997],["2011-09","22090","sale",1189],["2011-09","22111","sale",5303],["2011-09","22112","sale",3850],["2011-09","22114","sale",5346],["2011-09","22138","sale",3988],["2011-09","22139","sale",1881],["2011-09","22178","sale",2241],["2011-09","22189","sale",1540],["2011-09","22197","sale",3607],["2011-09","22326","sale",1713],["2011-09","22355","sale",1876],["2011-09","22386","sale",5384],["2011-09","22411","sale",3887],["2011-09","22423","sale",9620],["2011-09","22457","sale",2072],["2011-09","22469","sale",3387],["2011-09","22470","sale",3510],["2011-09","22502","sale",38],["2011-09","22910","sale",4493],["2011-09","23084","sale",700],["2011-09","23166","sale",407],["2011-09","47566","sale",6383],["2011-09","48138","sale",4485],["2011-09","48185","sale",3243],["2011-09","48187","sale",4280],["2011-09","48194","sale",3610],["2011-09","71477","sale",1851],["2011-09","79321","sale",3677],["2011-09","82484","sale",3168],["2011-09","84078A","sale",335],["2011-09","84347","sale",1760],["2011-09","84879","sale",4994],["2011-09","84946","sale",1800],["2011-09","85099B","sale",8880],["2011-09","85099C","sale",3297],["2011-09","85099F","sale",2758],["2011-09","85123A","sale",6946],["2011-09","OTHER","sale",850893],["2011-10","15056BL","sale",2893],["2011-10","15056N","sale",1603],["2011-10","20685","sale",1580],["2011-10","20725","sale",2804],["2011-10","20727","sale",1841],["2011-10","20914","sale",1140],["2011-10","21137","sale",2242],["2011-10","21175","sale",2123],["2011-10","21181","sale",4177],["2011-10","21212","sale",1222],["2011-10","21232","sale",1356],["2011-10","21523","sale",1124],["2011-10","21621","sale",904],["2011-10","21623","sale",179],["2011-10","21731","sale",1713],["2011-10","21733","sale",1342],["2011-10","21754","sale",963],["2011-10","21843","sale",1212],["2011-10","21928","sale",1308],["2011-10","21929","sale",1552],["2011-10","21931","sale",2851],["2011-10","22086","sale",10023],["2011-10","22090","sale",754],["2011-10","22111","sale",2235],["2011-10","22112","sale",4331],["2011-10","22114","sale",5052],["2011-10","22138","sale",3156],["2011-10","22139","sale",3088],["2011-10","22178","sale",4304],["2011-10","22189","sale",1701],["2011-10","22197","sale",4811],["2011-10","22326","sale",2498],["2011-10","22355","sale",2470],["2011-10","22386","sale",6108],["2011-10","22411","sale",1780],["2011-10","22423","sale",13256],["2011-10","22457","sale",2264],["2011-10","22469","sale",1786],["2011-10","22470","sale",1775],["2011-10","22910","sale",4834],["2011-10","23084","sale",12257],["2011-10","23166","sale",321],["2011-10","47566","sale",3716],["2011-10","48138","sale",1352],["2011-10","48185","sale",702],["2011-10","48187","sale",1044],["2011-10","48194","sale",1105],["2011-10","71477","sale",2694],["2011-10","79321","sale",4678],["2011-10","82484","sale",1925],["2011-10","84078A","sale",931],["2011-10","84347","sale",4406],["2011-10","84879","sale",4659],["2011-10","84946","sale",2106],["2011-10","85099B","sale",10486],["2011-10","85099C","sale",2300],["2011-10","85099F","sale",3398],["2011-10","85123A","sale",4750],["2011-10","OTHER","sale",928129],["2011-11","15056BL","sale",984],["2011-11","15056N","sale",912],["2011-11","20685","sale",2663],["2011-11","20725","sale",3984],["2011-11","20727","sale",2269],["2011-11","20914","sale",2198],["2011-11","21137","sale",7891],["2011-11","21175","sale",3866],["2011-11","21181","sale",2264],["2011-11","21212","sale",1695],["2011-11","21232","sale",2045],["2011-11","21523","sale",1856],["2011-11","21621","sale",1044],["2011-11","21623","sale",1540],["2011-11","21731","sale",3401],["2011-11","21733","sale",4522],["2011-11","21754","sale",1480],["2011-11","21843","sale",3474],["2011-11","21928","sale",1616],["2011-11","21929","sale",1489],["2011-11","21931","sale",2501],["2011-11","22086","sale",28956],["2011-11","22090","sale",948],["2011-11","22111","sale",5464],["2011-11","22112","sale",8065],["2011-11","22114","sale",10270],["2011-11","22138","sale",5681],["2011-11","22139","sale",4244],["2011-11","22178","sale",3262],["2011-11","22189","sale",1443],["2011-11","22197","sale",14189],["2011-11","22326","sale",2710],["2011-11","22355","sale",3918],["2011-11","22386","sale",3423],["2011-11","22411","sale",3163],["2011-11","22423","sale",13774],["2011-11","22457","sale",2600],["2011-11","22469","sale",5069],["2011-11","22470","sale",5344],["2011-11","22910","sale",12930],["2011-11","23084","sale",34478],["2011-11","23166","sale",775],["2011-11","47566","sale",4741],["2011-11","48138","sale",1692],["2011-11","48185","sale",1158],["2011-11","48187","sale",1884],["2011-11","48194","sale",1707],["2011-11","71477","sale",3770],["2011-11","79321","sale",11486],["2011-11","82484","sale",2491],["2011-11","84078A","sale",1094],["2011-11","84347","sale",9628],["2011-11","84879","sale",8382],["2011-11","84946","sale",4848],["2011-11","85099B","sale",11639],["2011-11","85099C","sale",3132],["2011-11","85099F","sale",1735],["2011-11","85123A","sale",14131],["2011-11","OTHER","sale",1144199],["2011-12","15056BL","sale",448],["2011-12","15056N","sale",514],["2011-12","20685","sale",656],["2011-12","20725","sale",776],["2011-12","20727","sale",681],["2011-12","20914","sale",480],["2011-12","21137","sale",5582],["2011-12","21175","sale",725],["2011-12","21181","sale",1514],["2011-12","21212","sale",507],["2011-12","21232","sale",794],["2011-12","21523","sale",444],["2011-12","21621","sale",280],["2011-12","21623","sale",598],["2011-12","21731","sale",983],["2011-12","21733","sale",762],["2011-12","21754","sale",402],["2011-12","21843","sale",1136],["2011-12","21928","sale",593],["2011-12","21929","sale",390],["2011-12","21931","sale",844],["2011-12","22086","sale",6868],["2011-12","22090","sale",340],["2011-12","22111","sale",2140],["2011-12","22112","sale",3470],["2011-12","22114","sale",3735],["2011-12","22138","sale",1352],["2011-12","22139","sale",1143],["2011-12","22178","sale",1885],["2011-12","22189","sale",1437],["2011-12","22197","sale",5424],["2011-12","22326","sale",807],["2011-12","22355","sale",2352],["2011-12","22386","sale",926],["2011-12","22411","sale",1083],["2011-12","22423","sale",5994],["2011-12","22457","sale",2671],["2011-12","22469","sale",298],["2011-12","22470","sale",341],["2011-12","22910","sale",2761],["2011-12","23084","sale",9628],["2011-12","23166","sale",253],["2011-12","23843","sale",168470],["2011-12","47566","sale",918],["2011-12","48138","sale",616],["2011-12","48185","sale",107],["2011-12","48187","sale",323],["2011-12","48194","sale",288],["2011-12","71477","sale",1628],["2011-12","79321","sale",2640],["2011-12","82484","sale",2343],["2011-12","84078A","sale",178],["2011-12","84347","sale",2696],["2011-12","84879","sale",2163],["2011-12","84946","sale",971],["2011-12","85099B","sale",2227],["2011-12","85099C","sale",636],["2011-12","85099F","sale",578],["2011-12","85123A","sale",2226],["2011-12","OTHER","sale",351461],["2009-12","15056N","return",6],["2009-12","20685","return",54],["2009-12","20727","return",2],["2009-12","20914","return",23],["2009-12","21212","return",40],["2009-12","21232","return",47],["2009-12","21731","return",26],["2009-12","21733","return",24],["2009-12","21754","return",18],["2009-12","21843","return",392],["2009-12","21929","return",13],["2009-12","21931","return",2],["2009-12","22086","return",6],["2009-12","22090","return",35],["2009-12","22111","return",49],["2009-12","22112","return",99],["2009-12","22114","return",16],["2009-12","22138","return",326],["2009-12","22139","return",139],["2009-12","22189","return",12],["2009-12","22197","return",1],["2009-12","22355","return",3],["2009-12","47566","return",5],["2009-12","48138","return",14],["2009-12","48185","return",14],["2009-12","48194","return",20],["2009-12","71477","return",22],["2009-12","79321","return",113],["2009-12","82484","return",6],["2009-12","84347","return",5],["2009-12","84879","return",14],["2009-12","84946","return",16],["2009-12","85099B","return",2],["2009-12","85099C","return",3],["2009-12","85123A","return",110],["2009-12","OTHER","return",17884],["2010-01","15056N","return",6],["2010-01","20914","return",6],["2010-01","21181","return",2],["2010-01","21232","return",66],["2010-01","21623","return",10],["2010-01","21731","return",25],["2010-01","21733","return",21],["2010-01","21843","return",218],["2010-01","22111","return",4],["2010-01","22138","return",99],["2010-01","22139","return",35],["2010-01","22197","return",3],["2010-01","22326","return",12],["2010-01","22355","return",1],["2010-01","48194","return",14],["2010-01","71477","return",58],["2010-01","79321","return",17],["2010-01","82484","return",6],["2010-01","84078A","return",140],["2010-01","84347","return",4],["2010-01","85099C","return",2],["2010-01","85099F","return",2],["2010-01","85123A","return",63],["2010-01","OTHER","return",6654],["2010-02","15056BL","return",25],["2010-02","15056N","return",15],["2010-02","20725","return",164],["2010-02","20727","return",20],["2010-02","20914","return",23],["2010-02","21137","return",3],["2010-02","21232","return",39],["2010-02","21733","return",26],["2010-02","21843","return",146],["2010-02","21928","return",4],["2010-02","21929","return",20],["2010-02","21931","return",21],["2010-02","22086","return",5],["2010-02","22111","return",54],["2010-02","22138","return",69],["2010-02","22139","return",5],["2010-02","22197","return",7],["2010-02","22326","return",9],["2010-02","22355","return",2],["2010-02","48138","return",64],["2010-02","48187","return",7],["2010-02","71477","return",3],["2010-02","79321","return",20],["2010-02","82484","return",6],["2010-02","85099B","return",2],["2010-02","85099C","return",19],["2010-02","85099F","return",2],["2010-02","85123A","return",55],["2010-02","OTHER","return",11742],["2010-03","15056BL","return",18],["2010-03","15056N","return",71],["2010-03","20725","return",34],["2010-03","20914","return",16],["2010-03","21181","return",25],["2010-03","21212","return",66],["2010-03","21232","return",66],["2010-03","21621","return",51],["2010-03","21731","return",7],["2010-03","21733","return",18],["2010-03","21754","return",30],["2010-03","21843","return",240],["2010-03","21928","return",4],["2010-03","21929","return",2],["2010-03","22090","return",18],["2010-03","22112","return",5],["2010-03","22114","return",8],["2010-03","22138","return",99],["2010-03","22139","return",5],["2010-03","22178","return",52],["2010-03","22197","return",17],["2010-03","22326","return",6],["2010-03","22355","return",2],["2010-03","22386","return",4],["2010-03","22411","return",21],["2010-03","22423","return",26],["2010-03","22457","return",30],["2010-03","71477","return",20],["2010-03","84078A","return",40],["2010-03","84879","return",56],["2010-03","85099B","return",7],["2010-03","85099C","return",4],["2010-03","85123A","return",101],["2010-03","OTHER","return",8437],["2010-04","15056BL","return",12],["2010-04","20685","return",6],["2010-04","20725","return",5],["2010-04","20727","return",15],["2010-04","20914","return",23],["2010-04","21175","return",4],["2010-04","21181","return",4],["2010-04","21232","return",26],["2010-04","21621","return",8],["2010-04","21623","return",20],["2010-04","21731","return",2],["2010-04","21733","return",5],["2010-04","21843","return",99],["2010-04","21928","return",21],["2010-04","21929","return",58],["2010-04","21931","return",25],["2010-04","22114","return",248],["2010-04","22138","return",148],["2010-04","22139","return",9],["2010-04","22178","return",20],["2010-04","22189","return",11],["2010-04","22197","return",144],["2010-04","22386","return",6],["2010-04","22411","return",20],["2010-04","22423","return",175],["2010-04","22457","return",31],["2010-04","48185","return",15],["2010-04","71477","return",14],["2010-04","79321","return",5],["2010-04","82484","return",13],["2010-04","84078A","return",280],["2010-04","84946","return",4],["2010-04","85099B","return",9],["2010-04","85123A","return",72],["2010-04","OTHER","return",8467],["2010-05","15056N","return",10],["2010-05","20685","return",30],["2010-05","20725","return",25],["2010-05","20727","return",9],["2010-05","20914","return",19],["2010-05","21175","return",2],["2010-05","21181","return",4],["2010-05","21212","return",51],["2010-05","21232","return",42],["2010-05","21621","return",51],["2010-05","21731","return",1088],["2010-05","21733","return",5],["2010-05","21754","return",6],["2010-05","21843","return",746],["2010-05","21928","return",9],["2010-05","21931","return",20],["2010-05","22138","return",486],["2010-05","22139","return",1543],["2010-05","22178","return",92],["2010-05","22189","return",63],["2010-05","22197","return",2],["2010-05","22355","return",2],["2010-05","22386","return",25],["2010-05","22411","return",121],["2010-05","22423","return",592],["2010-05","22469","return",3],["2010-05","22470","return",6],["2010-05","47566","return",33],["2010-05","48138","return",37],["2010-05","48187","return",15],["2010-05","48194","return",22],["2010-05","71477","return",12],["2010-05","84879","return",27],["2010-05","85099B","return",37],["2010-05","85099C","return",20],["2010-05","85099F","return",25],["2010-05","85123A","return",33],["2010-05","OTHER","return",31881],["2010-06","15056N","return",17],["2010-06","20725","return",147],["2010-06","20727","return",1513],["2010-06","20914","return",14],["2010-06","21175","return",2],["2010-06","21212","return",13],["2010-06","21232","return",30],["2010-06","21523","return",7],["2010-06","21621","return",17],["2010-06","21623","return",390],["2010-06","21733","return",3],["2010-06","21843","return",32],["2010-06","21928","return",6],["2010-06","22090","return",1020],["2010-06","22114","return",12],["2010-06","22138","return",272],["2010-06","22139","return",15],["2010-06","22178","return",30],["2010-06","22197","return",8],["2010-06","22326","return",3],["2010-06","22355","return",11],["2010-06","22386","return",6],["2010-06","22423","return",60],["2010-06","22457","return",18],["2010-06","22469","return",10],["2010-06","22470","return",12],["2010-06","22502","return",25],["2010-06","71477","return",33],["2010-06","82484","return",13],["2010-06","84946","return",2],["2010-06","85099B","return",21],["2010-06","85099F","return",2],["2010-06","85123A","return",25],["2010-06","OTHER","return",22548],["2010-07","15056BL","return",25],["2010-07","15056N","return",26],["2010-07","20725","return",95],["2010-07","20727","return",12],["2010-07","20914","return",58],["2010-07","21175","return",2],["2010-07","21212","return",140],["2010-07","21232","return",84],["2010-07","21733","return",9],["2010-07","21754","return",6],["2010-07","21843","return",241],["2010-07","21928","return",4],["2010-07","21931","return",2],["2010-07","22114","return",166],["2010-07","22138","return",198],["2010-07","22178","return",15],["2010-07","22197","return",2],["2010-07","22326","return",18],["2010-07","22355","return",1],["2010-07","22423","return",1479],["2010-07","22457","return",6],["2010-07","22469","return",8],["2010-07","22502","return",12],["2010-07","48138","return",30],["2010-07","71477","return",10],["2010-07","82484","return",13],["2010-07","84078A","return",3006],["2010-07","84946","return",1],["2010-07","85099B","return",21],["2010-07","85099C","return",4],["2010-07","85099F","return",14],["2010-07","85123A","return",158],["2010-07","OTHER","return",11268],["2010-08","15056N","return",10],["2010-08","20725","return",13],["2010-08","20914","return",498],["2010-08","21232","return",31],["2010-08","21621","return",51],["2010-08","21843","return",33],["2010-08","21931","return",6],["2010-08","22138","return",401],["2010-08","22139","return",30],["2010-08","22189","return",16],["2010-08","22197","return",4],["2010-08","22355","return",1],["2010-08","22423","return",255],["2010-08","22457","return",24],["2010-08","22469","return",174],["2010-08","22470","return",3],["2010-08","22502","return",8],["2010-08","48185","return",64],["2010-08","48187","return",15],["2010-08","71477","return",28],["2010-08","79321","return",5],["2010-08","82484","return",6],["2010-08","84078A","return",120],["2010-08","84946","return",8],["2010-08","85099B","return",7],["2010-08","85099C","return",2],["2010-08","85099F","return",2],["2010-08","85123A","return",857],["2010-08","OTHER","return",9727],["2010-09","15056N","return",6],["2010-09","20685","return",81],["2010-09","20725","return",10],["2010-09","20727","return",3],["2010-09","20914","return",61],["2010-09","21232","return",32],["2010-09","21731","return",30],["2010-09","21754","return",6],["2010-09","21843","return",159],["2010-09","21928","return",2],["2010-09","22086","return",252],["2010-09","22138","return",745],["2010-09","22189","return",36],["2010-09","22197","return",16],["2010-09","22355","return",3],["2010-09","22411","return",2],["2010-09","22423","return",1127],["2010-09","22457","return",21],["2010-09","22910","return",210],["2010-09","48185","return",16],["2010-09","71477","return",6],["2010-09","79321","return",5],["2010-09","84078A","return",180],["2010-09","84946","return",81],["2010-09","85099B","return",12],["2010-09","85099F","return",10],["2010-09","85123A","return",33],["2010-09","OTHER","return",24542],["2010-10","20725","return",6],["2010-10","20914","return",17],["2010-10","21181","return",8],["2010-10","21212","return",13],["2010-10","21232","return",22],["2010-10","21623","return",20],["2010-10","21733","return",837],["2010-10","21754","return",18],["2010-10","21843","return",143],["2010-10","21928","return",2],["2010-10","21929","return",2],["2010-10","21931","return",6],["2010-10","22086","return",18],["2010-10","22111","return",255],["2010-10","22112","return",15],["2010-10","22114","return",4],["2010-10","22138","return",628],["2010-10","22139","return",20],["2010-10","22178","return",103],["2010-10","22197","return",15],["2010-10","22355","return",2],["2010-10","22386","return",4],["2010-10","22411","return",2],["2010-10","22423","return",1128],["2010-10","22470","return",3],["2010-10","22502","return",5],["2010-10","22910","return",38],["2010-10","71477","return",3196],["2010-10","79321","return",15],["2010-10","82484","return",78],["2010-10","84946","return",8],["2010-10","85099B","return",12],["2010-10","85099C","return",7],["2010-10","85099F","return",3],["2010-10","85123A","return",856],["2010-10","OTHER","return",17944],["2010-11","15056BL","return",340],["2010-11","15056N","return",337],["2010-11","20725","return",30],["2010-11","20727","return",3],["2010-11","20914","return",9],["2010-11","21137","return",24],["2010-11","21181","return",13],["2010-11","21212","return",27],["2010-11","21232","return",24],["2010-11","21621","return",128],["2010-11","21623","return",20],["2010-11","21733","return",3],["2010-11","21754","return",30],["2010-11","21843","return",340],["2010-11","21929","return",2],["2010-11","21931","return",27],["2010-11","22086","return",21],["2010-11","22090","return",21],["2010-11","22111","return",30],["2010-11","22112","return",20],["2010-11","22114","return",32],["2010-11","22138","return",270],["2010-11","22139","return",20],["2010-11","22178","return",312],["2010-11","22197","return",32],["2010-11","22326","return",3],["2010-11","22355","return",2],["2010-11","22386","return",6],["2010-11","22411","return",4],["2010-11","22423","return",2005],["2010-11","22457","return",35],["2010-11","22469","return",21],["2010-11","22470","return",816],["2010-11","22910","return",6],["2010-11","48138","return",118],["2010-11","48185","return",16],["2010-11","48187","return",8],["2010-11","48194","return",92],["2010-11","71477","return",320],["2010-11","79321","return",107],["2010-11","82484","return",13],["2010-11","84078A","return",175],["2010-11","84879","return",543],["2010-11","84946","return",10],["2010-11","85099B","return",55],["2010-11","85099F","return",4],["2010-11","85123A","return",400],["2010-11","OTHER","return",28233],["2010-12","15056BL","return",36],["2010-12","15056N","return",36],["2010-12","20685","return",8],["2010-12","20725","return",4],["2010-12","20727","return",4],["2010-12","20914","return",41],["2010-12","21175","return",2],["2010-12","21181","return",4],["2010-12","21212","return",16],["2010-12","21232","return",164],["2010-12","21731","return",3],["2010-12","21733","return",9],["2010-12","21843","return",263],["2010-12","21928","return",3],["2010-12","22086","return",21],["2010-12","22114","return",32],["2010-12","22138","return",25],["2010-12","22139","return",60],["2010-12","22178","return",66],["2010-12","22197","return",6],["2010-12","22355","return",2],["2010-12","22386","return",4],["2010-12","22423","return",973],["2010-12","22457","return",80],["2010-12","22469","return",1],["2010-12","22470","return",3],["2010-12","22910","return",38],["2010-12","48187","return",16],["2010-12","71477","return",10],["2010-12","82484","return",13],["2010-12","84347","return",304],["2010-12","84946","return",6],["2010-12","85099B","return",47],["2010-12","85099C","return",4],["2010-12","85099F","return",3],["2010-12","85123A","return",1356],["2010-12","OTHER","return",13886],["2011-01","15056N","return",4],["2011-01","20725","return",156],["2011-01","20727","return",53],["2011-01","20914","return",35],["2011-01","21137","return",7],["2011-01","21181","return",2],["2011-01","21212","return",1],["2011-01","21232","return",18],["2011-01","21733","return",14],["2011-01","21843","return",285],["2011-01","21928","return",2],["2011-01","21931","return",2],["2011-01","22111","return",107],["2011-01","22112","return",30],["2011-01","22138","return",69],["2011-01","22178","return",107],["2011-01","22189","return",4],["2011-01","22197","return",13],["2011-01","22326","return",18],["2011-01","22386","return",39],["2011-01","22411","return",4],["2011-01","22423","return",1058],["2011-01","22457","return",6],["2011-01","22469","return",2],["2011-01","22910","return",53],["2011-01","23166","return",77184],["2011-01","48138","return",8],["2011-01","71477","return",14],["2011-01","79321","return",310],["2011-01","84078A","return",839],["2011-01","84347","return",15],["2011-01","84946","return",15],["2011-01","85099B","return",179],["2011-01","85099C","return",78],["2011-01","85099F","return",4],["2011-01","85123A","return",31],["2011-01","OTHER","return",10762],["2011-02","15056N","return",12],["2011-02","20725","return",2],["2011-02","20727","return",3],["2011-02","20914","return",6],["2011-02","21232","return",20],["2011-02","21731","return",20],["2011-02","21733","return",6],["2011-02","21754","return",11],["2011-02","22090","return",3],["2011-02","22111","return",306],["2011-02","22138","return",10],["2011-02","22197","return",3],["2011-02","22326","return",9],["2011-02","22355","return",1],["2011-02","22423","return",518],["2011-02","22470","return",18],["2011-02","71477","return",11],["2011-02","84946","return",2],["2011-02","85099B","return",4],["2011-02","85099F","return",2],["2011-02","85123A","return",8],["2011-02","OTHER","return",7363],["2011-03","15056N","return",6],["2011-03","20725","return",7],["2011-03","20727","return",7],["2011-03","20914","return",6],["2011-03","21232","return",19],["2011-03","21523","return",16],["2011-03","21621","return",85],["2011-03","21731","return",7],["2011-03","21843","return",281],["2011-03","21929","return",173],["2011-03","21931","return",4],["2011-03","22178","return",3],["2011-03","22189","return",4],["2011-03","22197","return",4],["2011-03","22326","return",3],["2011-03","22355","return",9],["2011-03","22411","return",165],["2011-03","22423","return",1541],["2011-03","22457","return",18],["2011-03","22502","return",23],["2011-03","47566","return",25],["2011-03","48138","return",16],["2011-03","48185","return",16],["2011-03","48187","return",16],["2011-03","48194","return",16],["2011-03","71477","return",3],["2011-03","82484","return",15],["2011-03","84879","return",22],["2011-03","85099B","return",2],["2011-03","85099C","return",2],["2011-03","85123A","return",47],["2011-03","OTHER","return",7944],["2011-04","15056BL","return",12],["2011-04","20725","return",2],["2011-04","21175","return",3702],["2011-04","21181","return",8],["2011-04","21212","return",26],["2011-04","21232","return",25],["2011-04","21754","return",6],["2011-04","21928","return",21],["2011-04","21929","return",20],["2011-04","21931","return",21],["2011-04","22086","return",102],["2011-04","22090","return",32],["2011-04","22138","return",5],["2011-04","22139","return",5],["2011-04","22178","return",45],["2011-04","22197","return",11],["2011-04","22355","return",1],["2011-04","22386","return",20],["2011-04","22411","return",2],["2011-04","22423","return",532],["2011-04","22457","return",21],["2011-04","22469","return",3],["2011-04","22470","return",3],["2011-04","22502","return",24],["2011-04","47566","return",455],["2011-04","48185","return",4522],["2011-04","48194","return",8],["2011-04","84946","return",8],["2011-04","85099B","return",7],["2011-04","85123A","return",4939],["2011-04","OTHER","return",18729],["2011-05","20725","return",3],["2011-05","20914","return",14],["2011-05","21175","return",8],["2011-05","21181","return",89],["2011-05","21232","return",49],["2011-05","21733","return",11],["2011-05","21754","return",23],["2011-05","21843","return",88],["2011-05","21929","return",2],["2011-05","22090","return",102],["2011-05","22138","return",35],["2011-05","22139","return",10],["2011-05","22189","return",4],["2011-05","22197","return",1],["2011-05","22326","return",27],["2011-05","22423","return",429],["2011-05","22457","return",3],["2011-05","22502","return",18],["2011-05","23166","return",9],["2011-05","47566","return",25],["2011-05","71477","return",3],["2011-05","82484","return",16],["2011-05","84879","return",2],["2011-05","84946","return",30],["2011-05","85099B","return",8],["2011-05","85123A","return",44],["2011-05","OTHER","return",7897],["2011-06","15056BL","return",5],["2011-06","15056N","return",71],["2011-06","20725","return",21],["2011-06","20727","return",3],["2011-06","20914","return",32],["2011-06","21175","return",31],["2011-06","21181","return",27],["2011-06","21212","return",40],["2011-06","21232","return",4],["2011-06","21621","return",102],["2011-06","21623","return",10],["2011-06","21754","return",60],["2011-06","21843","return",33],["2011-06","21929","return",8],["2011-06","22090","return",6],["2011-06","22112","return",4],["2011-06","22139","return",15],["2011-06","22178","return",5],["2011-06","22197","return",2],["2011-06","22326","return",9],["2011-06","22355","return",1],["2011-06","22386","return",23],["2011-06","22411","return",25],["2011-06","22423","return",279],["2011-06","22457","return",3],["2011-06","22470","return",24],["2011-06","22502","return",321],["2011-06","23084","return",42],["2011-06","23166","return",250],["2011-06","47566","return",104],["2011-06","71477","return",1158],["2011-06","79321","return",23],["2011-06","84078A","return",150],["2011-06","84879","return",41],["2011-06","84946","return",99],["2011-06","85099B","return",11],["2011-06","85099C","return",2],["2011-06","85099F","return",2],["2011-06","85123A","return",56],["2011-06","OTHER","return",10614],["2011-07","15056BL","return",594],["2011-07","15056N","return",12],["2011-07","20685","return",7],["2011-07","20725","return",173],["2011-07","20727","return",2],["2011-07","20914","return",93],["2011-07","21212","return",13],["2011-07","21232","return",18],["2011-07","21523","return",16],["2011-07","21623","return",20],["2011-07","21733","return",21],["2011-07","21843","return",11],["2011-07","21928","return",23],["2011-07","21929","return",2],["2011-07","21931","return",4],["2011-07","22086","return",18],["2011-07","22138","return",20],["2011-07","22139","return",14],["2011-07","22178","return",80],["2011-07","22197","return",11],["2011-07","22326","return",6],["2011-07","22423","return",210],["2011-07","22457","return",3],["2011-07","22910","return",15],["2011-07","23166","return",1],["2011-07","48138","return",16],["2011-07","71477","return",1986],["2011-07","82484","return",89],["2011-07","84078A","return",180],["2011-07","84879","return",2],["2011-07","85099B","return",6],["2011-07","85123A","return",21],["2011-07","OTHER","return",7724],["2011-08","15056BL","return",6],["2011-08","20685","return",135],["2011-08","20725","return",13],["2011-08","20727","return",1],["2011-08","20914","return",9],["2011-08","21137","return",3],["2011-08","21232","return",41],["2011-08","21731","return",183],["2011-08","21754","return",6],["2011-08","21843","return",11],["2011-08","21931","return",2],["2011-08","22086","return",306],["2011-08","22138","return",4],["2011-08","22139","return",5],["2011-08","22189","return",20],["2011-08","22197","return",4],["2011-08","22326","return",6],["2011-08","22423","return",2128],["2011-08","22457","return",11],["2011-08","22469","return",28],["2011-08","22470","return",3],["2011-08","22910","return",510],["2011-08","23166","return",16],["2011-08","47566","return",40],["2011-08","71477","return",9],["2011-08","82484","return",7],["2011-08","84078A","return",40],["2011-08","84879","return",2],["2011-08","84946","return",15],["2011-08","85099B","return",181],["2011-08","85099C","return",2],["2011-08","85123A","return",31],["2011-08","OTHER","return",19150],["2011-09","20685","return",71],["2011-09","20725","return",260],["2011-09","20727","return",10],["2011-09","20914","return",30],["2011-09","21137","return",15],["2011-09","21212","return",72],["2011-09","21232","return",11],["2011-09","21731","return",20],["2011-09","21733","return",3],["2011-09","21843","return",80],["2011-09","21931","return",33],["2011-09","22090","return",35],["2011-09","22111","return",5],["2011-09","22112","return",40],["2011-09","22138","return",30],["2011-09","22139","return",15],["2011-09","22178","return",275],["2011-09","22197","return",37],["2011-09","22326","return",3],["2011-09","22355","return",19],["2011-09","22423","return",304],["2011-09","22469","return",28],["2011-09","23166","return",3],["2011-09","47566","return",269],["2011-09","48138","return",8],["2011-09","71477","return",12],["2011-09","82484","return",16],["2011-09","84879","return",27],["2011-09","85099B","return",250],["2011-09","85099F","return",37],["2011-09","85123A","return",65],["2011-09","OTHER","return",14898],["2011-10","15056N","return",196],["2011-10","20685","return",71],["2011-10","20725","return",67],["2011-10","20727","return",113],["2011-10","20914","return",3],["2011-10","21137","return",15],["2011-10","21175","return",33],["2011-10","21181","return",40],["2011-10","21212","return",31],["2011-10","21232","return",48],["2011-10","21623","return",10],["2011-10","21731","return",45],["2011-10","21733","return",82],["2011-10","21843","return",88],["2011-10","21928","return",252],["2011-10","21929","return",181],["2011-10","21931","return",355],["2011-10","22086","return",612],["2011-10","22090","return",18],["2011-10","22111","return",107],["2011-10","22112","return",72],["2011-10","22138","return",69],["2011-10","22139","return",35],["2011-10","22178","return",2],["2011-10","22197","return",35],["2011-10","22326","return",21],["2011-10","22355","return",80],["2011-10","22386","return",539],["2011-10","22411","return",242],["2011-10","22423","return",620],["2011-10","22457","return",3],["2011-10","22469","return",48],["2011-10","22470","return",96],["2011-10","22910","return",202],["2011-10","23084","return",7],["2011-10","23166","return",16],["2011-10","47566","return",255],["2011-10","48138","return",8],["2011-10","48185","return",16],["2011-10","71477","return",17],["2011-10","84347","return",3],["2011-10","84879","return",41],["2011-10","84946","return",5],["2011-10","85099B","return",1076],["2011-10","85099C","return",238],["2011-10","85099F","return",398],["2011-10","85123A","return",6],["2011-10","OTHER","return",35098],["2011-11","20685","return",170],["2011-11","20725","return",145],["2011-11","20727","return",3],["2011-11","20914","return",24],["2011-11","21137","return",15],["2011-11","21232","return",19],["2011-11","21523","return",8],["2011-11","21621","return",51],["2011-11","21731","return",2],["2011-11","21754","return",12],["2011-11","21843","return",1343],["2011-11","21928","return",183],["2011-11","21929","return",2],["2011-11","21931","return",179],["2011-11","22086","return",102],["2011-11","22112","return",403],["2011-11","22114","return",278],["2011-11","22138","return",45],["2011-11","22139","return",33],["2011-11","22178","return",32],["2011-11","22197","return",227],["2011-11","22326","return",15],["2011-11","22386","return",193],["2011-11","22411","return",184],["2011-11","22423","return",1001],["2011-11","22457","return",6],["2011-11","22469","return",91],["2011-11","22470","return",38],["2011-11","22910","return",113],["2011-11","23084","return",135],["2011-11","47566","return",30],["2011-11","48138","return",41],["2011-11","71477","return",115],["2011-11","79321","return",11],["2011-11","84078A","return",40],["2011-11","84946","return",174],["2011-11","85099B","return",183],["2011-11","85099C","return",181],["2011-11","85123A","return",17],["2011-11","OTHER","return",19150],["2011-12","20727","return",3],["2011-12","20914","return",9],["2011-12","21232","return",6],["2011-12","21731","return",3],["2011-12","21733","return",8],["2011-12","21931","return",2],["2011-12","22111","return",20],["2011-12","22139","return",5],["2011-12","22178","return",23],["2011-12","22197","return",14],["2011-12","22326","return",3],["2011-12","22355","return",1],["2011-12","22423","return",104],["2011-12","22469","return",7],["2011-12","22470","return",6],["2011-12","23084","return",25],["2011-12","23843","return",168470],["2011-12","71477","return",107],["2011-12","79321","return",6],["2011-12","82484","return",16],["2011-12","84946","return",19],["2011-12","85099B","return",31],["2011-12","85099C","return",4],["2011-12","85099F","return",2],["2011-12","85123A","return",3],["2011-12","OTHER","return",5195]],"products":{"22423":"REGENCY CAKESTAND 3 TIER","85123A":"WHITE HANGING HEART T-LIGHT HOLDER","85099B":"JUMBO BAG RED RETROSPOT","23843":"PAPER CRAFT , LITTLE BIRDIE","47566":"PARTY BUNTING","84879":"ASSORTED COLOUR BIRD ORNAMENT","22086":"PAPER CHAIN KIT 50'S CHRISTMAS ","23166":"MEDIUM CERAMIC TOP STORAGE JAR","79321":"CHILLI LIGHTS","22197":"SMALL POPCORN HOLDER","22386":"JUMBO BAG PINK POLKADOT","84347":"ROTATING SILVER ANGELS T-LIGHT HLDR","20725":"LUNCH BAG RED RETROSPOT","85099F":"JUMBO BAG STRAWBERRY","48138":"DOORMAT UNION FLAG","23084":"RABBIT NIGHT LIGHT","20685":"DOORMAT RED RETROSPOT","21137":"BLACK RECORD COVER FRAME","21843":"RED RETROSPOT CAKE STAND","21931":"JUMBO STORAGE BAG SUKI","22502":"PICNIC BASKET WICKER SMALL","21621":"VINTAGE UNION JACK BUNTING","22114":"HOT WATER BOTTLE TEA AND SYMPATHY","85099C":"JUMBO  BAG BAROQUE BLACK WHITE","22910":"PAPER CHAIN KIT VINTAGE CHRISTMAS","22112":"CHOCOLATE HOT WATER BOTTLE","15056N":"EDWARDIAN PARASOL NATURAL","22411":"JUMBO SHOPPER VINTAGE RED PAISLEY","82484":"WOOD BLACK BOARD ANT WHITE FINISH","22470":"HEART OF WICKER LARGE","22139":"RETROSPOT TEA SET CERAMIC 11 PC ","20914":"SET/5 RED RETROSPOT LID GLASS BOWLS","22178":"VICTORIAN GLASS HANGING T-LIGHT","21212":"PACK OF 72 RETROSPOT CAKE CASES","22090":"PAPER BUNTING RETROSPOT","21733":"RED HANGING HEART T-LIGHT HOLDER","21181":"PLEASE ONE PERSON METAL SIGN","22111":"SCOTTIE DOG HOT WATER BOTTLE","21929":"JUMBO BAG PINK VINTAGE PAISLEY","22189":"CREAM HEART CARD HOLDER","21232":"STRAWBERRY CERAMIC TRINKET BOX","84946":"ANTIQUE SILVER TEA GLASS ETCHED","22469":"HEART OF WICKER SMALL","48194":"DOORMAT HEARTS","21731":"RED TOADSTOOL LED NIGHT LIGHT","22457":"NATURAL SLATE HEART CHALKBOARD ","15056BL":"EDWARDIAN PARASOL BLACK","21754":"HOME BUILDING BLOCK WORD","48187":"DOORMAT NEW ENGLAND","21928":"JUMBO BAG SCANDINAVIAN PAISLEY","21523":"DOORMAT FANCY FONT HOME SWEET HOME","22138":"BAKING SET 9 PIECE RETROSPOT ","48185":"DOORMAT FAIRY CAKE","20727":"LUNCH BAG  BLACK SKULL.","21623":"VINTAGE UNION JACK MEMOBOARD","22355":"CHARLOTTE BAG SUKI DESIGN","71477":"COLOUR GLASS. STAR T-LIGHT HOLDER","22326":"ROUND SNACK BOXES SET OF4 WOODLAND ","21175":"GIN + TONIC DIET METAL SIGN","84078A":"SET/4 WHITE RETRO STORAGE CUBES "},"countries":[["United Kingdom",16799834],["EIRE",623414],["Netherlands",549773],["Other",461942],["Germany",383289],["France",311090],["Australia",167800],["Spain",97767],["Switzerland",94025],["Sweden",86319],["Denmark",67423]],"heatmap":{"hours":[6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"values":[[0,15830,90012,301565,403826,372409,424289,467722,373445,333347,379983,232756,20998,0,0],[0,11442,116973,337068,536991,517177,498784,477870,390738,483118,306322,139750,48411,14628,662],[0,10111,87350,287402,473636,415370,552585,433374,396738,356055,230837,114722,992,2893,13032],[4,15991,120463,313148,488704,418718,528159,401124,429933,462570,299798,221880,176772,107575,25175],[0,21655,107154,462373,431540,381563,433543,351892,381818,314197,159115,105348,15878,373,19],[0,0,0,0,1060,230,2111,2520,1131,1600,1151,0,0,0,0],[0,0,0,2853,172919,317775,345641,345354,242468,277607,80185,371,0,0,0]]},"returns_top":[["MEDIUM CERAMIC TOP STORAGE JAR",48.7,77480],["REGENCY CAKESTAND 3 TIER",4.8,16545],["WHITE HANGING HEART T-LIGHT HOLDER",3.5,9387],["COLOUR GLASS. STAR T-LIGHT HOLDER",13.8,7164],["FAIRY CAKE FLANNEL ASSORTED COLOUR",20.7,6614],[" WHITE CHERRY LIGHTS",26.2,6421],["RED RETROSPOT CAKE STAND",7.5,5270],["SET/4 WHITE RETRO STORAGE CUBES ",10.6,5188],["PANTRY CHOPPING BOARD",45.0,4803],["DOORMAT FAIRY CAKE",9.3,4679],["TEA TIME PARTY BUNTING",14.8,4490],["BAKING SET 9 PIECE RETROSPOT ",8.1,4053]],"accounts":[[18102,"United Kingdom",145,580987],[14646,"Netherlands",145,526752],[14156,"EIRE",144,303070],[14911,"EIRE",373,272253],[17450,"United Kingdom",51,244784],[13694,"United Kingdom",143,195641],[17511,"United Kingdom",60,172133],[16446,"United Kingdom",2,168472],[16684,"United Kingdom",55,147143],[12415,"Australia",24,144033]]};</script>
+<script>
+/* Small dependency-free SVG chart kit for the three dashboards.
+   Everything is drawn from the JSON the page ships with; no network calls. */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function div(cls, html) {
+    const d = document.createElement("div");
+    if (cls) d.className = cls;
+    if (html != null) d.innerHTML = html;
+    return d;
+  }
+  const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
+  function fmtShort(n) {
+    const a = Math.abs(n);
+    if (a >= 1e9) return (n / 1e9).toFixed(a >= 1e10 ? 0 : 1) + "B";
+    if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e7 ? 0 : 1) + "M";
+    if (a >= 1e3) return (n / 1e3).toFixed(a >= 1e4 ? 0 : 1) + "k";
+    return Math.round(n).toString();
+  }
+  const fmtPct = (n, d) => (d == null ? n.toFixed(1) : n.toFixed(d)) + "%";
+
+  let tipEl = null;
+  function tip() {
+    if (!tipEl) {
+      tipEl = document.getElementById("tip");
+      if (!tipEl) {
+        tipEl = div();
+        tipEl.id = "tip";
+        document.body.appendChild(tipEl);
+      }
+    }
+    return tipEl;
+  }
+  function showTip(html, ev) {
+    const t = tip();
+    t.innerHTML = html;
+    t.style.opacity = 1;
+    const pad = 14;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    const r = t.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - pad;
+    if (y + r.height > window.innerHeight - 8) y = ev.clientY - r.height - pad;
+    t.style.left = x + "px";
+    t.style.top = y + "px";
+  }
+  function hideTip() { if (tipEl) tipEl.style.opacity = 0; }
+
+  function frame(host, opts) {
+    host.innerHTML = "";
+    const W = 760, H = opts.height || 280;
+    const m = { l: opts.left == null ? 58 : opts.left, r: 14, t: 12, b: opts.bottom == null ? 34 : opts.bottom };
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet", role: "img" });
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    host.appendChild(svg);
+    return { svg, W, H, m, pw, ph };
+  }
+
+  function niceStep(max) {
+    if (max <= 0) return 1;
+    const target = max / 5;
+    const exp = Math.floor(Math.log10(target));
+    const base = Math.pow(10, exp);
+    const cands = [1, 2, 2.5, 5, 10];
+    for (const c of cands) {
+      const step = c * base;
+      if (step * 5 >= max) return step;
+    }
+    return 10 * base;
+  }
+
+  function yAxis(f, max, fmt) {
+    const { svg, m, pw, ph } = f;
+    const step = niceStep(max);
+    const steps = 5;
+    const top = step * steps;
+    for (let i = 0; i <= steps; i++) {
+      const y = m.t + ph - (ph * i) / steps;
+      svg.appendChild(svgEl("line", { x1: m.l, x2: m.l + pw, y1: y, y2: y, class: "gl", "stroke-dasharray": i ? "2 3" : "0" }));
+      const tx = svgEl("text", { x: m.l - 8, y: y + 4, class: "ax", "text-anchor": "end" });
+      const v = (top * i) / steps;
+      tx.textContent = fmt ? fmt(v) : fmtShort(v);
+      svg.appendChild(tx);
+    }
+    return top;
+  }
+
+  function xLabels(f, labels, every) {
+    const { svg, m, pw, ph } = f;
+    const n = labels.length;
+    const band = pw / n;
+    const k = every || Math.ceil(n / 8);
+    labels.forEach((lab, i) => {
+      if ((n - 1 - i) % k !== 0) return;
+      const t = svgEl("text", { x: m.l + band * (i + 0.5), y: m.t + ph + 18, class: "ax", "text-anchor": "middle" });
+      t.textContent = lab;
+      svg.appendChild(t);
+    });
+  }
+
+  /* ---------- grouped vertical bars ---------- */
+  function bars(host, o) {
+    const f = frame(host, o);
+    const { svg, m, pw, ph } = f;
+    const n = o.labels.length;
+    const band = pw / n;
+    let max = 0;
+    o.series.forEach((s) => s.values.forEach((v) => { if (v > max) max = v; }));
+    const top = yAxis(f, max, o.yFmt);
+    const ns = o.series.length;
+    const bw = Math.min(38, (band * 0.72) / ns);
+    o.series.forEach((s, si) => {
+      s.values.forEach((v, i) => {
+        const h = (v / top) * ph;
+        const x = m.l + band * i + band / 2 - (bw * ns) / 2 + si * bw;
+        svg.appendChild(svgEl("rect", {
+          x, y: m.t + ph - h, width: Math.max(1, bw - 2), height: Math.max(0, h),
+          fill: s.color, rx: Math.min(3, bw / 4), opacity: 0.95,
+        }));
+      });
+    });
+    xLabels(f, o.labels, o.every);
+    // hover bands
+    o.labels.forEach((lab, i) => {
+      const r = svgEl("rect", { x: m.l + band * i, y: m.t, width: band, height: ph, class: "hit" });
+      const rows = o.series.map((s) => `<div>${s.name}: <b>${(s.fmt || o.yFmt || fmtInt)(s.values[i])}</b></div>`).join("");
+      r.addEventListener("mousemove", (e) => showTip(`<div style="margin-bottom:3px">${lab}</div>${rows}`, e));
+      r.addEventListener("mouseleave", hideTip);
+      svg.appendChild(r);
+    });
+    if (o.legend !== false && ns > 1) legend(host, o.series);
+    return f;
+  }
+
+  /* ---------- line / area ---------- */
+  function line(host, o) {
+    const f = frame(host, o);
+    const { svg, m, pw, ph } = f;
+    const n = o.labels.length;
+    const band = pw / Math.max(1, n - 1);
+    let max = 0;
+    o.series.forEach((s) => s.values.forEach((v) => { if (v > max) max = v; }));
+    const top = yAxis(f, max, o.yFmt);
+    const X = (i) => m.l + (n === 1 ? pw / 2 : band * i);
+    const Y = (v) => m.t + ph - (v / top) * ph;
+    o.series.forEach((s) => {
+      const d = s.values.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+      if (o.area) {
+        const id = "g" + Math.random().toString(36).slice(2, 8);
+        const g = svgEl("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 });
+        g.appendChild(svgEl("stop", { offset: "0%", "stop-color": s.color, "stop-opacity": 0.35 }));
+        g.appendChild(svgEl("stop", { offset: "100%", "stop-color": s.color, "stop-opacity": 0 }));
+        const defs = svgEl("defs"); defs.appendChild(g); svg.appendChild(defs);
+        svg.appendChild(svgEl("path", {
+          d: `${d} L${X(n - 1)},${m.t + ph} L${X(0)},${m.t + ph} Z`, fill: `url(#${id})`, stroke: "none",
+        }));
+      }
+      svg.appendChild(svgEl("path", { d, fill: "none", stroke: s.color, "stroke-width": 2.2, "stroke-linejoin": "round" }));
+      if (n <= 40) s.values.forEach((v, i) => svg.appendChild(svgEl("circle", { cx: X(i), cy: Y(v), r: 2.6, fill: s.color })));
+    });
+    xLabels(f, o.labels, o.every);
+    o.labels.forEach((lab, i) => {
+      const w = pw / n;
+      const r = svgEl("rect", { x: m.l + w * i - w / 2, y: m.t, width: w, height: ph, class: "hit" });
+      const rows = o.series.map((s) => `<div>${s.name}: <b>${(s.fmt || o.yFmt || fmtInt)(s.values[i])}</b></div>`).join("");
+      r.addEventListener("mousemove", (e) => showTip(`<div style="margin-bottom:3px">${lab}</div>${rows}`, e));
+      r.addEventListener("mouseleave", hideTip);
+      svg.appendChild(r);
+    });
+    if (o.legend !== false && o.series.length > 1) legend(host, o.series);
+    return f;
+  }
+
+  /* ---------- horizontal bars ---------- */
+  function hbars(host, o) {
+    host.innerHTML = "";
+    const rows = o.rows.slice(0, o.max || 14);
+    const W = 760, rowH = o.rowH || 26, labelW = o.labelW || 210;
+    const H = rows.length * rowH + 14;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+    host.appendChild(svg);
+    const max = Math.max.apply(null, rows.map((r) => r[1])) || 1;
+    const valW = 92;
+    const barMax = W - labelW - valW - 12;
+    rows.forEach((r, i) => {
+      const y = i * rowH + 6;
+      const w = Math.max(2, (r[1] / max) * barMax);
+      const lab = svgEl("text", { x: 0, y: y + rowH / 2 + 4, class: "lbl" });
+      const maxChars = Math.max(14, Math.floor(labelW / 6.1));
+      lab.textContent = r[0].length > maxChars ? r[0].slice(0, maxChars - 1) + "…" : r[0];
+      svg.appendChild(lab);
+      svg.appendChild(svgEl("rect", { x: labelW, y: y + 4, width: barMax, height: rowH - 12, fill: "#161c26", rx: 3 }));
+      svg.appendChild(svgEl("rect", { x: labelW, y: y + 4, width: w, height: rowH - 12, fill: o.color || "#3fd0c9", rx: 3, opacity: 0.92 }));
+      const v = svgEl("text", { x: labelW + barMax + 8, y: y + rowH / 2 + 4, class: "vl" });
+      v.textContent = (o.valFmt || fmtInt)(r[1]) + (o.suffix || "");
+      svg.appendChild(v);
+      const hit = svgEl("rect", { x: 0, y, width: W, height: rowH, class: "hit" });
+      hit.addEventListener("mousemove", (e) => showTip(`<div>${r[0]}</div><div>${o.valueName || "value"}: <b>${(o.valFmt || fmtInt)(r[1])}${o.suffix || ""}</b></div>${r[2] != null ? `<div>${r[2]}</div>` : ""}`, e));
+      hit.addEventListener("mouseleave", hideTip);
+      svg.appendChild(hit);
+    });
+    return svg;
+  }
+
+  /* ---------- heatmap ---------- */
+  function heat(host, o) {
+    host.innerHTML = "";
+    const W = 760, cellH = 30, left = 52, top = 22, right = 8;
+    const cols = o.cols.length, rows = o.rows.length;
+    const cw = (W - left - right) / cols;
+    const H = top + rows * cellH + 8;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+    host.appendChild(svg);
+    let max = 0;
+    o.values.forEach((r) => r.forEach((v) => { if (v > max) max = v; }));
+    o.cols.forEach((c, j) => {
+      const t = svgEl("text", { x: left + cw * j + cw / 2, y: 14, class: "ax", "text-anchor": "middle" });
+      t.textContent = c;
+      svg.appendChild(t);
+    });
+    o.rows.forEach((rname, i) => {
+      const t = svgEl("text", { x: left - 8, y: top + cellH * i + cellH / 2 + 4, class: "ax", "text-anchor": "end" });
+      t.textContent = rname;
+      svg.appendChild(t);
+      o.values[i].forEach((v, j) => {
+        const a = max ? Math.pow(v / max, 0.6) : 0;
+        const rect = svgEl("rect", {
+          x: left + cw * j + 1, y: top + cellH * i + 1, width: cw - 2, height: cellH - 2,
+          rx: 3, fill: o.color || "#3fd0c9", "fill-opacity": 0.08 + a * 0.85,
+        });
+        rect.addEventListener("mousemove", (e) => showTip(`<div>${rname} ${o.cols[j]}</div><div><b>${(o.fmt || fmtInt)(v)}</b></div>`, e));
+        rect.addEventListener("mouseleave", hideTip);
+        svg.appendChild(rect);
+      });
+    });
+    return svg;
+  }
+
+  /* ---------- donut ---------- */
+  function donut(host, o) {
+    host.innerHTML = "";
+    const W = 300, H = 300, cx = W / 2, cy = H / 2, r = 104, ir = 68;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+    host.appendChild(svg);
+    const total = o.segments.reduce((a, s) => a + s.value, 0) || 1;
+    let a0 = -Math.PI / 2;
+    o.segments.forEach((s) => {
+      const a1 = a0 + (s.value / total) * Math.PI * 2;
+      const large = a1 - a0 > Math.PI ? 1 : 0;
+      const p = (rad, ang) => `${cx + rad * Math.cos(ang)},${cy + rad * Math.sin(ang)}`;
+      const d = `M${p(r, a0)} A${r},${r} 0 ${large} 1 ${p(r, a1)} L${p(ir, a1)} A${ir},${ir} 0 ${large} 0 ${p(ir, a0)} Z`;
+      const path = svgEl("path", { d, fill: s.color });
+      path.addEventListener("mousemove", (e) => showTip(`<div>${s.label}</div><div><b>${(o.fmt || fmtInt)(s.value)}</b> · ${((s.value / total) * 100).toFixed(1)}%</div>`, e));
+      path.addEventListener("mouseleave", hideTip);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    const t1 = svgEl("text", { x: cx, y: cy - 2, "text-anchor": "middle", fill: "#e9edf4", "font-size": 22, "font-weight": 600 });
+    t1.textContent = o.center || "";
+    const t2 = svgEl("text", { x: cx, y: cy + 20, "text-anchor": "middle", fill: "#8d97a9", "font-size": 11.5 });
+    t2.textContent = o.centerSub || "";
+    svg.appendChild(t1); svg.appendChild(t2);
+    return svg;
+  }
+
+  function legend(host, series) {
+    const l = div("legend");
+    l.style.cssText = "display:flex;gap:14px;flex-wrap:wrap;margin:6px 2px 4px;font-size:12px;color:#8d97a9";
+    series.forEach((s) => {
+      const i = div();
+      i.innerHTML = `<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${s.color};margin-right:6px"></span>${s.name}`;
+      l.appendChild(i);
+    });
+    host.appendChild(l);
+  }
+
+  function kpis(host, items) {
+    host.innerHTML = "";
+    items.forEach((it) => {
+      const k = div("kpi");
+      k.innerHTML = `<div class="k">${it.k}</div><div class="v">${it.v}</div>` +
+        (it.s ? `<div class="s ${it.bad ? "bad" : ""}">${it.s}</div>` : "");
+      host.appendChild(k);
+    });
+  }
+
+  function table(host, o) {
+    host.innerHTML = "";
+    const t = document.createElement("table");
+    t.innerHTML = `<thead><tr>${o.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>` +
+      `<tbody>${o.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? "n" : ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    host.appendChild(t);
+  }
+
+  window.C = { bars, line, hbars, heat, donut, kpis, table, legend, fmtInt, fmtShort, fmtPct, showTip, hideTip };
+})();
+
+</script>
+<script>
+/* Retail sales performance page */
+(function () {
+  const D = window.DATA;
+  const M = D.monthly.months;
+  const state = { from: 0, to: M.length - 1, topN: 12 };
+
+  const el = (id) => document.getElementById(id);
+  const money = (n) => "£" + C.fmtInt(n);
+  const moneyS = (n) => "£" + C.fmtShort(n);
+  const pct = (n) => n.toFixed(1) + "%";
+
+  function months() { return M.slice(state.from, state.to + 1); }
+
+  /* ---------- derived numbers ---------- */
+  function totals() {
+    const idx = [];
+    for (let i = state.from; i <= state.to; i++) idx.push(i);
+    let gross = 0, ret = 0, orders = 0;
+    idx.forEach((i) => { gross += D.monthly.gross[i]; ret += D.monthly.returns[i]; orders += D.monthly.orders[i]; });
+    return { gross, ret, net: gross - ret, orders, aov: gross / Math.max(1, orders), rate: (ret / Math.max(1, gross)) * 100 };
+  }
+
+  function countries() {
+    const set = {};
+    const lo = M[state.from], hi = M[state.to];
+    D.country_cube.forEach((r) => {
+      if (r[0] < lo || r[0] > hi) return;
+      const sign = r[2] === "return" ? -1 : 1;
+      set[r[1]] = (set[r[1]] || 0) + sign * r[3];
+    });
+    return Object.entries(set).sort((a, b) => b[1] - a[1]);
+  }
+
+  function products() {
+    const set = {};
+    const lo = M[state.from], hi = M[state.to];
+    D.product_cube.forEach((r) => {
+      if (r[0] < lo || r[0] > hi) return;
+      const sign = r[2] === "return" ? -1 : 1;
+      set[r[1]] = (set[r[1]] || 0) + sign * r[3];
+    });
+    return Object.entries(set).sort((a, b) => b[1] - a[1]).filter((r) => r[0] !== "OTHER");
+  }
+
+  /* ---------- panels ---------- */
+  function panel(title, cap, tag, wide) {
+    const p = document.createElement("div");
+    p.className = "panel" + (wide ? " wide" : "");
+    p.innerHTML = `<h3>${title}${tag ? `<span class="tag">${tag}</span>` : ""}</h3><p class="cap">${cap}</p>`;
+    const body = document.createElement("div");
+    body.className = "chart";
+    p.appendChild(body);
+    el("grid").appendChild(p);
+    return body;
+  }
+
+  function drawFilters() {
+    const f = el("filters");
+    const opts = M.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+    f.innerHTML = `
+      <div class="f"><label>From month</label><select id="fFrom">${opts}</select></div>
+      <div class="f"><label>To month</label><select id="fTo">${opts}</select></div>
+      <div class="f"><label>Products shown</label>
+        <select id="fTop"><option value="10">10</option><option value="12" selected>12</option><option value="25">25</option></select></div>
+      <button class="reset" id="fReset">Reset to full period</button>`;
+    el("fFrom").value = state.from;
+    el("fTo").value = state.to;
+    el("fFrom").onchange = () => { state.from = +el("fFrom").value; if (state.to < state.from) { state.to = state.from; el("fTo").value = state.to; } render(); };
+    el("fTo").onchange = () => { state.to = +el("fTo").value; if (state.to < state.from) { state.from = state.to; el("fFrom").value = state.from; } render(); };
+    el("fTop").onchange = () => { state.topN = +el("fTop").value; render(); };
+    el("fReset").onclick = () => { state.from = 0; state.to = M.length - 1; el("fFrom").value = 0; el("fTo").value = M.length - 1; render(); };
+  }
+
+  function render() {
+    const t = totals();
+    const cs = countries();
+    const ps = products();
+    const uk = cs.find((c) => c[0] === "United Kingdom");
+    const ukShare = uk ? (uk[1] / cs.reduce((a, r) => a + r[1], 0)) * 100 : 0;
+
+    /* KPIs */
+    C.kpis(el("kpis"), [
+      { k: "Net revenue", v: moneyS(t.net), s: `after <b>${moneyS(t.ret)}</b> of returns` },
+      { k: "Gross sales", v: moneyS(t.gross), s: `${C.fmtInt(t.orders)} invoices` },
+      { k: "Returned value", v: pct(t.rate), s: `${moneyS(t.ret)} cancelled`, bad: true },
+      { k: "Average order", v: money(t.aov), s: "gross sales per invoice" },
+      { k: "Buyers on record", v: C.fmtInt(D.kpi.customers), s: "unique customer ids, full 2 years" },
+      { k: "Top-decile share", v: pct(D.kpi.deciles[0]), s: "of revenue from the best 10% of buyers", bad: true },
+    ]);
+
+    el("grid").innerHTML = "";
+
+    /* 1. monthly revenue */
+    const idxs = [];
+    for (let i = state.from; i <= state.to; i++) idxs.push(i);
+    const body1 = panel("Revenue by month, gross against what came back",
+      "Bars are gross sales booked that month; the red series is the value of cancellations dated to the same month. The gap is what the business actually kept.",
+      "", true);
+    C.bars(body1, {
+      labels: idxs.map((i) => M[i]),
+      series: [
+        { name: "Gross sales", values: idxs.map((i) => D.monthly.gross[i]), color: "#3fd0c9", fmt: money },
+        { name: "Cancellations", values: idxs.map((i) => D.monthly.returns[i]), color: "#f2675f", fmt: money },
+      ],
+      yFmt: moneyS, every: idxs.length > 14 ? 2 : 1,
+    });
+
+    /* 2. countries */
+    const body2 = panel("Where the revenue comes from",
+      `Gross sales by billing country for the months selected. The UK is ${pct(ukShare)} of it; every other market is a rounding error by comparison.`,
+      "responds to months");
+    C.hbars(body2, {
+      rows: cs.slice(0, 11).map((r) => [r[0], Math.max(0, r[1]), `${((r[1] / cs.reduce((a, x) => a + x[1], 0)) * 100).toFixed(1)}% of the total`]),
+      color: "#4f9cf0", valFmt: moneyS, valueName: "net sales", labelW: 200,
+    });
+
+    /* 3. products */
+    const body3 = panel("What actually sells",
+      "The products carrying the most revenue in the selected months. Descriptions are the wholesaler's own catalogue text, left exactly as it appears in the file.",
+      "responds to months");
+    C.hbars(body3, {
+      rows: ps.slice(0, state.topN).map((r) => [D.products[r[0]] || r[0], Math.max(0, r[1])]),
+      color: "#3fd0c9", valFmt: moneyS, valueName: "revenue", labelW: 250, max: state.topN,
+    });
+
+    /* 4. pareto */
+    const body4 = panel("Concentration: a tenth of the catalogue is the business",
+      `Cumulative share of two-year revenue as products are added from the best seller down. The top ${pct(1)} of products take ${pct(D.kpi.pareto.top1)} of revenue; the top 10% take ${pct(D.kpi.pareto.top10)}.`,
+      "full period");
+    C.line(body4, {
+      labels: D.kpi.pareto.curve.map((p) => p[0].toFixed(0) + "%"),
+      series: [{ name: "Cumulative revenue share", values: D.kpi.pareto.curve.map((p) => p[1]), color: "#f0a92e", fmt: (v) => v.toFixed(1) + "%" }],
+      yFmt: (v) => v.toFixed(0) + "%", area: true, every: 4,
+    });
+
+    /* 5. customer deciles */
+    const body5 = panel("Concentration: a tenth of the customers is the business",
+      `Revenue by customer decile, richest first. The top decile is ${pct(D.kpi.deciles[0])} of all revenue; ${pct(D.kpi.one_time_share)} of buyers ordered exactly once.`,
+      "full period");
+    C.bars(body5, {
+      labels: ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th"],
+      series: [{ name: "Share of revenue", values: D.kpi.deciles, color: "#8b7cf6", fmt: (v) => v.toFixed(1) + "%" }],
+      yFmt: (v) => v.toFixed(0) + "%", legend: false,
+    });
+
+    /* 6. heatmap */
+    const body6 = panel("When the orders are placed",
+      "Invoice value by weekday and hour of the timestamp. This is a wholesale desk, not a consumer shop: the trade happens in office hours, Monday to Thursday.",
+      "full period", true);
+    C.heat(body6, {
+      rows: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      cols: D.heatmap.hours.map((h) => String(h).padStart(2, "0")),
+      values: D.heatmap.values, color: "#3fd0c9", fmt: money,
+    });
+
+    /* 7. accounts */
+    const body7 = panel("What comes back",
+      "Products with the largest absolute value of cancelled orders, among items with at least 15 invoices. The rate is cancellations as a share of everything invoiced for that item.",
+      "full period");
+    C.hbars(body7, {
+      rows: D.returns_top.map((r) => [r[0], r[2], `return rate ${r[1]}%`]),
+      color: "#f2675f", valFmt: moneyS, valueName: "cancelled value", labelW: 250, rowH: 26,
+    });
+
+    /* 8. biggest accounts */
+    const body8 = panel("The accounts that carry the year",
+      "The ten largest customers by two-year revenue, with how many separate invoices each placed. Together they are " + pct(D.kpi.accounts_share) + " of everything invoiced — a short list worth a named account manager.",
+      "full period");
+    C.table(body8, {
+      cols: ["Customer", "Country", "Invoices", "Revenue"],
+      rows: D.accounts.map((a) => [String(a[0]), a[1], C.fmtInt(a[2]), money(a[3])]),
+    });
+
+    drawFindings(t, cs, ps);
+  }
+
+  function drawFindings(t, cs, ps) {
+    const topProduct = ps[0];
+    const f = el("findings");
+    f.innerHTML = `<h2>What the numbers say</h2><ol>
+      <li><b>Returns are small but not free.</b> ${pct(t.rate)} of gross sales in the selected months came back as cancellations — <span class="num">${moneyS(t.ret)}</span> against <span class="num">${moneyS(t.gross)}</span> invoiced.</li>
+      <li><b>The catalogue is a long tail with a short head.</b> The top 1% of products carry <span class="num">${pct(D.kpi.pareto.top1)}</span> of revenue and the top 10% carry <span class="num">${pct(D.kpi.pareto.top10)}</span>. The best single item in the selected months, ${topProduct ? topProduct[0] : "—"} (${topProduct ? D.products[topProduct[0]] : ""}), alone did <span class="num">${topProduct ? moneyS(topProduct[1]) : "—"}</span>.</li>
+      <li><b>One customer in ten is more than half the business.</b> The top decile of buyers is <span class="num">${pct(D.kpi.deciles[0])}</span> of revenue, and <span class="num">${pct(D.kpi.one_time_share)}</span> of buyers never placed a second order. Losing a handful of accounts would hurt more than losing a hundred small ones.</li>
+      <li><b>It is a UK business wearing an international label.</b> ${pct((cs.find((c) => c[0] === "United Kingdom") || [0, 0])[1] / cs.reduce((a, r) => a + r[1], 0) * 100)} of revenue is billed in the UK; Germany, EIRE and France are the only other markets worth a line.</li>
+    </ol>`;
+  }
+
+  function drawMethod() {
+    const rows = D.meta.cleaning.map((s) => [s.step, C.fmtInt(s.rows), s.note || ""]);
+    el("method").innerHTML = `<h2>How this was built</h2>
+      <p>Two years of invoice lines from the UCI Online Retail II dataset, a UK giftware wholesaler trading December 2009 to December 2011.
+      ${C.fmtInt(D.meta.raw_rows)} raw lines went in; ${C.fmtInt(D.meta.clean_rows)} survived cleaning. Every step is counted below, in the order it was applied,
+      and the dashboard is computed from the cleaned file only.</p>
+      <div id="cleanTable"></div>
+      <p style="margin-top:14px"><b style="color:#c7cfdc">Limits you should know.</b> Revenue is gross of tax, shipping and discounts — the file carries none of them.
+      ${C.fmtInt((D.meta.cleaning.find((c) => c.step.indexOf("no customer id") >= 0) || { rows: 0 }).rows)} lines (${pct((D.meta.cleaning.find((c) => c.step.indexOf("no customer id") >= 0) || { rows: 0 }).rows / D.meta.clean_rows * 100)}) have no customer id, so they count towards revenue but not towards anything customer-level.
+      Cancellations are matched by invoice, not to the original order, so "what came back" is dated when the credit was raised.
+      Quantities are left as recorded; a small number of very large trade orders move the monthly totals more than the rest of the month combined.</p>`;
+    C.table(el("cleanTable"), { cols: ["Cleaning step", "Lines", "Note"], rows });
+  }
+
+  drawFilters();
+  render();
+  drawMethod();
+})();
+
+(function(){
+  var m = window.DATA.meta;
+  document.getElementById("chips").innerHTML =
+    '<span class="chip">Source <b>' + m.source + '</b></span>' +
+    '<span class="chip">Period <b>' + m.period + '</b></span>' +
+    '<span class="chip"><b>' + C.fmtInt(m.raw_rows) + '</b> raw records → <b>' + C.fmtInt(m.clean_rows) + '</b> analysed</span>' +
+    '<span class="chip">Computed in pandas, drawn in the browser</span>';
+  document.getElementById("src").innerHTML =
+    '<a href="' + m.source_url + '" target="_blank" rel="noopener">Data source</a> · figures recomputed from the raw file';
+})();
+</script>
+</body>
+</html>
