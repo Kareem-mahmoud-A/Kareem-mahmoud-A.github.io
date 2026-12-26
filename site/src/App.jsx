@@ -94,7 +94,7 @@ export default function App() {
 
       <section className="featured" aria-labelledby="featured-title">
         <h2 id="featured-title" className="section-title">
-          Three to start with
+          Selected work
         </h2>
         <div className="cards">
           {featured.map((project) => (
