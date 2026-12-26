@@ -91,6 +91,8 @@ export const PROJECTS = [
     category: "Analysis & dashboards",
     status: "live",
     href: "https://kareem-mahmoud-a.github.io/dashboards/retail-sales/",
+    thumb: "/img/thumbs/retail-sales.webp",
+    thumbAlt: "The retail dashboard: month filters above net revenue, returns and the share of revenue from the top decile of buyers",
   },
   {
     id: "clinic-attendance",
@@ -101,6 +103,8 @@ export const PROJECTS = [
     category: "Analysis & dashboards",
     status: "live",
     href: "https://kareem-mahmoud-a.github.io/dashboards/clinic-appointments/",
+    thumb: "/img/thumbs/clinic-appointments.webp",
+    thumbAlt: "The clinic dashboard: date and age filters above appointment counts, no-show rate and the value of the empty chairs",
   },
   {
     id: "sales-campaign",
@@ -111,6 +115,8 @@ export const PROJECTS = [
     category: "Analysis & dashboards",
     status: "live",
     href: "https://kareem-mahmoud-a.github.io/dashboards/sales-campaign/",
+    thumb: "/img/thumbs/sales-campaign.webp",
+    thumbAlt: "The campaign dashboard: month, channel and job filters above calls made, sales closed and the conversion rate",
   },
   {
     id: "sanad",
