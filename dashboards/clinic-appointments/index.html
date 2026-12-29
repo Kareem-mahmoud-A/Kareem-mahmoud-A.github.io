@@ -125,6 +125,7 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:v
 }
 
 </style>
+<style id="tbl-scroll-fix">.tbl-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.tbl-scroll>table{min-width:520px}@media(max-width:720px){.tbl-scroll>table{min-width:480px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -679,5 +680,6 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:v
     '<a href="' + m.source_url + '" target="_blank" rel="noopener">Data source</a> · figures recomputed from the raw file';
 })();
 </script>
+<script>document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&t.parentElement.classList.contains('tbl-scroll'))return;var d=document.createElement('div');d.className='tbl-scroll';t.parentNode.insertBefore(d,t);d.appendChild(t);});</script>
 </body>
 </html>
