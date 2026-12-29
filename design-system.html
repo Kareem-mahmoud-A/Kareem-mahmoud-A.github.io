@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system - Kareem Mahmoud</title>
+<meta name="description" content="The colour, type, spacing, table, KPI and chart patterns shared by the dashboards in this repository, with the rules each one follows and the reason for them.">
+<meta name="author" content="Kareem Mahmoud">
+<link rel="canonical" href="https://kareem-mahmoud-a.github.io/design-system.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 6px}
+  .sw{border:1px solid #d8d2c6;border-radius:10px;overflow:hidden;font-size:12px}
+  .sw i{display:block;height:56px}
+  .sw span{display:block;padding:7px 9px;background:#fff;line-height:1.45}
+  .sw b{font-weight:700}
+  .scale{display:grid;gap:6px;margin:12px 0}
+  .scale div{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #eee6d9;padding:6px 0}
+  .scale em{font-style:normal;color:#6b6459;font-size:12px;min-width:120px}
+  .ds-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  .ds-table th,.ds-table td{text-align:left;padding:8px 10px;border-bottom:1px solid #eee6d9}
+  .ds-table th{font-size:11px;color:#6b6459;text-transform:uppercase;letter-spacing:.04em}
+  code{background:#f2ede3;padding:1px 5px;border-radius:4px;font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap">
+<article class="article">
+<a class="back" href="/">&larr; Back to the work</a>
+<h1>Design system</h1>
+<p class="deck">The patterns the dashboards in this repository share: colour, type, spacing, tables, KPI cards and charts. Written down so the next dashboard starts from a decision instead of from a blank file.</p>
+
+<div class="prose">
+<h2><span class="num">01</span>Three families, not one template</h2>
+<p>The dashboards are deliberately not the same layout. Each one is built around the question its reader actually asks, and the visual family follows from that.</p>
+<table class="ds-table">
+<thead><tr><th>Family</th><th>Used by</th><th>What it optimises for</th></tr></thead>
+<tbody>
+<tr><td><b>Analytical</b></td><td>Retail sales, Olist, Egypt crops, macro</td><td>A figure that survives being checked: one hero number, then the decomposition underneath it.</td></tr>
+<tr><td><b>Operational</b></td><td>NSL-KDD, clinic attendance</td><td>State at a glance: thresholds, rates, exceptions. Dark where the page is watched rather than read.</td></tr>
+<tr><td><b>Arabic business</b></td><td>Retail, clinic, campaign and pharmacy dashboards in Arabic</td><td>Right-to-left reading order, Arabic-Indic-friendly numerals, embedded Arabic type, and a layout that survives a 360px phone.</td></tr>
+</tbody>
+</table>
+
+<h2><span class="num">02</span>Colour</h2>
+<p>One ground, one ink, one accent per family, one warning colour, and nothing else. Every palette is warm rather than blue: the ivory grounds are what stop the pages looking like a default admin template.</p>
+<div class="swatches">
+  <div class="sw"><i style="background:#FAF7F2"></i><span><b>#FAF7F2</b><br>ground, analytical</span></div>
+  <div class="sw"><i style="background:#F7F8F3"></i><span><b>#F7F8F3</b><br>ground, clinical</span></div>
+  <div class="sw"><i style="background:#FBF9F4"></i><span><b>#FBF9F4</b><br>ground, marketing</span></div>
+  <div class="sw"><i style="background:#FBF8F3"></i><span><b>#FBF8F3</b><br>ground, pharmacy</span></div>
+  <div class="sw"><i style="background:#1E2420"></i><span><b>#1E2420</b><br>ink, primary text</span></div>
+  <div class="sw"><i style="background:#5C6355"></i><span><b>#5C6355</b><br>ink, secondary</span></div>
+  <div class="sw"><i style="background:#8C938B"></i><span><b>#8C938B</b><br>ink, labels only</span></div>
+  <div class="sw"><i style="background:#155E52"></i><span><b>#155E52</b><br>accent, analytical</span></div>
+  <div class="sw"><i style="background:#5E7040"></i><span><b>#5E7040</b><br>accent, clinical</span></div>
+  <div class="sw"><i style="background:#8C4A2F"></i><span><b>#8C4A2F</b><br>accent, marketing</span></div>
+  <div class="sw"><i style="background:#1F6F5C"></i><span><b>#1F6F5C</b><br>accent, pharmacy</span></div>
+  <div class="sw"><i style="background:#A94E3A"></i><span><b>#A94E3A</b><br>warning / miss</span></div>
+  <div class="sw"><i style="background:#E6E1D7"></i><span><b>#E6E1D7</b><br>hairline border</span></div>
+</div>
+<p>Rules that came out of using them: a colour never carries meaning on its own (the number is always written next to it); the warning colour appears only on a figure that needs a decision this week; and no page uses more than one accent plus the warning colour, because a fourth hue turns a dashboard into a rainbow.</p>
+
+<h2><span class="num">03</span>Type</h2>
+<p>One family per page, never two. English pages use the system stack; Arabic pages embed Cairo, one variable file at about 31 KB covering weights 200 to 1000, so the page makes no request to a font service and renders identically offline.</p>
+<div class="scale">
+  <div><em>hero figure</em><span style="font-size:34px;font-weight:800;letter-spacing:-1px">2,181,462</span></div>
+  <div><em>section title</em><span style="font-size:15px;font-weight:800">Sales by category</span></div>
+  <div><em>body</em><span style="font-size:14px">The figure is the claim; the sentence underneath says what it does not cover.</span></div>
+  <div><em>label</em><span style="font-size:11.5px;font-weight:700;color:#8C938B">Gross margin</span></div>
+  <div><em>table cell</em><span style="font-size:12.5px;font-variant-numeric:tabular-nums">1,297,393</span></div>
+</div>
+<p>Every number is set in tabular figures, so digits line up down a column. Labels sit at 11.5px and never below 10.5px; the smallest text on any dashboard is a chart axis tick.</p>
+
+<h2><span class="num">04</span>Spacing and surfaces</h2>
+<p>Spacing runs on a 2px grid with the working steps at 4, 8, 10, 12, 14, 16, 18 and 22px. Cards take a 13 to 16px radius, a 1px hairline border and a shadow so shallow it is only visible against the ground. Panels are separated by 16px, and a section by 16px plus a heading, never by a rule.</p>
+
+<h2><span class="num">05</span>KPI card</h2>
+<p>Four parts, in this order: a label, the figure, a one-line qualifier, and a change chip when a comparable period exists. The chip is a percentage with an arrow and it is never the only thing said about a number, because a delta without a base is decoration.</p>
+<table class="ds-table">
+<thead><tr><th>Part</th><th>Spec</th></tr></thead>
+<tbody>
+<tr><td>Label</td><td>11.5px, weight 700, secondary ink</td></tr>
+<tr><td>Figure</td><td>22 to 30px, weight 800, tabular figures, unit in a smaller grey run</td></tr>
+<tr><td>Qualifier</td><td>11px, secondary ink, says what the figure is or is not</td></tr>
+<tr><td>Change chip</td><td>10.5px, weight 800, pill; up, down or "no comparison" when the period has no predecessor</td></tr>
+</tbody>
+</table>
+
+<h2><span class="num">06</span>Tables</h2>
+<p>Tables are for readers who want the row, not the picture. Header cells are 10.5px and clickable where sorting exists; numeric cells are right-aligned in the reader's direction and left-aligned inside an LTR run, so a currency column never jitters. On a phone the table scrolls inside its own container rather than dragging the page sideways.</p>
+<table class="ds-table">
+<thead><tr><th>Rule</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>No table without a caption or a heading</td><td>A table read out of context is a list of numbers.</td></tr>
+<tr><td>Sortable headers carry <code>aria-sort</code></td><td>Screen readers otherwise never learn the order changed.</td></tr>
+<tr><td>Empty state is a sentence</td><td>"No results for this search" beats an empty box that looks broken.</td></tr>
+<tr><td>Twelve rows maximum before a search box</td><td>Past that the reader is scanning, not reading.</td></tr>
+</tbody>
+</table>
+
+<h2><span class="num">07</span>Charts</h2>
+<p>Inline SVG drawn from the data in the page, no chart library. One accent line for the current period, one muted line for the comparison, a hairline grid, and a hover title on every point so the exact value is always reachable. Bar charts start at zero; a bar chart that does not start at zero is a lie with a nice gradient.</p>
+
+<h2><span class="num">08</span>Honesty rules</h2>
+<p>These are part of the design, not a footnote. Every dashboard states its data source and period in the header, marks synthetic data in the page itself, keeps a visible assumptions block, and refuses to show a figure it cannot compute from the data it has. When a number is an assumption, the word assumption appears next to it.</p>
+</div>
+
+<div class="links-row"><a class="btn btn-primary" href="/dashboards/arabic-pharmacy-sales/">See it applied: the pharmacy dashboard</a><a class="btn btn-ghost" href="/dashboards/arabic-retail-sales/">The retail dashboard</a></div>
+</article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Kareem Mahmoud, 2026. Built by hand: static HTML and CSS, no framework, no trackers, no cookies, no external requests.</span>
+    <span><a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
