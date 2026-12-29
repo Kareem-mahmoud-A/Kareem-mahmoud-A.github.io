@@ -2,23 +2,16 @@ import { useMemo, useRef, useState } from "react";
 import { EmptyState } from "@kareem/portfolio-ui";
 import { CLAIM, HERO, PROJECTS } from "./data.js";
 
-const STATUS_OPTIONS = [
-  { id: "all", label: "Everything" },
-  { id: "live", label: "Live" },
-  { id: "development", label: "In development" },
-];
-
 function Arrow() {
   return (
     <svg className="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-      <path d="M2 10L10 2M10 2H4M10 2v6" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M2 10L10 2M10 2H4M10 2v6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
 
 export default function App() {
   const [category, setCategory] = useState("all");
-  const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
   const searchRef = useRef(null);
 
@@ -32,195 +25,195 @@ export default function App() {
     const needle = query.trim().toLowerCase();
     return PROJECTS.filter((project) => {
       if (category !== "all" && project.category !== category) return false;
-      if (status !== "all" && project.status !== status) return false;
       if (needle) {
         const haystack = `${project.title} ${project.question} ${project.category} ${project.figureLabel}`.toLowerCase();
         if (!haystack.includes(needle)) return false;
       }
       return true;
     });
-  }, [category, status, query]);
+  }, [category, query]);
 
-  const isFiltered = category !== "all" || status !== "all" || query.trim() !== "";
+  const isFiltered = category !== "all" || query.trim() !== "";
   const featured = PROJECTS.filter((project) => project.featured);
 
   function clearFilters() {
     setCategory("all");
-    setStatus("all");
     setQuery("");
     searchRef.current?.focus();
   }
 
   return (
-    <div className="page">
+    <div className="site">
       <a className="skip" href="#work">
-        Skip to the work
+        Skip to projects
       </a>
 
-      <header className="top">
-        <div className="top-id">
-          <p className="name">Kareem Mahmoud</p>
-          <p className="role">Data and analytics, Cairo</p>
-        </div>
-        <nav className="top-nav" aria-label="Elsewhere">
-          <a href="https://github.com/Kareem-mahmoud-A">GitHub</a>
-          <a href="/cv.pdf">CV</a>
-          <a href="mailto:kareemalzouhary@gmail.com">Email</a>
-        </nav>
-      </header>
+      <div className="hero-band">
+        <div className="container">
+          <header className="top">
+            <div className="top-id">
+              <div className="monogram" aria-hidden="true">K</div>
+              <div>
+                <p className="name">Kareem Mahmoud</p>
+                <p className="role">Data Analyst &amp; Machine Learning Engineer · Cairo</p>
+              </div>
+            </div>
+            <nav className="top-nav" aria-label="Primary links">
+              <a href="#featured">Featured</a>
+              <a href="#work">All Projects</a>
+              <a href="https://github.com/Kareem-mahmoud-A">GitHub</a>
+              <a href="/cv.pdf">CV</a>
+              <a className="cta-pill" href="mailto:kareemalzouhary@gmail.com">Contact</a>
+            </nav>
+          </header>
 
-      <section className="hero" aria-labelledby="claim">
-        <p className="eyebrow">Selected work · eleven projects</p>
-        <h1 id="claim">{CLAIM}</h1>
-        <p className="hero-sub">
-          Third-year AI student. Each project below names its data and its licence, states the number it claims,
-          and says where that number stops holding.
-        </p>
-
-        <ul className="figures">
-          {HERO.map((item) => (
-            <li key={item.value}>
-              <a href={item.href}>
-                <span className="fig-value">{item.value}</span>
-                <span className="fig-label">{item.label}</span>
-                <span className="fig-source">
-                  {item.source} <Arrow />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="featured" aria-labelledby="featured-title">
-        <h2 id="featured-title" className="section-title">
-          Selected work
-        </h2>
-        <div className="cards">
-          {featured.map((project) => (
-            <article className="card" key={project.id}>
-              <a className="card-link" href={project.href}>
-                <img src={project.thumb} alt={project.thumbAlt} width="1200" height="750" loading="lazy" />
-                <span className="card-cat">{project.category}</span>
-                <span className="card-title">{project.title}</span>
-                <span className="card-q">{project.question}</span>
-                <span className="card-fig">
-                  <b>{project.figure}</b> {project.figureLabel}
-                </span>
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="work" className="work" aria-labelledby="work-title">
-        <div className="work-head">
-          <h2 id="work-title" className="section-title">
-            The index
-          </h2>
-          <p className="work-note">
-            Filter by what the project is, or by whether it is running. Every row opens the work itself.
-          </p>
-        </div>
-
-        <div className="filters" role="group" aria-label="Filter the projects">
-          <div className="chips" role="group" aria-label="Category">
-            <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")}>
-              All work
-            </button>
-            {categories.map((item) => (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={category === item}
-                onClick={() => setCategory(category === item ? "all" : item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-
-          <div className="chips status" role="group" aria-label="Status">
-            {STATUS_OPTIONS.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={status === option.id}
-                onClick={() => setStatus(status === option.id ? "all" : option.id)}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="search">
-            <label htmlFor="q">Search the questions</label>
-            <input
-              id="q"
-              ref={searchRef}
-              type="search"
-              value={query}
-              placeholder="retention, forecast, Arabic…"
-              autoComplete="off"
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </div>
-        </div>
-
-        <p className="count" aria-live="polite">
-          {shown.length} of {PROJECTS.length} projects
-          {isFiltered ? (
-            <button type="button" className="clear" onClick={clearFilters}>
-              Clear filters
-            </button>
-          ) : null}
-        </p>
-
-        {shown.length === 0 ? (
-          <EmptyState>
-            <p>
-              Nothing matches “{query.trim() || (category !== "all" ? category : "")}
-              {query.trim() && status !== "all" ? "” and the chosen status" : "”"}.
+          <section className="hero" aria-labelledby="claim">
+            <p className="eyebrow">Analytics &amp; AI Product Portfolio · {PROJECTS.length} Live Systems</p>
+            <h1 id="claim">{CLAIM}</h1>
+            <p className="hero-sub">
+              Every dashboard and model below names its real data source, validation protocol, and honest limits — built
+              with Python, SQL, dbt, scikit-learn, and React.
             </p>
-            <p className="empty-hint">Every project is still in the index; clear the filters to see all {PROJECTS.length}.</p>
-            <button type="button" className="clear" onClick={clearFilters}>
-              Clear filters
-            </button>
-          </EmptyState>
-        ) : (
-          <ul className="rows">
-            {shown.map((project) => (
-              <li key={project.id}>
-                <a className="row" href={project.href}>
-                  <span className="row-left">
-                    <span className="row-title">{project.title}</span>
-                    <span className="row-cat">
-                      {project.category}
-                      {project.status === "development" ? " · in development" : ""}
-                    </span>
-                  </span>
-                  <span className="row-q">{project.question}</span>
-                  <span className="row-fig">
-                    <b>{project.figure}</b>
-                    <span>{project.figureLabel}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
 
-      <footer className="foot">
-        <p>
-          Data and licence are named on every project page. Where a number is an assumption rather than a
-          measurement, the page says so.
-        </p>
-        <p className="foot-links">
-          <a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a>
-          <a href="https://github.com/Kareem-mahmoud-A">github.com/Kareem-mahmoud-A</a>
-        </p>
-      </footer>
+            <ul className="figures">
+              {HERO.map((item) => (
+                <li key={item.value}>
+                  <a href={item.href}>
+                    <span className="fig-value">{item.value}</span>
+                    <span className="fig-label">{item.label}</span>
+                    <span className="fig-source">
+                      {item.source} <Arrow />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <main className="container">
+        <section id="featured" className="featured" aria-labelledby="featured-title">
+          <div className="sec-head">
+            <div>
+              <p className="sec-eyebrow">Flagship Products</p>
+              <h2 id="featured-title" className="section-title">Selected Analytics &amp; AI Dashboards</h2>
+            </div>
+            <p className="sec-note">Each product has an independent visual identity tailored to its domain, backed by real exported data and tested across mobile and desktop.</p>
+          </div>
+          <div className="cards">
+            {featured.map((project) => (
+              <article className="card" key={project.id}>
+                <a className="card-link" href={project.href}>
+                  <div className="card-media">
+                    <img src={project.thumb} alt={project.thumbAlt} width="1440" height="900" loading="lazy" />
+                  </div>
+                  <div className="card-body">
+                    <span className="card-cat">{project.category}</span>
+                    <h3 className="card-title">{project.title}</h3>
+                    <p className="card-q">{project.question}</p>
+                    <div className="card-foot">
+                      <span className="card-fig">
+                        <b>{project.figure}</b>
+                        <small>{project.figureLabel}</small>
+                      </span>
+                      <span className="demo-cta">Live Demo <Arrow /></span>
+                    </div>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="work" className="work" aria-labelledby="work-title">
+          <div className="sec-head">
+            <div>
+              <p className="sec-eyebrow">Complete Directory</p>
+              <h2 id="work-title" className="section-title">All Dashboards &amp; ML Applications</h2>
+            </div>
+            <p className="sec-note">Filter by domain or search by metric, method, or language. Every item opens a live interactive demo.</p>
+          </div>
+
+          <div className="filters" role="group" aria-label="Filter projects">
+            <div className="chips" role="group" aria-label="Category">
+              <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")}>
+                All ({PROJECTS.length})
+              </button>
+              {categories.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={category === item}
+                  onClick={() => setCategory(category === item ? "all" : item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            <div className="search">
+              <label htmlFor="q" className="sr">Search projects</label>
+              <input
+                id="q"
+                ref={searchRef}
+                type="search"
+                value={query}
+                placeholder="Search retention, RUL, Arabic, SOC…"
+                autoComplete="off"
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </div>
+          </div>
+
+          <p className="count" aria-live="polite">
+            Showing {shown.length} of {PROJECTS.length} live projects
+            {isFiltered ? (
+              <button type="button" className="clear" onClick={clearFilters}>
+                Clear filters
+              </button>
+            ) : null}
+          </p>
+
+          {shown.length === 0 ? (
+            <EmptyState>
+              <p>No projects match “{query.trim() || category}”.</p>
+              <button type="button" className="clear" onClick={clearFilters}>
+                Reset filters
+              </button>
+            </EmptyState>
+          ) : (
+            <ul className="rows">
+              {shown.map((project) => (
+                <li key={project.id}>
+                  <a className="row" href={project.href}>
+                    <span className="row-left">
+                      <span className="row-title">{project.title}</span>
+                      <span className="row-cat">{project.category}</span>
+                    </span>
+                    <span className="row-q">{project.question}</span>
+                    <span className="row-fig">
+                      <b>{project.figure}</b>
+                      <span>{project.figureLabel}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <footer className="foot">
+          <p>
+            Every project names its dataset, licence, and validation limits. Synthetic commercial demos are clearly labelled.
+          </p>
+          <p className="foot-links">
+            <a href="mailto:kareemalzouhary@gmail.com">kareemalzouhary@gmail.com</a>
+            <a href="https://github.com/Kareem-mahmoud-A">github.com/Kareem-mahmoud-A</a>
+            <a href="/cv.pdf">Resume (PDF)</a>
+          </p>
+        </footer>
+      </main>
     </div>
   );
 }
