@@ -170,6 +170,15 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
     </div>
   </header>
 
+  <section class="card" style="margin-top:16px;border-inline-start:4px solid var(--green);background:#f9fcfb" aria-label="تعريف اللوحة">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;font-size:12.5px">
+      <div><b style="display:block;font-size:10.5px;color:var(--ink-3)">ماذا تعرض هذه اللوحة؟</b>تحليل مبيعات وهامش ومخزون 3 فروع صيدلية واقتراحات إعادة الطلب</div>
+      <div><b style="display:block;font-size:10.5px;color:var(--ink-3)">نوع البيانات ونطاقها</b>بيانات صناعية تجريبية (Synthetic) · 26 أسبوعًا · بالجنيه المصري</div>
+      <div><b style="display:block;font-size:10.5px;color:var(--ink-3)">الفرق بين الأرقام المالية</b>الإيراد = سعر البيع × الكمية · الربح الإجمالي = الإيراد − التكلفة · المخزون = الكمية × التكلفة</div>
+      <div><b style="display:block;font-size:10.5px;color:var(--ink-3)">حدود القرار</b>اقتراحات إعادة الطلب استرشادية وفق افتراضات مهل التوريد وليست أوامر شراء مؤكدة</div>
+    </div>
+  </section>
+
   <section class="kpis" aria-label="المؤشرات الرئيسية">
     <div class="kpi" style="--ac:var(--green)">
       <div class="k-label">إجمالي المبيعات <span class="delta flat" id="k-rev-d">—</span></div>
@@ -207,7 +216,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
 
   <section class="grid g-2" id="sales">
     <div class="card">
-      <div class="card-head"><h2>اتجاه المبيعات الأسبوعية</h2><span class="hint">الإيراد بالأسبوع، مقابل الفترة السابقة</span></div>
+      <div class="card-head"><h2>كيف تطورت المبيعات الأسبوعية مقارنة بالفترة السابقة؟</h2><span class="hint">الإيراد الأسبوعي (ج.م) — الخط المتقطع للفترة السابقة المماثلة</span></div>
       <div id="trend"></div>
       <div class="legend"><span><i style="background:var(--green)"></i>الفترة الحالية</span><span><i style="background:#C9BBA6"></i>الفترة السابقة</span></div>
     </div>
@@ -219,18 +228,18 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
 
   <section class="grid g-2b" id="cats">
     <div class="card">
-      <div class="card-head"><h2>المبيعات حسب الفئة</h2><span class="hint">الإيراد وهامش كل فئة</span></div>
+      <div class="card-head"><h2>أي الفئات الدوائية تقود الإيراد وأيها يحقق أعلى هامش؟</h2><span class="hint">الإيراد الإجمالي والهامش (%) لكل فئة</span></div>
       <div id="catbars"></div>
     </div>
     <div class="card">
-      <div class="card-head"><h2>أداء الفروع</h2><span class="hint">إيراد، هامش، ومتوسط قيمة الفاتورة</span></div>
+      <div class="card-head"><h2>كيف تتوزع المبيعات والربحية بين الفروع الثلاثة؟</h2><span class="hint">اضغط على عنوان العمود للترتيب</span></div>
       <div class="table-wrap"><table id="branch-table"><thead><tr><th data-k="name">الفرع</th><th data-k="rev" class="num">الإيراد</th><th data-k="share" class="num">الحصة</th><th data-k="profit" class="num">صافي الربح</th><th data-k="margin" class="num">الهامش</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
 
   <section class="grid g-2b" id="stock">
     <div class="card">
-      <div class="card-head"><h2>أصناف تحت حد إعادة الطلب</h2><span class="hint">مرتبة حسب أيام التغطية</span></div>
+      <div class="card-head"><h2>ما الأصناف المهددة بالنفاد وتحتاج قرار إعادة طلب عاجل؟</h2><span class="hint">مرتبة حسب أقصر أيام تغطية متبقية</span></div>
       <div class="table-wrap"><table id="low-table"><thead><tr><th data-k="name">الصنف</th><th data-k="branch">الفرع</th><th data-k="stock" class="num">المخزون</th><th data-k="cover" class="num">تغطية (يوم)</th><th data-k="need" class="num">الكمية المقترحة</th></tr></thead><tbody></tbody></table></div>
     </div>
     <div class="card">

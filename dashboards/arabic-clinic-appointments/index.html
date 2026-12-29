@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
   </div>
 </header>
 <h1>الحضور والغياب: كم كرسيًا فارغًا تدفع العيادة ثمنه</h1>
-<p class="scope"><span class="pill">بيانات تجريبية</span> · <b id="s-p">آخر 13 أسبوعًا</b> · <b id="s-r">—</b> · <b id="s-d">كل الأقسام</b></p>
+<p class="scope"><span class="pill">بيانات صناعية تجريبية · تحليل تشغيلي للمواعيد فقط (غير طبي)</span> · <b id="s-p">آخر 13 أسبوعًا</b> · <b id="s-r">—</b> · <b id="s-d">كل الأقسام</b> · نسبة الغياب = (محجوز − حاضر) ÷ محجوز</p>
 
 <div class="row1">
   <div class="card">
@@ -96,15 +96,15 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
     </div>
   </div>
   <div class="card">
-    <div class="ch"><h2>أوقات الذروة: الحضور حسب اليوم والساعة</h2><span class="hint">عدد المرضى الحاضرين، كل الأسابيع</span></div>
+    <div class="ch"><h2>ما أكثر الأيام والساعات ازدحامًا في العيادة؟</h2><span class="hint">إجمالي المرضى الحاضرين عبر 26 أسبوعًا لتوضيح نمط التشغيل</span></div>
     <div class="heat" id="heat"></div>
     <div class="legend"><span>أقل</span><span class="scale"></span><span>أكثر</span><span style="margin-inline-start:auto">الفراغ الأبيض = خارج ساعات العمل</span></div>
   </div>
 </div>
 
 <div class="grid g2">
-  <div class="card"><div class="ch"><h2>المواعيد والغياب أسبوعيًا</h2><span class="hint">أعمدة: محجوز · خط: غياب</span></div><div id="wk"></div></div>
-  <div class="card"><div class="ch"><h2>الغياب حسب القسم</h2><span class="hint">النسبة من المواعيد المحجوزة</span></div><div id="deptbars"></div></div>
+  <div class="card"><div class="ch"><h2>كيف يتغير حجم الحجوزات والغياب من أسبوع لآخر؟</h2><span class="hint">أعمدة: مواعيد محجوزة · خط: مواعيد فائتة (غياب)</span></div><div id="wk"></div></div>
+  <div class="card"><div class="ch"><h2>أي الأقسام الطبية يسجل أعلى نسبة غياب؟</h2><span class="hint">المواعيد الفائتة ÷ إجمالي المحجوز لكل قسم (%)</span></div><div id="deptbars"></div></div>
 </div>
 
 <div class="grid g2b">
