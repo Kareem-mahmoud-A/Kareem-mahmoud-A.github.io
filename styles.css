@@ -32,7 +32,7 @@
     --ink:#14181e;
     --ink-2:#2c343e;
     --muted:#5f6a77;
-    --accent:#a25f0a;
+    --accent:#8a5108;
     --accent-soft:rgba(162,95,10,.10);
     --accent-line:rgba(162,95,10,.28);
     --good:#1c7a5c;
@@ -122,7 +122,7 @@ h1{font-size:clamp(2.5rem,6vw,4rem);letter-spacing:-.035em;font-weight:600}
   border:1px solid transparent;transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease
 }
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--accent);color:#12100c}
+.btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{color:#12100c;filter:brightness(1.06)}
 .btn-ghost{border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--accent-line);color:var(--accent)}
