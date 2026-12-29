@@ -49,11 +49,12 @@
     <h1>What a square metre of Cairo actually costs</h1>
     <p class="deck">Where is the market, and which listings ask far more than their own area justifies?</p>
     <div class="meta">
-  <div><span class="k">Status</span><span class="v live">Live</span></div>
+  <div><span class="k">Status</span><span class="v">Temporarily offline</span></div>
   <div><span class="k">Category</span><span class="v">Analysis & dashboards</span></div>
   <div><span class="k">Year</span><span class="v">2026</span></div>
   <div><span class="k">Built with</span><span class="v">Python, pandas, price model</span></div>
 </div>
+    <p class="note"><strong>Temporarily offline.</strong> The interactive dashboard is offline while the listing data behind it is reviewed. The analysis, the numbers and the method on this page are unchanged; the demo link will return when the review is complete.</p>
     <figure class="hero-shot"><img src="/img/housing.webp" alt="The Cairo housing dashboard: area, size and price filters above a chart of price per square metre by district" width="1200" height="750" decoding="async"></figure><p class="caption">The dashboard, filterable by area, size and price. It runs from a static file with no server.</p>
     <div class="result"><span class="k">Result</span><span class="n">49,383 EGP</span><p>median asking price per square metre across 6,937 flats. Compounds ask 22% more than the streets around them, and the new cities ask 38% more than old Cairo.</p></div>
     <div class="prose">
@@ -66,7 +67,7 @@
 <div class="tablewrap"><table><caption class="sr">What the model has to beat.</caption><thead><tr><th>Predictor</th><th class="num">Error</th><th class="num">Verdict</th></tr></thead><tbody><tr><td>Area median (baseline)</td><td class="num">23.5%</td><td>hard to beat</td></tr><tr class="best"><td>Area + size + features</td><td class="num">23.3%</td><td>shipped, marginal gain</td></tr></tbody></table></div><h2><span class="num">06</span>Limitations</h2>
 <div class="limits"><ul><li>Asking prices, not sale prices. No transaction data is public in Egypt, so every figure here is what sellers ask.</li><li>One source, one month: PropertyFinder Egypt, March 2026. Other portals may price differently.</li><li>Areas with fewer than 8 flats are excluded from the model.</li><li>The dataset licence is non-commercial, which is why the dashboard is published but the raw listings are not redistributed.</li><li>The dashboard loads Chart.js from a CDN, so it needs a network connection to draw its charts.</li></ul></div>
     </div>
-    <div class="links-row"><a class="btn btn-primary" href="https://kareem-mahmoud-a.github.io/egyptian-housing-market/dashboard/">Open the live demo</a><a class="btn btn-ghost" href="https://github.com/Kareem-mahmoud-A/egyptian-housing-market">Source on GitHub</a></div>
+    <div class="links-row"><a class="btn btn-ghost" href="/#contact">Ask me about this one</a></div><p class="note">The interactive dashboard and its repository are offline while the listing data behind them is reviewed.</p>
     <nav class="pager" aria-label="Project navigation"><a href="/projects/legal-rag.html"><span class="k">Previous</span><span class="t">Arabic Legal RAG over Egyptian statutes</span></a><a class="next" href="/projects/medical.html"><span class="k">Next</span><span class="t">Clinical assessment assistant, Arabic, in the browser</span></a></nav>
   </article>
 </div>
