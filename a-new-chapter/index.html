@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070506">
+  <meta name="description" content="A New Chapter — هدية شخصية من كريم إلى رحمة بمناسبة رأس السنة وعيد ميلادها.">
+  <meta property="og:title" content="A New Chapter — For Rahma">
+  <meta property="og:description" content="For someone who feels like home.">
+  <meta property="og:type" content="website">
+
+  <title>A New Chapter — For Rahma</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Ambient Starlight & Celebration Canvas -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Film Grain & Lighting Overlays -->
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Reading Progress Hairline -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Subtle Desktop Chapter Navigation -->
+  <nav class="chapter-nav" aria-label="فصول الحكاية">
+    <a href="#opening" class="chapter-nav__dot is-active" data-section="opening" aria-label="البداية">
+      <span class="chapter-nav__tooltip">البداية</span>
+    </a>
+    <a href="#midnight" class="chapter-nav__dot" data-section="midnight" aria-label="رسالة قبل منتصف الليل">
+      <span class="chapter-nav__tooltip">قبل منتصف الليل</span>
+    </a>
+    <a href="#wishes" class="chapter-nav__dot" data-section="wishes" aria-label="أمنياتي لكِ">
+      <span class="chapter-nav__tooltip">أمنياتي لكِ</span>
+    </a>
+    <a href="#letter" class="chapter-nav__dot" data-section="letter" aria-label="الخطاب الشخصي">
+      <span class="chapter-nav__tooltip">الخطاب</span>
+    </a>
+    <a href="#birthday" class="chapter-nav__dot" data-section="birthday" aria-label="عيد ميلاد رحمة">
+      <span class="chapter-nav__tooltip">6 يناير</span>
+    </a>
+    <a href="#finale" class="chapter-nav__dot" data-section="finale" aria-label="النهاية">
+      <span class="chapter-nav__tooltip">النهاية</span>
+    </a>
+  </nav>
+
+  <main id="story">
+    <!-- =====================================================
+         المشهد الأول — البداية (Opening Scene)
+         ===================================================== -->
+    <section id="opening" class="scene scene--opening" aria-labelledby="hero-title">
+      <div class="scene__glow scene__glow--opening" aria-hidden="true"></div>
+
+      <div class="container opening__content">
+        <div class="opening__eyebrow reveal" data-delay="100">
+          <span class="hairline hairline--short" aria-hidden="true"></span>
+          <span class="en-label" dir="ltr">FOR RAHMA</span>
+          <span class="hairline hairline--short" aria-hidden="true"></span>
+        </div>
+
+        <h1 id="hero-title" class="opening__title en-display reveal" dir="ltr" data-delay="220">
+          A New Chapter
+        </h1>
+
+        <p class="opening__subtitle en-italic reveal" dir="ltr" data-delay="360">
+          For someone who feels like home.
+        </p>
+
+        <div class="ornament-divider reveal" data-delay="480" aria-hidden="true">
+          <span class="ornament-divider__line"></span>
+          <svg class="ornament-divider__star" viewBox="0 0 24 24" width="14" height="14" fill="none">
+            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" fill="currentColor"/>
+          </svg>
+          <span class="ornament-divider__line"></span>
+        </div>
+
+        <p class="opening__message reveal" data-delay="600">
+          «يا يرحومتي… قبل ما تبدأ سنة جديدة، فيه كلام نفسي أقولهولك من قلبي.»
+        </p>
+
+        <div class="opening__action reveal" data-delay="740">
+          <button type="button" id="start-story-btn" class="btn-luxury">
+            <span class="btn-luxury__text">ابدئي الحكاية</span>
+            <span class="btn-luxury__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/>
+                <path d="M6 13l6 6 6-6"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-hint__line"></span>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         المشهد الثاني — رسالة قبل منتصف الليل (Before Midnight)
+         ===================================================== -->
+    <section id="midnight" class="scene scene--midnight" aria-labelledby="midnight-title">
+      <div class="scene__glow scene__glow--burgundy" aria-hidden="true"></div>
+
+      <div class="container container--narrow">
+        <header class="scene-header reveal">
+          <span class="scene-header__en en-label" dir="ltr">CHAPTER I · BEFORE MIDNIGHT</span>
+          <h2 id="midnight-title" class="scene-header__ar">رسالة قبل منتصف الليل</h2>
+        </header>
+
+        <article class="midnight-prose">
+          <p class="midnight-prose__lead reveal" data-delay="120">
+            قبل ما السنة تخلص وتبدأ صفحة جديدة، كنت بفكّر إيه أكتر حاجة ممتنّ لوجودها في حياتي… ولقيت إن الإجابة دايمًا إنتِ يا رحمة.
+          </p>
+          <p class="midnight-prose__body reveal" data-delay="240">
+            وجودك معايا بيخلّي الأيام العادية ليها طعم مختلف؛ بيهدّي الدوشة، وبيفكّرني إن فيه حاجات بسيطة لكنها بتفرق في الروح بجد. فرحتي بيكِ مش مرتبطة بمناسبة ولا بتاريخ، لكن بداية السنة الجديدة فرصة هادية أقولك فيها قد إيه أنا مبسوط إنك في حياتي.
+          </p>
+          <p class="midnight-prose__body reveal" data-delay="360">
+            نفسي السنة دي تكون مليانة لحظات حلوة تجمعنا، ضحك طالع من القلب، أيام هادية ومطمنة، وخطوات نكبر فيها سوا وإحنا مطمّنين إننا في ضهر بعض.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         المشهد الثالث — أمنياتي لكِ (My Wishes for You)
+         ===================================================== -->
+    <section id="wishes" class="scene scene--wishes" aria-labelledby="wishes-title">
+      <div class="container">
+        <header class="scene-header reveal">
+          <span class="scene-header__en en-label" dir="ltr">CHAPTER II · MY WISHES FOR YOU</span>
+          <h2 id="wishes-title" class="scene-header__ar">أمنياتي لكِ</h2>
+        </header>
+
+        <div class="wishes-grid">
+          <article class="wish-card reveal" data-delay="100">
+            <div class="wish-card__top">
+              <span class="wish-card__num en-display" dir="ltr">I</span>
+              <span class="wish-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <path d="M23.5 22.8A9.5 9.5 0 0 1 13.2 12.5a9.5 9.5 0 1 0 10.3 10.3Z"/>
+                  <path d="M24 8v4M22 10h4" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="wish-card__title">راحة لقلبك</h3>
+            <p class="wish-card__desc">
+              هدوء يطمّن روحك في كل يوم، ويبعد عنك أي قلق أو تعب، وتفضلي دايمًا حاسة بالأمان.
+            </p>
+          </article>
+
+          <article class="wish-card reveal" data-delay="220">
+            <div class="wish-card__top">
+              <span class="wish-card__num en-display" dir="ltr">II</span>
+              <span class="wish-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <path d="M18 5l2.6 9.4L30 17l-9.4 2.6L18 29l-2.6-9.4L6 17l9.4-2.6L18 5Z"/>
+                  <circle cx="27" cy="9" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="wish-card__title">أحلام تتحقق</h3>
+            <p class="wish-card__desc">
+              كل خطوة بتحلمي بيها تقرّب، وكل تعب بتتعبيه تلاقي نتيجته فرحة ونجاح يليقوا بيكِ.
+            </p>
+          </article>
+
+          <article class="wish-card reveal" data-delay="340">
+            <div class="wish-card__top">
+              <span class="wish-card__num en-display" dir="ltr">III</span>
+              <span class="wish-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="14.5" cy="18" r="8"/>
+                  <circle cx="21.5" cy="18" r="8"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="wish-card__title">حكايات جديدة نعيشها سويًا</h3>
+            <p class="wish-card__desc">
+              ذكريات دافية وتفاصيل صغيرة تفضل محفورة بينا، ونفتكرها بعد سنين وإحنا بنبتسم.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         المشهد الرابع — الخطاب الشخصي (The Personal Letter)
+         ===================================================== -->
+    <section id="letter" class="scene scene--letter" aria-labelledby="letter-title">
+      <div class="scene__glow scene__glow--letter" aria-hidden="true"></div>
+
+      <div class="container container--letter">
+        <header class="scene-header reveal">
+          <span class="scene-header__en en-label" dir="ltr">CHAPTER III · WRITTEN FROM THE HEART</span>
+          <h2 id="letter-title" class="scene-header__ar">خطاب شخصي</h2>
+        </header>
+
+        <article class="letter-paper reveal" data-delay="120">
+          <div class="letter-paper__frame" aria-hidden="true"></div>
+
+          <div class="letter-paper__seal" aria-hidden="true">
+            <svg viewBox="0 0 56 56" width="48" height="48" fill="none">
+              <circle cx="28" cy="28" r="25" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55"/>
+              <circle cx="28" cy="28" r="20" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.35" stroke-dasharray="2 3"/>
+              <text x="28" y="32" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="13" letter-spacing="2">K·R</text>
+            </svg>
+          </div>
+
+          <div class="letter-paper__body">
+            <p class="letter-salutation reveal" data-delay="160">إلى رحمة… يرحومتي ❤️</p>
+
+            <p class="reveal" data-delay="220">كل سنة وإنتِ طيبة يا يرحومتي. ❤️</p>
+
+            <p class="reveal" data-delay="280">يمكن مش بعرف أرتب كلامي كل مرة، بس عايزك تعرفي إنك غالية عندي بجد، وإن وجودك في حياتي فارق معايا.</p>
+
+            <p class="reveal" data-delay="340">مش هقولك إن كل حاجة هتبقى مثالية، بس نفسي نفضل نفهم بعض ونسمع بعض، ونعدّي أي حاجة وإحنا في ضهر بعض.</p>
+
+            <p class="reveal" data-delay="400">نفسي أشوفك مبسوطة وناجحة، وتوصلي لكل حاجة قلبك عايزها. ونفسي أفضل الشخص اللي تقدري تحكيله من غير ما تفكري، واللي تلاقي عنده أمان وراحة.</p>
+
+            <p class="reveal" data-delay="460">ويا رب نعمل ذكريات جديدة، ونبص للسنة دي بعدين ونبتسم.</p>
+
+            <p class="reveal" data-delay="520">وجودك مش حاجة عادية في يومي يا رحمة… إنتِ يرحومتي، ومن الناس اللي وجودهم بيخلّي الدنيا أحنّ.</p>
+
+            <p class="letter-signature reveal" data-delay="580">من كريم، ليرحومتي… بحبك. ❤️</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         الفصل الخاص — عيد ميلاد رحمة (A Day That Belongs to You)
+         ===================================================== -->
+    <section id="birthday" class="scene scene--birthday" aria-labelledby="birthday-title">
+      <div class="scene__glow scene__glow--birthday" aria-hidden="true"></div>
+
+      <!-- Cinematic Transition Bridge -->
+      <div class="birthday-bridge reveal">
+        <span class="birthday-bridge__thread" aria-hidden="true"></span>
+        <p class="birthday-bridge__quote en-italic" dir="ltr">
+          “And just a few days later… the world celebrates you.”
+        </p>
+        <span class="birthday-bridge__thread birthday-bridge__thread--short" aria-hidden="true"></span>
+      </div>
+
+      <div class="container container--narrow birthday__wrapper">
+        <header class="scene-header scene-header--birthday reveal" data-delay="120">
+          <span class="scene-header__en en-label" dir="ltr">A DAY THAT BELONGS TO YOU · JANUARY 6</span>
+          <h2 id="birthday-title" class="birthday__title en-display" dir="ltr">Happy Birthday, Rahma</h2>
+        </header>
+
+        <!-- Minimal Luxury Birthday Cake Illustration -->
+        <div class="birthday-cake reveal" data-delay="220" aria-hidden="true">
+          <svg class="birthday-cake__svg" viewBox="0 0 220 185" width="210" height="176" fill="none">
+            <!-- Soft ambient halo behind candles -->
+            <defs>
+              <radialGradient id="candleHalo" cx="50%" cy="35%" r="50%">
+                <stop offset="0%" stop-color="#f2d699" stop-opacity="0.32"/>
+                <stop offset="65%" stop-color="#c9a96e" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff8e3"/>
+                <stop offset="55%" stop-color="#f2c97d"/>
+                <stop offset="100%" stop-color="#c9883a"/>
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="110" cy="56" rx="74" ry="44" fill="url(#candleHalo)"/>
+
+            <!-- Delicate Stars around cake -->
+            <path class="cake-sparkle cake-sparkle--1" d="M44 48l1.4 4.6L50 54l-4.6 1.4L44 60l-1.4-4.6L38 54l4.6-1.4L44 48Z" fill="#e2c792"/>
+            <path class="cake-sparkle cake-sparkle--2" d="M176 42l1.2 3.8 3.8 1.2-3.8 1.2-1.2 3.8-1.2-3.8-3.8-1.2 3.8-1.2L176 42Z" fill="#e2c792"/>
+            <circle class="cake-sparkle cake-sparkle--3" cx="62" cy="30" r="1.4" fill="#f5eee6"/>
+            <circle class="cake-sparkle cake-sparkle--4" cx="158" cy="26" r="1.3" fill="#f5eee6"/>
+
+            <!-- Three Candles -->
+            <g class="cake-candles" stroke="#d8bc86" stroke-width="1.2">
+              <!-- Left Candle -->
+              <rect x="82" y="56" width="6" height="28" rx="2" fill="rgba(216,188,134,0.08)"/>
+              <line x1="85" y1="56" x2="85" y2="51" stroke="#f5eee6" stroke-width="1"/>
+              <!-- Center Candle (slightly taller) -->
+              <rect x="107" y="48" width="6" height="36" rx="2" fill="rgba(216,188,134,0.12)"/>
+              <line x1="110" y1="48" x2="110" y2="43" stroke="#f5eee6" stroke-width="1"/>
+              <!-- Right Candle -->
+              <rect x="132" y="56" width="6" height="28" rx="2" fill="rgba(216,188,134,0.08)"/>
+              <line x1="135" y1="56" x2="135" y2="51" stroke="#f5eee6" stroke-width="1"/>
+            </g>
+
+            <!-- Candle Flames -->
+            <path class="candle-flame candle-flame--1" d="M85 37c2.4 4.2 3.6 7.4 3.6 9.8a3.6 3.6 0 1 1-7.2 0c0-2.4 1.2-5.6 3.6-9.8Z" fill="url(#flameGrad)"/>
+            <path class="candle-flame candle-flame--2" d="M110 28c2.8 4.8 4 8.2 4 10.8a4 4 0 1 1-8 0c0-2.6 1.2-6 4-10.8Z" fill="url(#flameGrad)"/>
+            <path class="candle-flame candle-flame--3" d="M135 37c2.4 4.2 3.6 7.4 3.6 9.8a3.6 3.6 0 1 1-7.2 0c0-2.4 1.2-5.6 3.6-9.8Z" fill="url(#flameGrad)"/>
+
+            <!-- Upper Tier -->
+            <path d="M70 84h80a4 4 0 0 1 4 4v26H66V88a4 4 0 0 1 4-4Z" fill="rgba(58, 16, 27, 0.45)" stroke="#d8bc86" stroke-width="1.2"/>
+            <!-- Delicate Gold Garland on Upper Tier -->
+            <path d="M66 96c11 7 22 7 33 0 7 6 15 6 22 0 11 7 22 7 33 0" stroke="#c9a96e" stroke-width="0.9" stroke-opacity="0.7"/>
+
+            <!-- Lower Tier -->
+            <path d="M48 114h124a5 5 0 0 1 5 5v33H43v-33a5 5 0 0 1 5-5Z" fill="rgba(35, 10, 17, 0.65)" stroke="#d8bc86" stroke-width="1.2"/>
+            <!-- Minimalist Dots Accent -->
+            <circle cx="72" cy="133" r="1.4" fill="#d8bc86"/>
+            <circle cx="91" cy="133" r="1.4" fill="#d8bc86"/>
+            <circle cx="110" cy="133" r="1.8" fill="#e2c792"/>
+            <circle cx="129" cy="133" r="1.4" fill="#d8bc86"/>
+            <circle cx="148" cy="133" r="1.4" fill="#d8bc86"/>
+
+            <!-- Luxury Pedestal Plate -->
+            <line x1="28" y1="152" x2="192" y2="152" stroke="#e2c792" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M88 152c2 10 8 15 22 15s20-5 22-15" stroke="#c9a96e" stroke-width="1.1" stroke-opacity="0.75"/>
+            <line x1="78" y1="167" x2="142" y2="167" stroke="#c9a96e" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.75"/>
+          </svg>
+        </div>
+
+        <!-- Personal Birthday Message -->
+        <article class="birthday-card reveal" data-delay="300">
+          <p>
+            يا يرحومتي، السنة الجديدة مش بس بداية سنة جديدة، دي كمان بداية أيام جديدة لحد عيد ميلادك. يوم 6 يناير مش يوم عادي بالنسبة لي، ده اليوم اللي اتولدت فيه واحدة من أغلى الناس على قلبي.
+          </p>
+          <p>
+            كل سنة وإنتِ طيبة، وكل سنة وضحكتك منورة أيامك. أتمنى السنة دي تكون مليانة فرحة وراحة ونجاحات، وتحققي فيها كل اللي نفسك فيه.
+          </p>
+          <p>
+            نفسي أشوفك دايمًا مبسوطة، وأكون جنبك في كل لحظة حلوة جاية.
+          </p>
+          <p class="birthday-card__closing">
+            عيد ميلاد سعيد يا يرحومتي. ❤️
+          </p>
+
+          <!-- Interactive Extra Wish Button -->
+          <div class="birthday-wish-action">
+            <button
+              type="button"
+              id="extra-wish-btn"
+              class="btn-luxury btn-luxury--gold"
+              aria-expanded="false"
+              aria-controls="extra-wish-panel"
+            >
+              <span class="btn-luxury__star" aria-hidden="true">✦</span>
+              <span class="btn-luxury__text en-btn" dir="ltr">A little wish for you</span>
+            </button>
+
+            <div id="extra-wish-panel" class="extra-wish-panel" hidden>
+              <div class="extra-wish-panel__inner">
+                <span class="extra-wish-panel__label en-label" dir="ltr">A QUIET BIRTHDAY WISH</span>
+                <p class="extra-wish-panel__text">
+                  يا رب تفضلي دايمًا بنفس نقاء قلبك وضحكتك اللي بتهوّن الدنيا… وكل سنة تكبري فيها تزيدي طمأنينة ونور، ويبقى ليا نصيب إني أشاركك كل سنينك الجاية وأنا شايفك أسعد واحدة في الدنيا. ✨
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         المشهد الخامس — النهاية (The Finale)
+         ===================================================== -->
+    <section id="finale" class="scene scene--finale" aria-labelledby="finale-title">
+      <div class="scene__glow scene__glow--finale" aria-hidden="true"></div>
+
+      <div class="container container--narrow finale__content">
+        <div class="heart-emblem reveal" aria-hidden="true">
+          <div class="heart-emblem__ring"></div>
+          <svg class="heart-emblem__svg" viewBox="0 0 64 64" width="54" height="54" fill="none">
+            <defs>
+              <linearGradient id="heartFill" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8b1e34"/>
+                <stop offset="100%" stop-color="#470e1a"/>
+              </linearGradient>
+            </defs>
+            <path
+              d="M32 54.5C32 54.5 9 40.4 9 23.2C9 15.6 15 10 22.1 10C26.5 10 30.1 12.2 32 15.6C33.9 12.2 37.5 10 41.9 10C49 10 55 15.6 55 23.2C55 40.4 32 54.5 32 54.5Z"
+              fill="url(#heartFill)"
+              stroke="#d8bc86"
+              stroke-width="1.35"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <h2 id="finale-title" class="finale__en en-display reveal" dir="ltr" data-delay="140">
+          If I get to choose, I’d choose Rahma.
+        </h2>
+
+        <p class="finale__ar reveal" data-delay="280">
+          «مش بس في أول السنة… كل يوم عادي، وكل مرة نبدأ فيها من جديد يا يرحومتي.»
+        </p>
+
+        <div class="finale__footer reveal" data-delay="420">
+          <span class="finale__sig en-label" dir="ltr">KAREEM · FOR RAHMA</span>
+          <button type="button" id="back-to-top-btn" class="btn-subtle">
+            <span>العودة إلى البداية</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
